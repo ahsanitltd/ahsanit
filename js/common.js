@@ -234,7 +234,8 @@ const siteComponents = {
                 <h6 class="fw-bold text-success mb-2">
                     <i class="fa fa-user-shield me-2"></i>Admin Dashboard
                 </h6>
-                <p class="small mb-1 text-muted">URL: <code class="bg-white px-2">/admin/login</code></p>
+                <p class="small mb-1 text-muted">URL: <code class="bg-white px-2">/admin/login |
+                /login</code></p>
                 <p class="small mb-0 text-muted">User: <code class="bg-white px-2">admin@demo.com</code> | <code class="bg-white px-2">123456</code></p>
             </div>
         </div>
@@ -245,7 +246,7 @@ const siteComponents = {
                     <i class="fa fa-shopping-cart me-2"></i>Customer Access
                 </h6>
                 <p class="small mb-1 text-muted">URL: <code class="bg-white px-2">/users/login</code></p>
-                <p class="small mb-0 text-muted">User: <code class="bg-white px-2">01999999999</code> | <code class="bg-white px-2">123456</code></p>
+                <p class="small mb-0 text-muted">User: <code class="bg-white px-2">user@gmail.com | 01999999999</code> | <code class="bg-white px-2">123456</code></p>
             </div>
         </div>
     </div> `,
