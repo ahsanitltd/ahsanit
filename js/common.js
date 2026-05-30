@@ -181,7 +181,7 @@ const siteComponents = {
             type: 'link'
         },
         {
-            text: 'Live Demo',
+            text: 'Call for Live Demo',
             link: '',
             class: 'btn-dark w-100 mt-2',
             icon: 'fa fa-eye',
@@ -311,16 +311,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 title: 'Demo Access Notice',
                 text: "To view the demo, please contact us on WhatsApp or Messenger for credentials.",
                 icon: 'info',
-                showCancelButton: true,
-                confirmButtonText: 'View Live Anyway',
-                cancelButtonText: 'I will contact',
-                reverseButtons: true
+                showCancelButton: false,
+                confirmButtonText: 'Thank You',
+                cancelButtonText: 'I will whatsapp',
+                reverseButtons: false
             }).then((result) => {
-                if (result.isConfirmed) {
-                    window.open(btnData.link, "_blank");
-                } else {
-                    window.location.href = "https://wa.me/8801580314701";
-                }
+                // if (result.isConfirmed) {
+                //     console.log(btnData.link);
+                //     window.open(btnData.link, "_blank");
+                // } else {
+                //     window.location.href = "https://wa.me/8801580314701";
+                // }
             });
         }
     });
