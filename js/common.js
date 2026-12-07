@@ -1,6 +1,5 @@
-
 const siteComponents = {
-    head: `
+  head: `
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -57,8 +56,8 @@ const siteComponents = {
         <link rel="stylesheet" href="../css/style.css">
     `,
 
-    // আপনার অরিজিনাল নেভিগেশন বার
-    header: `
+  // আপনার অরিজিনাল নেভিগেশন বার
+  header: `
     <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold bg-white" href="/">
@@ -69,6 +68,7 @@ const siteComponents = {
             </button>
             <div class="collapse navbar-collapse" id="ahsanNav">
                 <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link fw-bold" href="photocopy/"data-filter=".photocopy">Photocopy</a></li>
                     <li class="nav-item"><a class="nav-link fw-bold" href="#marketplace">Php Scripts</a></li>
                     <li class="nav-item"><a class="nav-link fw-bold" href="#footer">Contact us</a></li>
                 </ul>
@@ -76,8 +76,8 @@ const siteComponents = {
         </div>
     </nav>`,
 
-    // আপনার অরিজিনাল ফুটার কোড
-    footer: `
+  // আপনার অরিজিনাল ফুটার কোড
+  footer: `
     <footer class="footer-section pt-5 pb-4 border-top mt-5" style="background: var(--card-bg);" id="footer">
         <div class="container">
             <div class="row g-5 mb-5">
@@ -165,43 +165,44 @@ const siteComponents = {
         </div>
     </footer>`,
 
-    actionButtons: [
-        {
-            text: '',
-            link: 'https://wa.me/8801580314701',
-            class: 'btn-success flex-fill',
-            icon: 'fab fa-whatsapp',
-            type: 'link'
-        },
-        {
-            text: '',
-            link: 'https://m.me/ahsanit.net',
-            class: 'btn-primary flex-fill',
-            icon: 'fab fa-facebook-messenger',
-            type: 'link'
-        },
-        {
-            text: 'Call for Live Demo',
-            link: '',
-            class: 'btn-dark w-100 mt-2',
-            icon: 'fa fa-eye',
-            type: 'swal' // এটি সুইট অ্যালার্ট ট্রিগার করবে
-        }
-    ],
+  actionButtons: [
+    {
+      text: "",
+      link: "https://wa.me/8801580314701",
+      class: "btn-success flex-fill",
+      icon: "fab fa-whatsapp",
+      type: "link",
+    },
+    {
+      text: "",
+      link: "https://m.me/ahsanit.net",
+      class: "btn-primary flex-fill",
+      icon: "fab fa-facebook-messenger",
+      type: "link",
+    },
+    {
+      text: "Call for Live Demo",
+      link: "",
+      class: "btn-dark w-100 mt-2",
+      icon: "fa fa-eye",
+      type: "swal", // এটি সুইট অ্যালার্ট ট্রিগার করবে
+    },
+  ],
 
-    // বাটন রেন্ডার করার ফাংশন
-    renderActions: function () {
-        const liveUrl = document.querySelector('.live-trigger')?.getAttribute('href') || '#';
+  // বাটন রেন্ডার করার ফাংশন
+  renderActions: function () {
+    const liveUrl =
+      document.querySelector(".live-trigger")?.getAttribute("href") || "#";
 
-        let html = '<div class="d-flex gap-2">';
+    let html = '<div class="d-flex gap-2">';
 
-        this.actionButtons.forEach((btn, index) => {
-            // প্রথম দুইটা বাটন পাশাপাশি রাখার জন্য (WhatsApp & Messenger)
-            if (index === 2) html += '</div>';
+    this.actionButtons.forEach((btn, index) => {
+      // প্রথম দুইটা বাটন পাশাপাশি রাখার জন্য (WhatsApp & Messenger)
+      if (index === 2) html += "</div>";
 
-            const finalLink = (index === 2) ? liveUrl : btn.link;
+      const finalLink = index === 2 ? liveUrl : btn.link;
 
-            html += `
+      html += `
                 <a href="${finalLink}" 
                    class="btn ${btn.class} fw-bold py-2 action-trigger" 
                    data-type="${btn.type}" 
@@ -209,10 +210,10 @@ const siteComponents = {
                     <i class="${btn.icon} me-2"></i> 
                     ${btn.text}
                 </a>`;
-        });
+    });
 
-        html += '</div>';
-        html += `<!-- Optional Installation Cost -->
+    html += "</div>";
+    html += `<!-- Optional Installation Cost -->
         <div class="installation-addon mt-5 p-2 rounded bg-light border-start border-primary border-3">
             <div class="d-flex justify-content-between align-items-center">
                 <span class="small fw-bold text-dark">Installation Service:</span>
@@ -220,10 +221,10 @@ const siteComponents = {
             </div>
         </div>`;
 
-        return html;
-    },
+    return html;
+  },
 
-    demoCreds: `
+  demoCreds: `
     <h4 class="section-title h5 fw-bold mb-3">
         <i class="fa-solid fa-key me-2 text-success"></i>System Access (Demo)
     </h4>
@@ -251,79 +252,80 @@ const siteComponents = {
         </div>
     </div> `,
 
-    // কন্টেন্ট লোড করার জন্য একটি ফাংশন (অপশনাল কিন্তু প্রফেশনাল)
-    initDemoSection: function () {
-        const target = document.querySelector('.demo-creds');
-        if (target) {
-            target.innerHTML = this.demoCreds;
-        }
+  // কন্টেন্ট লোড করার জন্য একটি ফাংশন (অপশনাল কিন্তু প্রফেশনাল)
+  initDemoSection: function () {
+    const target = document.querySelector(".demo-creds");
+    if (target) {
+      target.innerHTML = this.demoCreds;
     }
+  },
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-    document.head.insertAdjacentHTML('afterbegin', siteComponents.head);
-    document.body.insertAdjacentHTML('afterbegin', siteComponents.header);
-    document.body.insertAdjacentHTML('beforeend', siteComponents.footer);
+  document.head.insertAdjacentHTML("afterbegin", siteComponents.head);
+  document.body.insertAdjacentHTML("afterbegin", siteComponents.header);
+  document.body.insertAdjacentHTML("beforeend", siteComponents.footer);
 
-    // ডেমো ক্রেড ইনজেকশন
-    siteComponents.initDemoSection();
+  // ডেমো ক্রেড ইনজেকশন
+  siteComponents.initDemoSection();
 
-    // নির্দিষ্ট কন্টেইনারে বাটনগুলো পুশ করা
-    const container = document.querySelector('.action-stack');
-    if (container) {
-        container.innerHTML = siteComponents.renderActions();
+  // নির্দিষ্ট কন্টেইনারে বাটনগুলো পুশ করা
+  const container = document.querySelector(".action-stack");
+  if (container) {
+    container.innerHTML = siteComponents.renderActions();
+  }
+
+  $(window).on("load", function () {
+    // ১. গ্রিড ইনিশিয়ালাইজ করুন
+    var $grid = $(".grid").isotope({
+      itemSelector: ".grid-item",
+      layoutMode: "fitRows",
+      percentPosition: true, // এটি গ্রিডকে আরও স্টেবল করবে
+    });
+
+    // ২. ম্যাজিক লাইন: লোড হওয়ার পর লেআউট আবার রিফ্রেশ করা
+    setTimeout(function () {
+      $grid.isotope("layout");
+    }, 200); // ২০০ মিলি-সেকেন্ড পর এটি অটো-ফিক্স করবে
+
+    // ফিল্টার বাটন ক্লিক হ্যান্ডলার
+    $(".filter-btn").on("click", function () {
+      var filterValue = $(this).attr("data-filter");
+      $grid.isotope({ filter: filterValue });
+
+      $(".filter-btn")
+        .removeClass("active btn-primary")
+        .addClass("btn-outline-primary");
+      $(this).addClass("active btn-primary").removeClass("btn-outline-primary");
+    });
+  });
+
+  // ক্লিক হ্যান্ডলার
+  document.addEventListener("click", function (e) {
+    const target = e.target.closest(".action-trigger");
+    if (!target) return;
+
+    if (target.getAttribute("data-type") === "swal") {
+      e.preventDefault();
+      const btnIndex = target.getAttribute("data-index");
+      const btnData = siteComponents.actionButtons[btnIndex];
+
+      Swal.fire({
+        title: "Demo Access Notice",
+        text: "To view the demo, please contact us on WhatsApp or Messenger for credentials.",
+        icon: "info",
+        showCancelButton: false,
+        confirmButtonText: "Thank You",
+        cancelButtonText: "I will whatsapp",
+        reverseButtons: false,
+      }).then((result) => {
+        // if (result.isConfirmed) {
+        //     console.log(btnData.link);
+        //     window.open(btnData.link, "_blank");
+        // } else {
+        //     window.location.href = "https://wa.me/8801580314701";
+        // }
+      });
     }
-
-    $(window).on('load', function () {
-        // ১. গ্রিড ইনিশিয়ালাইজ করুন
-        var $grid = $('.grid').isotope({
-            itemSelector: '.grid-item',
-            layoutMode: 'fitRows',
-            percentPosition: true // এটি গ্রিডকে আরও স্টেবল করবে
-        });
-
-        // ২. ম্যাজিক লাইন: লোড হওয়ার পর লেআউট আবার রিফ্রেশ করা
-        setTimeout(function () {
-            $grid.isotope('layout');
-        }, 200); // ২০০ মিলি-সেকেন্ড পর এটি অটো-ফিক্স করবে
-
-        // ফিল্টার বাটন ক্লিক হ্যান্ডলার
-        $('.filter-btn').on('click', function () {
-            var filterValue = $(this).attr('data-filter');
-            $grid.isotope({ filter: filterValue });
-
-            $('.filter-btn').removeClass('active btn-primary').addClass('btn-outline-primary');
-            $(this).addClass('active btn-primary').removeClass('btn-outline-primary');
-        });
-    });
-
-    // ক্লিক হ্যান্ডলার
-    document.addEventListener('click', function (e) {
-        const target = e.target.closest('.action-trigger');
-        if (!target) return;
-
-        if (target.getAttribute('data-type') === 'swal') {
-            e.preventDefault();
-            const btnIndex = target.getAttribute('data-index');
-            const btnData = siteComponents.actionButtons[btnIndex];
-
-            Swal.fire({
-                title: 'Demo Access Notice',
-                text: "To view the demo, please contact us on WhatsApp or Messenger for credentials.",
-                icon: 'info',
-                showCancelButton: false,
-                confirmButtonText: 'Thank You',
-                cancelButtonText: 'I will whatsapp',
-                reverseButtons: false
-            }).then((result) => {
-                // if (result.isConfirmed) {
-                //     console.log(btnData.link);
-                //     window.open(btnData.link, "_blank");
-                // } else {
-                //     window.location.href = "https://wa.me/8801580314701";
-                // }
-            });
-        }
-    });
-
+  });
 });

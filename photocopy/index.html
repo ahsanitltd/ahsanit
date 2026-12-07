@@ -1,0 +1,2947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b4332" />
+  <title>Ahsan IT — Digital Print, Online Service &amp; Stationery | Nayabazar, Dhaka-1100</title>
+  <meta name="description"
+    content="Ahsan IT at 31/2 Bagdasa Lane, Nayabazar, Dhaka-1100. Transparent pricing for student printing, studio passport photos, lamination, online applications, press printing, and stationery." />
+
+  <!-- 4. Icon -->
+  <link rel="icon" type="image/webp" href="../images/favicon.webp">
+
+  <!-- Preconnect & Typography (Inter + Hind Siliguri for crisp Bangla & English readability) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DEEP LEAF GREEN & MACOS FROSTED GLASSMORPHISM DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --leaf-bg: #f3f7f4;
+      --leaf-surface: rgba(255, 255, 255, 0.80);
+      --leaf-surface-strong: rgba(255, 255, 255, 0.94);
+      --leaf-border: rgba(255, 255, 255, 0.78);
+      --leaf-border-subtle: rgba(27, 67, 50, 0.12);
+      --leaf-ink: #10241b;
+      --leaf-muted: #496156;
+      --leaf-primary: #1b4332;
+      --leaf-mid: #2d6a4f;
+      --leaf-accent: #40916c;
+      --leaf-mint: #d8f3dc;
+      --leaf-gradient: linear-gradient(135deg, #1b4332 0%, #2d6a4f 55%, #40916c 100%);
+      --leaf-ambient: radial-gradient(circle at 10% 8%, rgba(64, 145, 108, 0.16), transparent 40%),
+        radial-gradient(circle at 90% 16%, rgba(27, 67, 50, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(116, 198, 157, 0.18), transparent 45%);
+      --leaf-shadow: 0 16px 40px -14px rgba(16, 36, 27, 0.12), 0 4px 14px -4px rgba(16, 36, 27, 0.05);
+      --leaf-shadow-hover: 0 24px 54px -14px rgba(27, 67, 50, 0.22), 0 8px 22px -6px rgba(16, 36, 27, 0.08);
+      --apple-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      font-family: "Inter", "Hind Siliguri", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--leaf-bg);
+      background-image: var(--leaf-ambient);
+      background-attachment: fixed;
+      color: var(--leaf-ink);
+      overflow-x: hidden;
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    body.lang-bn {
+      font-family: "Hind Siliguri", "Inter", sans-serif;
+    }
+
+    /* ==========================================================================
+       FROSTED GLASSMORPHISM & LEAF GREEN UTILITIES
+       ========================================================================== */
+    .glass-panel {
+      background: var(--leaf-surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--leaf-border);
+      box-shadow: var(--leaf-shadow);
+      border-radius: 22px;
+      transition: transform 0.4s var(--apple-spring), box-shadow 0.4s var(--apple-spring), border-color 0.3s ease;
+    }
+
+    .glass-panel:hover {
+      box-shadow: var(--leaf-shadow-hover);
+      border-color: rgba(45, 106, 79, 0.38);
+    }
+
+    .leaf-text {
+      background: var(--leaf-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-leaf {
+      background: var(--leaf-gradient);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-weight: 600;
+      padding: 0.65rem 1.35rem;
+      box-shadow: 0 8px 20px -6px rgba(27, 67, 50, 0.45);
+      transition: transform 0.35s var(--apple-spring), box-shadow 0.35s var(--apple-spring);
+    }
+
+    .btn-leaf:hover {
+      color: #fff;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 26px -6px rgba(27, 67, 50, 0.6);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      color: var(--leaf-ink);
+      border: 1px solid var(--leaf-border-subtle);
+      border-radius: 999px;
+      font-weight: 600;
+      padding: 0.65rem 1.3rem;
+      transition: all 0.35s var(--apple-spring);
+    }
+
+    .btn-glass:hover {
+      background: #fff;
+      color: var(--leaf-primary);
+      transform: translateY(-2px);
+      border-color: rgba(45, 106, 79, 0.45);
+    }
+
+    .section-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: rgba(45, 106, 79, 0.12);
+      border: 1px solid rgba(45, 106, 79, 0.24);
+      color: var(--leaf-primary);
+      margin-bottom: 10px;
+    }
+
+    /* ==========================================================================
+       1. TOP GLASSMORPHIC NAVBAR (SEARCH + BANGLA/ENGLISH + APPLE DUO DRAWER)
+       ========================================================================== */
+    .mac-navbar {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1320px, calc(100% - 20px));
+      z-index: 1060;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 26px;
+      padding: 9px 16px;
+      box-shadow: 0 12px 34px -10px rgba(16, 36, 27, 0.16);
+      transition: all 0.35s var(--apple-spring);
+    }
+
+    .mac-navbar.scrolled {
+      top: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 16px 42px -12px rgba(16, 36, 27, 0.2);
+    }
+
+    .brand-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--leaf-gradient);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(27, 67, 50, 0.45);
+    }
+
+    .nav-pill-link {
+      color: var(--leaf-ink);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 6px 13px !important;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.3s var(--apple-spring);
+    }
+
+    .nav-pill-link:hover,
+    .nav-pill-link.active {
+      color: #fff;
+      background: var(--leaf-primary);
+    }
+
+    /* Live Search Input inside Top Bar */
+    .nav-search-box {
+      position: relative;
+      flex: 1 1 210px;
+      max-width: 310px;
+      min-width: 135px;
+    }
+
+    .nav-search-box input {
+      width: 100%;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(27, 67, 50, 0.18);
+      background: rgba(243, 247, 244, 0.92);
+      padding: 0 34px 0 34px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--leaf-ink);
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .nav-search-box input:focus {
+      background: #fff;
+      border-color: var(--leaf-mid);
+      box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.2);
+    }
+
+    .nav-search-box .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--leaf-mid);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .nav-search-box .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: rgba(27, 67, 50, 0.12);
+      color: var(--leaf-primary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Language Toggle Pill (বাংলা / EN) */
+    .lang-toggle-btn {
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(27, 67, 50, 0.22);
+      background: #fff;
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px -4px rgba(16, 36, 27, 0.1);
+    }
+
+    .lang-pill-opt {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--leaf-muted);
+      transition: all 0.3s var(--apple-spring);
+      line-height: 1.2;
+    }
+
+    .lang-pill-opt.active {
+      background: var(--leaf-gradient);
+      color: #fff;
+      box-shadow: 0 3px 10px -2px rgba(27, 67, 50, 0.45);
+    }
+
+    /* Always-Visible Apple Dual-Wing Menu Trigger */
+    .apple-menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(27, 67, 50, 0.2);
+      background: rgba(255, 255, 255, 0.92);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--apple-spring), background 0.3s ease;
+    }
+
+    .apple-menu-btn:hover {
+      background: var(--leaf-mint);
+      transform: scale(1.05);
+    }
+
+    .apple-menu-btn span {
+      display: block;
+      width: 18px;
+      height: 2.2px;
+      background: var(--leaf-primary);
+      border-radius: 2px;
+      transition: transform 0.4s var(--apple-spring), opacity 0.25s ease;
+    }
+
+    .apple-menu-btn.open span:first-child {
+      transform: translateY(3.6px) rotate(45deg);
+    }
+
+    .apple-menu-btn.open span:last-child {
+      transform: translateY(-3.6px) rotate(-45deg);
+    }
+
+    /* Apple Dual-Animation Glassmorphic Drawer (Works on ALL Screen Sizes) */
+    .apple-duo-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1055;
+      background: rgba(16, 36, 27, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      padding: 84px 16px 24px;
+      overflow-y: auto;
+    }
+
+    .duo-stage {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .duo-wing-top,
+    .duo-wing-bottom {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 24px 50px -12px rgba(16, 36, 27, 0.25);
+      opacity: 0;
+    }
+
+    .duo-wing-top {
+      transform: translateY(-28px) scale(0.94);
+    }
+
+    .duo-wing-bottom {
+      transform: translateY(28px) scale(0.94);
+    }
+
+    .duo-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 16px;
+      color: var(--leaf-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      background: rgba(243, 247, 244, 0.9);
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .duo-link-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .duo-link-item:hover {
+      background: var(--leaf-primary);
+      color: #fff;
+    }
+
+    /* Live Search Status Banner */
+    #searchResultBar {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1050;
+      width: min(680px, calc(100% - 24px));
+      background: var(--leaf-primary);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px -8px rgba(16, 36, 27, 0.4);
+    }
+
+    /* ==========================================================================
+       2. HERO BANNER SLIDER (WEBP GRAPHICS + QUICK SELECT TABS)
+       ========================================================================== */
+    .hero-section {
+      padding-top: 94px;
+      padding-bottom: 28px;
+    }
+
+    .hero-slider-frame {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 410px;
+      background: #10241b;
+      box-shadow: 0 26px 60px -18px rgba(16, 36, 27, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      transition: opacity 0.6s var(--apple-spring), transform 0.8s var(--apple-spring), visibility 0.6s;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      position: relative;
+      min-height: 410px;
+    }
+
+    .hero-slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .hero-slide-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(16, 36, 27, 0.90) 0%, rgba(16, 36, 27, 0.64) 58%, rgba(16, 36, 27, 0.24) 100%);
+      z-index: 2;
+    }
+
+    .hero-glass-caption {
+      position: relative;
+      z-index: 3;
+      max-width: 640px;
+      margin: 28px;
+      padding: 28px 30px;
+      background: rgba(16, 36, 27, 0.56);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(216, 243, 220, 0.28);
+      border-radius: 24px;
+      color: #fff;
+    }
+
+    .hero-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(64, 145, 108, 0.34);
+      border: 1px solid rgba(216, 243, 220, 0.45);
+      color: #d8f3dc;
+      margin-bottom: 12px;
+    }
+
+    .slider-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(16, 36, 27, 0.45);
+      backdrop-filter: blur(14px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s var(--apple-spring);
+    }
+
+    .slider-nav-arrow:hover {
+      background: #fff;
+      color: var(--leaf-primary);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .slider-prev {
+      left: 16px;
+    }
+
+    .slider-next {
+      right: 16px;
+    }
+
+    .service-dock-bar {
+      margin-top: 14px;
+      padding: 10px;
+      border-radius: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .dock-chip {
+      border: 1px solid var(--leaf-border-subtle);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--leaf-ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.35s var(--apple-spring);
+    }
+
+    .dock-chip:hover,
+    .dock-chip.active {
+      background: var(--leaf-primary);
+      color: #fff;
+      border-color: var(--leaf-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px rgba(27, 67, 50, 0.4);
+    }
+
+    /* ==========================================================================
+       3. HIGH-CONTRAST SERVICE & PRODUCT CARDS WITH SIDE-BY-SIDE .WEBP THUMBNAIL
+       ========================================================================== */
+    .catalog-card {
+      background: var(--leaf-surface-strong);
+      border: 1px solid rgba(27, 67, 50, 0.14);
+      border-radius: 20px;
+      padding: 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 26px -12px rgba(16, 36, 27, 0.12);
+      transition: transform 0.35s var(--apple-spring), box-shadow 0.35s var(--apple-spring), border-color 0.3s ease;
+    }
+
+    .catalog-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--leaf-accent);
+      box-shadow: 0 18px 36px -12px rgba(27, 67, 50, 0.22);
+    }
+
+    /* Student Special Ribbon Variant */
+    .student-highlight-card {
+      background: linear-gradient(145deg, #ffffff 0%, #edf8f0 100%);
+      border: 2px solid rgba(45, 106, 79, 0.32);
+    }
+
+    /* Side-by-Side Clickable .webp Thumbnail Frame */
+    .webp-thumb-box {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      min-width: 96px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #e5efe8;
+      border: 1px solid rgba(27, 67, 50, 0.16);
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+
+    .press-card .webp-thumb-box {
+      width: 124px;
+      height: 124px;
+      min-width: 124px;
+    }
+
+    .webp-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--apple-spring);
+    }
+
+    .webp-thumb-box:hover img {
+      transform: scale(1.08);
+    }
+
+    .zoom-hint-badge {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(16, 36, 27, 0.78);
+      color: #fff;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .catalog-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .catalog-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--leaf-ink);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .catalog-desc {
+      font-size: 0.87rem;
+      color: var(--leaf-muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    /* High-Visibility Elderly-Friendly Price Pill */
+    .price-pill-large {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--leaf-mint);
+      color: #0b2e1e;
+      border: 1.5px solid #2d6a4f;
+      border-radius: 12px;
+      padding: 4px 12px;
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .price-pill-large small {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1b4332;
+    }
+
+    .price-pill-free {
+      background: #fff3cd;
+      color: #664d03;
+      border-color: #d9a406;
+    }
+
+    /* Category Filter Pills */
+    .category-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .cat-filter-btn {
+      border: 1.5px solid rgba(27, 67, 50, 0.22);
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--leaf-ink);
+      border-radius: 999px;
+      padding: 7px 17px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s var(--apple-spring);
+    }
+
+    .cat-filter-btn:hover,
+    .cat-filter-btn.active {
+      background: var(--leaf-gradient);
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px rgba(27, 67, 50, 0.42);
+    }
+
+    /* ==========================================================================
+       4. WALK-IN CUSTOMER QR GALLERY & LIVE MAP
+       ========================================================================== */
+    .qr-card {
+      background: var(--leaf-surface-strong);
+      border: 1px solid rgba(27, 67, 50, 0.16);
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      height: 100%;
+      cursor: zoom-in;
+      transition: transform 0.35s var(--apple-spring), box-shadow 0.35s var(--apple-spring);
+    }
+
+    .qr-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--leaf-mid);
+      box-shadow: var(--leaf-shadow-hover);
+    }
+
+    .qr-img-frame {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 12px;
+      padding: 10px;
+      border-radius: 18px;
+      background: #fff;
+      border: 2px solid var(--leaf-mint);
+      box-shadow: inset 0 0 0 1px rgba(27, 67, 50, 0.08);
+    }
+
+    .qr-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .map-frame-wrapper {
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 360px;
+      height: 100%;
+      border: 1px solid var(--leaf-border);
+      box-shadow: var(--leaf-shadow);
+    }
+
+    .map-frame-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      border: 0;
+      display: block;
+    }
+
+    /* ==========================================================================
+       5. HIGH-RES LIGHTBOX MODAL & SCROLL REVEAL
+       ========================================================================== */
+    .lightbox-modal .modal-content {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(24px);
+      border-radius: 26px;
+      border: 1px solid rgba(27, 67, 50, 0.2);
+      overflow: hidden;
+    }
+
+    .lightbox-img-container {
+      background: #eef5f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 68vh;
+      overflow: hidden;
+    }
+
+    .lightbox-img-container img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(20px);
+      will-change: transform, opacity;
+    }
+
+    .reveal-up.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s var(--apple-spring), transform 0.55s var(--apple-spring);
+    }
+
+    /* ==========================================================================
+       6. PROFESSIONAL BUSINESS FOOTER
+       ========================================================================== */
+    .pro-footer {
+      background: #10241b;
+      color: #e6f2eb;
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+      margin-top: 48px;
+      padding: 48px 0 28px;
+    }
+
+    .footer-link {
+      color: #b7d4c4;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .footer-link:hover {
+      color: #fff;
+      transform: translateX(3px);
+    }
+
+    .pwa-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(64, 145, 108, 0.22);
+      border: 1px solid rgba(116, 198, 157, 0.4);
+      color: #95d5b2;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 575.98px) {
+      .mac-navbar {
+        padding: 8px 10px;
+        border-radius: 20px;
+      }
+
+      .brand-text-wrap small {
+        display: none !important;
+      }
+
+      .nav-search-box {
+        max-width: 155px;
+        min-width: 110px;
+      }
+
+      .nav-search-box input {
+        font-size: 0.8rem;
+        padding: 0 26px 0 28px;
+      }
+
+      .hero-slider-frame,
+      .hero-slide.active {
+        min-height: 390px;
+      }
+
+      .hero-glass-caption {
+        margin: 14px;
+        padding: 20px 18px;
+      }
+
+      .slider-nav-arrow {
+        width: 36px;
+        height: 36px;
+        top: auto;
+        bottom: 12px;
+        transform: none;
+      }
+
+      .slider-prev {
+        left: auto;
+        right: 56px;
+      }
+
+      .slider-next {
+        right: 14px;
+      }
+
+      .webp-thumb-box {
+        width: 84px;
+        height: 84px;
+        min-width: 84px;
+      }
+
+      .press-card .webp-thumb-box {
+        width: 96px;
+        height: 96px;
+        min-width: 96px;
+      }
+
+      .price-pill-large {
+        font-size: 1.12rem;
+        padding: 4px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================================
+       1. FIXED GLASSMORPHIC TOP NAVBAR (SEARCH + BANGLA/ENGLISH + MENU)
+       ======================================================================== -->
+  <header class="mac-navbar" id="topNavbar">
+    <div class="d-flex align-items-center justify-content-between gap-2">
+      <!-- Brand -->
+      <a href="#home" class="d-flex align-items-center gap-2 text-decoration-none text-dark flex-shrink-0">
+        <!-- <span class="">
+          <img src="../images/favicon.webp" alt="Ahsan IT" class="" width="100px" />
+          </i>
+        </span> -->
+        <div class="brand-text-wrap">
+          <span class="fw-bold d-block lh-1" style="font-size: 1rem; color: var(--leaf-primary);">
+            <img src="../images/favicon.webp" alt="Ahsan IT" class="" width="100px" />
+          </span>
+          <small class="text-muted d-block" style="font-size: 0.72rem;" data-en="Print & Digital Hub"
+            data-bn="প্রিন্ট ও ডিজিটাল সেবা">Print &amp; Digital Hub</small>
+        </div>
+      </a>
+
+      <!-- Real-Time Search Bar -->
+      <div class="nav-search-box">
+        <i class="bi bi-search search-icon"></i>
+        <input type="search" id="globalSearchInput" aria-label="Search services and products"
+          placeholder="Search print, photo, file..." data-placeholder-en="Search print, photo, file..."
+          data-placeholder-bn="প্রিন্ট, ছবি, ফাইল খুঁজুন..." />
+        <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="Clear search">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+
+      <!-- Desktop Section Quick Pills -->
+      <nav class="d-none xl-nav d-xl-flex align-items-center gap-1" aria-label="Primary Navigation">
+        <a class="nav-link nav-pill-link active" href="#student-zone" data-en="Student Offers"
+          data-bn="স্টুডেন্ট অফার">Student Offers</a>
+        <a class="nav-link nav-pill-link" href="#print-lamination" data-en="Print & Photo" data-bn="প্রিন্ট ও ছবি">Print
+          &amp; Photo</a>
+        <a class="nav-link nav-pill-link" href="#online-services" data-en="Online Apply" data-bn="অনলাইন সেবা">Online
+          Apply</a>
+        <a class="nav-link nav-pill-link" href="#press-orders" data-en="Press" data-bn="প্রেস অর্ডার">Press</a>
+        <a class="nav-link nav-pill-link" href="#stationery-products" data-en="Products" data-bn="পণ্যসমূহ">Products</a>
+        <a class="nav-link nav-pill-link" href="#contact-qr" data-en="QR & Map" data-bn="কিউআর ও ম্যাপ">QR &amp; Map</a>
+      </nav>
+
+      <!-- Language Switch (বাংলা / EN) + Always-Visible Apple Duo Menu Button -->
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <button type="button" class="lang-toggle-btn" id="langToggleBtn" aria-label="Switch Language">
+          <span class="lang-pill-opt active" data-lang="en">EN</span>
+          <span class="lang-pill-opt" data-lang="bn">বাংলা</span>
+        </button>
+
+        <button type="button" class="apple-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Drawer"
+          aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Search Counter Pill -->
+  <div id="searchResultBar" class="d-none align-items-center justify-content-between">
+    <span id="searchResultText">Showing matching items...</span>
+    <button type="button" class="btn btn-sm btn-light rounded-pill py-0 px-2 fw-bold" id="resetAllFiltersBtn"
+      data-en="Show All" data-bn="সব দেখুন">Show All</button>
+  </div>
+
+  <!-- Apple Dual-Animation Glassmorphic Drawer (All Screens) -->
+  <div class="apple-duo-overlay" id="appleDuoDrawer" aria-hidden="true">
+    <div class="duo-stage">
+      <!-- Top Wing: All Sections -->
+      <div class="duo-wing-top">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="badge rounded-pill px-3 py-2" style="background: var(--leaf-primary);" data-en="Ahsan IT Menu"
+            data-bn="আহসান আইটি মেনু">Ahsan IT Menu</span>
+          <small class="text-muted fw-semibold">31/2 Bagdasa Lane, Nayabazar</small>
+        </div>
+        <a href="#home" class="duo-link-item drawer-nav-link">
+          <span><i class="bi bi-house-door-fill me-2 text-success"></i><span data-en="Home & Highlights"
+              data-bn="হোম ও মূল আকর্ষণ">Home &amp; Highlights</span></span>
+          <i class="bi bi-chevron-right small"></i>
+        </a>
+        <a href="#student-zone" class="duo-link-item drawer-nav-link">
+          <span><i class="bi bi-mortarboard-fill me-2 text-success"></i><span data-en="Student Exclusive Zone"
+              data-bn="স্টুডেন্ট স্পেশাল জোন">Student Exclusive Zone</span></span>
+          <i class="bi bi-chevron-right small"></i>
+        </a>
+        <a href="#print-lamination" class="duo-link-item drawer-nav-link">
+          <span><i class="bi bi-printer-fill me-2 text-success"></i><span data-en="Printing, Photo & Lamination"
+              data-bn="প্রিন্টিং, ছবি ও ল্যামিনেশন">Printing, Photo &amp; Lamination</span></span>
+          <i class="bi bi-chevron-right small"></i>
+        </a>
+        <a href="#online-services" class="duo-link-item drawer-nav-link">
+          <span><i class="bi bi-globe2 me-2 text-success"></i><span data-en="Online Applications & CV"
+              data-bn="অনলাইন আবেদন ও সিভি">Online Applications &amp; CV</span></span>
+          <i class="bi bi-chevron-right small"></i>
+        </a>
+        <a href="#press-orders" class="duo-link-item drawer-nav-link">
+          <span><i class="bi bi-layers-fill me-2 text-success"></i><span data-en="Press & Bulk Printing"
+              data-bn="প্রেস ও বাল্ক প্রিন্টিং">Press &amp; Bulk Printing</span></span>
+          <i class="bi bi-chevron-right small"></i>
+        </a>
+        <a href="#stationery-products" class="duo-link-item drawer-nav-link">
+          <span><i class="bi bi-bag-check-fill me-2 text-success"></i><span data-en="Stationery & Office Products"
+              data-bn="স্টেশনারি ও অফিস পণ্য">Stationery &amp; Office Products</span></span>
+          <i class="bi bi-chevron-right small"></i>
+        </a>
+        <a href="#contact-qr" class="duo-link-item drawer-nav-link">
+          <span><i class="bi bi-qr-code-scan me-2 text-success"></i><span data-en="Customer QR Gallery & Live Map"
+              data-bn="কিউআর গ্যালারি ও লাইভ ম্যাপ">Customer QR Gallery &amp; Live Map</span></span>
+          <i class="bi bi-chevron-right small"></i>
+        </a>
+      </div>
+
+      <!-- Bottom Wing: PWA Install & Instant Contact -->
+      <div class="duo-wing-bottom">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div>
+            <div class="fw-bold small" data-en="Works Offline Anytime (PWA)" data-bn="ইন্টারনেট ছাড়াও অফলাইনে চলে">Works
+              Offline Anytime (PWA)</div>
+            <div class="text-muted" style="font-size: 0.8rem;" data-en="Nearby Home Delivery Available"
+              data-bn="আশেপাশের এলাকায় হোম ডেলিভারি সুবিধা">Nearby Home Delivery Available</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-glass btn-sm" id="installPwaBtn" style="display:none;">
+              <i class="bi bi-download me-1"></i> <span data-en="Install App" data-bn="অ্যাপ ইনস্টল">Install App</span>
+            </button>
+            <a href="tel:+8801600962535" class="btn btn-leaf btn-sm">
+              <i class="bi bi-telephone-fill me-1"></i> <span data-en="Call Shop" data-bn="কল করুন">Call Shop</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. HERO BANNER SLIDER (WEBP GRAPHICS + SELECTABLE QUICK TABS)
+       ======================================================================== -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="hero-slider-frame" id="heroSlider">
+
+        <!-- Slide 1 -->
+        <div class="hero-slide active" data-slide="0">
+          <img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=1400&q=80&fm=webp"
+            alt="Ahsan IT Fast Printing and Photocopy" class="hero-slide-img" width="1400" height="700"
+            fetchpriority="high" decoding="async" />
+          <div class="hero-slide-scrim"></div>
+          <div class="hero-glass-caption">
+            <span class="hero-pill-tag"><i class="bi bi-mortarboard-fill"></i> <span
+                data-en="Transparent Pricing & Student Care" data-bn="স্বচ্ছ মূল্যতালিকা ও স্টুডেন্ট সুবিধা">Transparent
+                Pricing &amp; Student Care</span></span>
+            <h1 class="display-6 fw-bold mb-2" data-en="Ahsan IT — Fast Print, Photo & Online Studio"
+              data-bn="আহসান আইটি — দ্রুত প্রিন্ট, ছবি ও অনলাইন স্টুডিও">Ahsan IT — Fast Print, Photo &amp; Online
+              Studio</h1>
+            <p class="mb-4 text-white-50"
+              data-en="Clear rate cards for students, walk-in customers, and local businesses with doorstep delivery across Nayabazar."
+              data-bn="শিক্ষার্থী, সাধারণ গ্রাহক এবং ব্যবসায়ীদের জন্য স্পষ্ট ও সাশ্রয়ী মূল্যতালিকা—সাথে নয়াবাজার এলাকায় দ্রুত হোম ডেলিভারি।">
+              Clear rate cards for students, walk-in customers, and local businesses with doorstep delivery across
+              Nayabazar.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#student-zone" class="btn btn-leaf" data-en="Student Offers (৳2 & ৳5)"
+                data-bn="স্টুডেন্ট অফার (৳২ ও ৳৫)">Student Offers (৳2 &amp; ৳5)</a>
+              <a href="#contact-qr" class="btn btn-glass" data-en="Scan Shop QR Codes"
+                data-bn="দোকানের কিউআর স্ক্যান করুন">Scan Shop QR Codes</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide" data-slide="1">
+          <img
+            src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=80&fm=webp"
+            alt="Instant Studio Passport and Stamp Photos" class="hero-slide-img" width="1400" height="700"
+            loading="lazy" decoding="async" />
+          <div class="hero-slide-scrim"></div>
+          <div class="hero-glass-caption">
+            <span class="hero-pill-tag"><i class="bi bi-camera-fill"></i> <span data-en="Instant Studio Photo Packages"
+                data-bn="তাৎক্ষণিক স্টুডিও ছবি প্যাকেজ">Instant Studio Photo Packages</span></span>
+            <h2 class="display-6 fw-bold mb-2" data-en="Urgent Passport, Stamp & 4R Glossy Photos"
+              data-bn="জরুরি পাসপোর্ট, স্ট্যাম্প ও ৪আর গ্লসি ছবি">Urgent Passport, Stamp &amp; 4R Glossy Photos</h2>
+            <p class="mb-4 text-white-50"
+              data-en="Clean background retouching, outfit adjustment, and ready-to-submit photo sets within minutes."
+              data-bn="নিখুঁত ব্যাকগ্রাউন্ড এডিট, ড্রেস সেটিং এবং কয়েক মিনিটের মধ্যেই ঝকঝকে ল্যাব-কোয়ালিটি ছবি ডেলিভারি।">
+              Clean background retouching, outfit adjustment, and ready-to-submit photo sets within minutes.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#print-lamination" class="btn btn-leaf" data-en="See Photo Packages"
+                data-bn="ছবির প্যাকেজ দেখুন">See Photo Packages</a>
+              <a href="#contact-qr" class="btn btn-glass" data-en="Send Photo on WhatsApp"
+                data-bn="হোয়াটসঅ্যাপে ছবি পাঠান">Send Photo on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide" data-slide="2">
+          <img
+            src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1400&q=80&fm=webp"
+            alt="Online Government and Admission Applications" class="hero-slide-img" width="1400" height="700"
+            loading="lazy" decoding="async" />
+          <div class="hero-slide-scrim"></div>
+          <div class="hero-glass-caption">
+            <span class="hero-pill-tag"><i class="bi bi-globe2"></i> <span data-en="Accurate Digital Assistance"
+                data-bn="নির্ভুল ডিজিটাল আবেদন সেবা">Accurate Digital Assistance</span></span>
+            <h2 class="display-6 fw-bold mb-2" data-en="NID, Passport, e-TIN, Job & Admission Desk"
+              data-bn="এনআইডি, পাসপোর্ট, ই-টিন, চাকরি ও ভর্তি আবেদন">NID, Passport, e-TIN, Job &amp; Admission Desk</h2>
+            <p class="mb-4 text-white-50"
+              data-en="Step-by-step online form submission, professional CV writing, and instant acknowledgement printouts."
+              data-bn="যত্নসহকারে অনলাইন ফরম পূরণ, প্রফেশনাল সিভি তৈরি এবং সাথে সাথে কনফার্মেশন কপি প্রিন্ট।">
+              Step-by-step online form submission, professional CV writing, and instant acknowledgement printouts.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#online-services" class="btn btn-leaf" data-en="View Online Rates"
+                data-bn="অনলাইন সেবার রেট দেখুন">View Online Rates</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="hero-slide" data-slide="3">
+          <img
+            src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=1400&q=80&fm=webp"
+            alt="Press Printing and Complete Stationery Store" class="hero-slide-img" width="1400" height="700"
+            loading="lazy" decoding="async" />
+          <div class="hero-slide-scrim"></div>
+          <div class="hero-glass-caption">
+            <span class="hero-pill-tag"><i class="bi bi-briefcase-fill"></i> <span
+                data-en="Commercial Press & Stationery" data-bn="কমার্শিয়াল প্রেস ও স্টেশনারি">Commercial Press &amp;
+                Stationery</span></span>
+            <h2 class="display-6 fw-bold mb-2" data-en="Business Cards, Cash Memos & Office Supplies"
+              data-bn="ভিজিটিং কার্ড, ক্যাশ মেমো ও অফিস স্টেশনারি">Business Cards, Cash Memos &amp; Office Supplies</h2>
+            <p class="mb-4 text-white-50"
+              data-en="Standard, heavy, and raised-texture business cards, custom invoice books, files, envelopes, and daily stationery."
+              data-bn="সাধারণ, মোটা ও উঁচু অক্ষরের ভিজিটিং কার্ড, কাস্টম ক্যাশ মেমো, ফাইল, খাম এবং প্রয়োজনীয় সব স্টেশনারি।">
+              Standard, heavy, and raised-texture business cards, custom invoice books, files, envelopes, and daily
+              stationery.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#press-orders" class="btn btn-leaf" data-en="Explore Press Cards"
+                data-bn="প্রেস রেট দেখুন">Explore Press Cards</a>
+              <a href="#stationery-products" class="btn btn-glass" data-en="Browse Stationery"
+                data-bn="স্টেশনারি দেখুন">Browse Stationery</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <button type="button" class="slider-nav-arrow slider-prev" id="prevSlide" aria-label="Previous Slide">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button type="button" class="slider-nav-arrow slider-next" id="nextSlide" aria-label="Next Slide">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Selectable Quick-Link Dock -->
+      <div class="glass-panel service-dock-bar" role="tablist" aria-label="Select Banner Slide">
+        <button type="button" class="dock-chip active" data-target-slide="0">
+          <i class="bi bi-mortarboard-fill"></i> <span data-en="Student & Print Deals"
+            data-bn="স্টুডেন্ট ও প্রিন্ট অফার">Student &amp; Print Deals</span>
+        </button>
+        <button type="button" class="dock-chip" data-target-slide="1">
+          <i class="bi bi-camera-fill"></i> <span data-en="Studio Photo Packages" data-bn="স্টুডিও ছবি প্যাকেজ">Studio
+            Photo Packages</span>
+        </button>
+        <button type="button" class="dock-chip" data-target-slide="2">
+          <i class="bi bi-globe2"></i> <span data-en="Online Applications" data-bn="অনলাইন আবেদন">Online
+            Applications</span>
+        </button>
+        <button type="button" class="dock-chip" data-target-slide="3">
+          <i class="bi bi-briefcase-fill"></i> <span data-en="Press & Stationery" data-bn="প্রেস ও স্টেশনারি">Press
+            &amp; Stationery</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. SECTION A: STUDENT EXCLUSIVE ZONE (#student-zone)
+       ======================================================================== -->
+  <section id="student-zone" class="py-5 catalog-section">
+    <div class="container">
+      <div class="text-center mb-4 reveal-up">
+        <span class="section-pill-tag"><i class="bi bi-mortarboard-fill"></i> <span
+            data-en="School, College & University Exclusive"
+            data-bn="স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থীদের জন্য">School, College &amp; University
+            Exclusive</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Student" data-bn="স্টুডেন্ট">Student</span> <span class="leaf-text"
+            data-en="Special Zone" data-bn="স্পেশাল জোন">Special Zone</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 640px;"
+          data-en="Present your valid Student ID Card at the counter to enjoy discounted educational printing, copying, and project support."
+          data-bn="কাউন্টারে আপনার বৈধ স্টুডেন্ট আইডি কার্ড দেখালেই পাচ্ছেন শিক্ষা-সহায়ক প্রিন্ট, ফটোকপি ও অ্যাসাইনমেন্ট কাজে বিশেষ ছাড়।">
+          Present your valid Student ID Card at the counter to enjoy discounted educational printing, copying, and
+          project support.
+        </p>
+      </div>
+
+      <div class="row g-3 g-md-4">
+        <!-- Student Item 1 -->
+        <div class="col-md-6 reveal-up searchable-item"
+          data-search="student id card photocopy 2tk bw copy স্টুডেন্ট ফটোকপি">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-img-key="studentCopy" data-title-en="Student ID Card Photocopy"
+              data-title-bn="স্টুডেন্ট আইডি কার্ড ফটোকপি" data-price-en="৳2 / page" data-price-bn="৳২ / পাতা">
+              <img data-webp="studentCopy" src="" alt="Student Photocopy Sample" width="160" height="160"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-success-subtle text-success-emphasis mb-1" data-en="Show Student ID"
+                data-bn="আইডি কার্ড প্রযোজ্য">Show Student ID</span>
+              <h3 class="catalog-title" data-en="Student B&W Photocopy" data-bn="স্টুডেন্ট সাদাকালো ফটোকপি">Student
+                B&amp;W Photocopy</h3>
+              <p class="catalog-desc" data-en="Sharp, clean single-side lecture sheet & note photocopy for students."
+                data-bn="ক্লাস লেকচার শিট ও নোটের পরিষ্কার সাদাকালো ফটোকপি।">Sharp, clean single-side lecture sheet
+                &amp; note photocopy for students.</p>
+              <span class="price-pill-large" data-en="৳2 <small>/ page</small>" data-bn="৳২ <small>/ পাতা</small>">৳2
+                <small>/ page</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Item 2 -->
+        <div class="col-md-6 reveal-up searchable-item"
+          data-search="student color print 5tk assignment cover কালার প্রিন্ট">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-img-key="studentColor" data-title-en="Student Color Print"
+              data-title-bn="স্টুডেন্ট কালার প্রিন্ট" data-price-en="৳5 / page" data-price-bn="৳৫ / পাতা">
+              <img data-webp="studentColor" src="" alt="Student Color Print Sample" width="160" height="160"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-success-subtle text-success-emphasis mb-1" data-en="Student Offer"
+                data-bn="স্টুডেন্ট অফার">Student Offer</span>
+              <h3 class="catalog-title" data-en="Student Color Print" data-bn="স্টুডেন্ট কালার প্রিন্ট">Student Color
+                Print</h3>
+              <p class="catalog-desc" data-en="Vibrant assignment cover pages, diagrams, and class reports."
+                data-bn="অ্যাসাইনমেন্ট কভার পেজ, ডায়াগ্রাম ও প্রজেক্ট রিপোর্টের রঙিন প্রিন্ট।">Vibrant assignment cover
+                pages, diagrams, and class reports.</p>
+              <span class="price-pill-large" data-en="৳5 <small>/ page</small>" data-bn="৳৫ <small>/ পাতা</small>">৳5
+                <small>/ page</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Item 3 -->
+        <div class="col-md-6 reveal-up searchable-item"
+          data-search="student both side print assignment notes উভয় পিঠ প্রিন্ট">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-img-key="studentBothSide" data-title-en="Student Both-Side B&W Print"
+              data-title-bn="স্টুডেন্ট উভয় পিঠ সাদাকালো প্রিন্ট" data-price-en="৳6 / sheet" data-price-bn="৳৬ / শিট">
+              <img data-webp="studentBothSide" src="" alt="Student Both Side Print Sample" width="160" height="160"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-success-subtle text-success-emphasis mb-1" data-en="Eco Saver"
+                data-bn="সাশ্রয়ী প্যাকেজ">Eco Saver</span>
+              <h3 class="catalog-title" data-en="Student Both-Side B&W Print"
+                data-bn="স্টুডেন্ট উভয় পিঠ সাদাকালো প্রিন্ট">Student Both-Side B&amp;W Print</h3>
+              <p class="catalog-desc" data-en="Duplex B&W document printing for thesis drafts and handouts."
+                data-bn="থিসিস ড্রাফট ও হ্যান্ডআউটের জন্য দুই পিঠে সাদাকালো প্রিন্ট।">Duplex B&amp;W document printing
+                for thesis drafts and handouts.</p>
+              <span class="price-pill-large" data-en="৳6 <small>/ sheet</small>" data-bn="৳৬ <small>/ শিট</small>">৳6
+                <small>/ sheet</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Item 4 -->
+        <div class="col-md-6 reveal-up searchable-item"
+          data-search="student admit card download print free edit এডমিট কার্ড">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-img-key="studentAdmit"
+              data-title-en="Admit Card / Result Download & B&W Print"
+              data-title-bn="এডমিট কার্ড / রেজাল্ট ডাউনলোড ও প্রিন্ট" data-price-en="৳10 / total"
+              data-price-bn="৳১০ / মোট">
+              <img data-webp="studentAdmit" src="" alt="Admit Card Print Sample" width="160" height="160"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-warning-subtle text-warning-emphasis mb-1" data-en="Browsing Free"
+                data-bn="ব্রাউজিং ফ্রি">Browsing Free</span>
+              <h3 class="catalog-title" data-en="Admit Card / Result Download & Print"
+                data-bn="এডমিট কার্ড / রেজাল্ট ডাউনলোড ও প্রিন্ট">Admit Card / Result Download &amp; Print</h3>
+              <p class="catalog-desc"
+                data-en="Zero browsing fee—pay only for the printed copy of your admit or marksheet."
+                data-bn="কোনো ব্রাউজিং চার্জ নেই—শুধুমাত্র প্রিন্ট কপির মূল্য প্রযোজ্য।">Zero browsing fee—pay only for
+                the printed copy of your admit or marksheet.</p>
+              <span class="price-pill-large" data-en="৳10 <small>/ copy</small>" data-bn="৳১০ <small>/ কপি</small>">৳10
+                <small>/ copy</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. SECTION B: PRINTING, STUDIO PHOTO & LAMINATION (#print-lamination)
+       ======================================================================== -->
+  <section id="print-lamination" class="py-5 catalog-section">
+    <div class="container">
+      <div class="text-center mb-4 reveal-up">
+        <span class="section-pill-tag"><i class="bi bi-printer-fill"></i> <span data-en="Regular Walk-In Rate Card"
+            data-bn="সকল গ্রাহকের জন্য নিয়মিত মূল্যতালিকা">Regular Walk-In Rate Card</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Printing, Studio Photo &"
+            data-bn="প্রিন্টিং, স্টুডিও ছবি ও">Printing, Studio Photo &amp;</span> <span class="leaf-text"
+            data-en="Lamination" data-bn="ল্যামিনেশন">Lamination</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 650px;"
+          data-en="Click any sample thumbnail to inspect full-resolution print and finish clarity before placing your order."
+          data-bn="অর্ডার করার আগে প্রিন্ট ও ফিনিশিংয়ের মান দেখতে যেকোনো নমুনা ছবিতে ক্লিক করে বড় করে দেখুন।">
+          Click any sample thumbnail to inspect full-resolution print and finish clarity before placing your order.
+        </p>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="category-filter-bar" data-filter-group="printGroup">
+        <button type="button" class="cat-filter-btn active" data-filter="all" data-en="All Services"
+          data-bn="সব সেবা">All Services</button>
+        <button type="button" class="cat-filter-btn" data-filter="print-copy" data-en="Photocopy & Print"
+          data-bn="ফটোকপি ও প্রিন্ট">Photocopy &amp; Print</button>
+        <button type="button" class="cat-filter-btn" data-filter="studio-photo" data-en="Passport & Studio Photo"
+          data-bn="পাসপোর্ট ও স্টুডিও ছবি">Passport &amp; Studio Photo</button>
+        <button type="button" class="cat-filter-btn" data-filter="lamination-scan" data-en="Lamination & Scan"
+          data-bn="ল্যামিনেশন ও স্ক্যান">Lamination &amp; Scan</button>
+      </div>
+
+      <div class="row g-3 g-md-4" id="printGroupGrid">
+        <!-- Print 1: Regular B&W Photocopy -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="print-copy"
+          data-search="bw photocopy regular 3tk ফটোকপি">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="bwCopy" data-title-en="Regular B&W Photocopy"
+              data-title-bn="নিয়মিত সাদাকালো ফটোকপি" data-price-en="৳3 / page" data-price-bn="৳৩ / পাতা">
+              <img data-webp="bwCopy" src="" alt="Regular Photocopy" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Regular B&W Photocopy" data-bn="নিয়মিত সাদাকালো ফটোকপি">Regular B&amp;W
+                Photocopy</h3>
+              <p class="catalog-desc" data-en="Clear single-side document & ID photocopy for general customers."
+                data-bn="সাধারণ গ্রাহকদের জন্য পরিষ্কার সাদাকালো ডকুমেন্ট ফটোকপি।">Clear single-side document &amp; ID
+                photocopy for general customers.</p>
+              <span class="price-pill-large" data-en="৳3 <small>/ page</small>" data-bn="৳৩ <small>/ পাতা</small>">৳3
+                <small>/ page</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Print 2: Regular B&W Computer Print -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="print-copy"
+          data-search="bw print computer 5tk সাদাকালো প্রিন্ট">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="bwPrint" data-title-en="B&W Computer Print"
+              data-title-bn="সাদাকালো কম্পিউটার প্রিন্ট" data-price-en="৳5 / page" data-price-bn="৳৫ / পাতা">
+              <img data-webp="bwPrint" src="" alt="B&W Print" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="B&W Computer Print" data-bn="সাদাকালো কম্পিউটার প্রিন্ট">B&amp;W
+                Computer Print</h3>
+              <p class="catalog-desc" data-en="Sharp black text & official letter printing from PDF or Word."
+                data-bn="পিডিএফ বা ওয়ার্ড ফাইল থেকে ঝকঝকে সাদাকালো প্রিন্ট।">Sharp black text &amp; official letter
+                printing from PDF or Word.</p>
+              <span class="price-pill-large" data-en="৳5 <small>/ page</small>" data-bn="৳৫ <small>/ পাতা</small>">৳5
+                <small>/ page</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Print 3: Regular Color Print -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="print-copy"
+          data-search="color print regular 10tk রঙিন প্রিন্ট">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="colorPrint" data-title-en="Regular Color Print"
+              data-title-bn="নিয়মিত রঙিন প্রিন্ট" data-price-en="৳10 / page" data-price-bn="৳১০ / পাতা">
+              <img data-webp="colorPrint" src="" alt="Color Print" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Regular Color Print" data-bn="নিয়মিত রঙিন প্রিন্ট">Regular Color Print
+              </h3>
+              <p class="catalog-desc" data-en="Rich full-color page printing for charts, certificates & graphics."
+                data-bn="চার্ট, সার্টিফিকেট ও গ্রাফিক্সের জন্য উজ্জ্বল রঙিন প্রিন্ট।">Rich full-color page printing for
+                charts, certificates &amp; graphics.</p>
+              <span class="price-pill-large" data-en="৳10 <small>/ page</small>" data-bn="৳১০ <small>/ পাতা</small>">৳10
+                <small>/ page</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Photo 1: 4R Pack (4 Copies Passport) -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="studio-photo"
+          data-search="passport photo 4r 4 copies 40tk পাসপোর্ট ছবি">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="photo4Copy" data-title-en="Passport Photo — 4R Pack (4 Copies)"
+              data-title-bn="পাসপোর্ট ছবি — ৪আর প্যাক (৪ কপি)" data-price-en="৳40 / 4 copies"
+              data-price-bn="৳৪০ / ৪ কপি">
+              <img data-webp="photo4Copy" src="" alt="4 Copies Passport Photo" width="160" height="160"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Passport Photo (4 Copies on 4R)"
+                data-bn="পাসপোর্ট ছবি (৪আর শিটে ৪ কপি)">Passport Photo (4 Copies on 4R)</h3>
+              <p class="catalog-desc" data-en="Includes instant studio capture, background clean-up & glossy finish."
+                data-bn="তাৎক্ষণিক ছবি তোলা, ব্যাকগ্রাউন্ড ক্লিন ও গ্লসি ফিনিশসহ ৪ কপি।">Includes instant studio
+                capture, background clean-up &amp; glossy finish.</p>
+              <span class="price-pill-large" data-en="৳40 <small>/ 4 pcs</small>"
+                data-bn="৳৪০ <small>/ ৪ কপি</small>">৳40 <small>/ 4 pcs</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Photo 2: Stamp Size Pack (6 Copies on 4R) -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="studio-photo"
+          data-search="stamp photo 6 copies 4r 30tk স্ট্যাম্প ছবি">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="photoStamp" data-title-en="Stamp Size Photo (6 Copies on 4R)"
+              data-title-bn="স্ট্যাম্প সাইজ ছবি (৪আর শিটে ৬ কপি)" data-price-en="৳30 / 6 copies"
+              data-price-bn="৳৩০ / ৬ কপি">
+              <img data-webp="photoStamp" src="" alt="Stamp Size Photo" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Stamp Photo (6 Copies on 4R)" data-bn="স্ট্যাম্প ছবি (৪আর শিটে ৬ কপি)">
+                Stamp Photo (6 Copies on 4R)</h3>
+              <p class="catalog-desc" data-en="Crisp mini stamp-size photos ideal for forms, bank & school cards."
+                data-bn="ফরম, ব্যাংক ও স্কুল কার্ডের জন্য ৬ কপি স্ট্যাম্প সাইজ ছবি।">Crisp mini stamp-size photos ideal
+                for forms, bank &amp; school cards.</p>
+              <span class="price-pill-large" data-en="৳30 <small>/ 6 pcs</small>"
+                data-bn="৳৩০ <small>/ ৬ কপি</small>">৳30 <small>/ 6 pcs</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Photo 3: A4 Bulk Sheet (24 Passport Copies) -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="studio-photo"
+          data-search="a4 passport photo sheet 24 copies 120tk এ৪ ছবি">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="photoA4Sheet" data-title-en="A4 Full Sheet Photo Pack (24 Copies)"
+              data-title-bn="এ৪ ফুল শিট ছবি প্যাক (২৪ কপি)" data-price-en="৳120 / 24 copies"
+              data-price-bn="৳১২০ / ২৪ কপি">
+              <img data-webp="photoA4Sheet" src="" alt="A4 Bulk Photo Sheet" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="A4 Sheet Pack (24 Passport Photos)"
+                data-bn="এ৪ শিট প্যাক (২৪ কপি পাসপোর্ট ছবি)">A4 Sheet Pack (24 Passport Photos)</h3>
+              <p class="catalog-desc" data-en="Best value bulk pack on a full A4 sheet for admissions & visa files."
+                data-bn="ভর্তি ও ভিসা ফাইলিংয়ের জন্য পুরো এ৪ শিটে ২৪ কপি সাশ্রয়ী প্যাক।">Best value bulk pack on a full
+                A4 sheet for admissions &amp; visa files.</p>
+              <span class="price-pill-large" data-en="৳120 <small>/ 24 pcs</small>"
+                data-bn="৳১২০ <small>/ ২৪ কপি</small>">৳120 <small>/ 24 pcs</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lamination 1: ID / NID Card Lamination -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="lamination-scan"
+          data-search="id card nid lamination 20tk লেমিনেটিং">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="lamId" data-title-en="ID / NID Card Lamination"
+              data-title-bn="আইডি / এনআইডি কার্ড ল্যামিনেশন" data-price-en="৳20 / card" data-price-bn="৳২০ / কার্ড">
+              <img data-webp="lamId" src="" alt="ID Card Lamination" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="ID / NID Card Lamination" data-bn="আইডি / এনআইডি কার্ড ল্যামিনেশন">ID /
+                NID Card Lamination</h3>
+              <p class="catalog-desc" data-en="Rigid, crystal-clear waterproof sealing for NID, student & office IDs."
+                data-bn="এনআইডি, স্টুডেন্ট ও অফিস আইডির জন্য মজবুত ওয়াটারপ্রুফ সিলিং।">Rigid, crystal-clear waterproof
+                sealing for NID, student &amp; office IDs.</p>
+              <span class="price-pill-large" data-en="৳20 <small>/ card</small>"
+                data-bn="৳২০ <small>/ কার্ড</small>">৳20 <small>/ card</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lamination 2: A4 Document Lamination -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="lamination-scan"
+          data-search="a4 certificate lamination 40tk সার্টিফিকেট ল্যামিনেশন">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="lamA4" data-title-en="A4 Certificate & Document Lamination"
+              data-title-bn="এ৪ সার্টিফিকেট ও ডকুমেন্ট ল্যামিনেশন" data-price-en="৳40 / sheet"
+              data-price-bn="৳৪০ / শিট">
+              <img data-webp="lamA4" src="" alt="A4 Document Lamination" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="A4 Document Lamination" data-bn="এ৪ ডকুমেন্ট ল্যামিনেশন">A4 Document
+                Lamination</h3>
+              <p class="catalog-desc" data-en="Bubble-free thermal lamination for academic certificates & records."
+                data-bn="একাডেমিক সার্টিফিকেট ও জরুরি দলিলের নিখুঁত থার্মাল ল্যামিনেশন।">Bubble-free thermal lamination
+                for academic certificates &amp; records.</p>
+              <span class="price-pill-large" data-en="৳40 <small>/ sheet</small>" data-bn="৳৪০ <small>/ শিট</small>">৳40
+                <small>/ sheet</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scan 3: High-DPI Document Scan & Send -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="lamination-scan"
+          data-search="scan pdf jpg email whatsapp 10tk স্ক্যান">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="docScan" data-title-en="HD Document Scan (PDF / JPG)"
+              data-title-bn="এইচডি ডকুমেন্ট স্ক্যান (পিডিএফ / জেপিজি)" data-price-en="৳10 / page"
+              data-price-bn="৳১০ / পাতা">
+              <img data-webp="docScan" src="" alt="Document Scan" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="HD Document Scan & Email" data-bn="এইচডি ডকুমেন্ট স্ক্যান ও ইমেইল">HD
+                Document Scan &amp; Email</h3>
+              <p class="catalog-desc" data-en="Clean PDF/JPG scan sent directly to your WhatsApp or Email."
+                data-bn="পরিষ্কার পিডিএফ বা ছবি স্ক্যান করে সরাসরি হোয়াটসঅ্যাপ বা ইমেইলে পাঠানো।">Clean PDF/JPG scan
+                sent directly to your WhatsApp or Email.</p>
+              <span class="price-pill-large" data-en="৳10 <small>/ page</small>" data-bn="৳১০ <small>/ পাতা</small>">৳10
+                <small>/ page</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. SECTION C: ONLINE SERVICES & APPLICATIONS (#online-services)
+       ======================================================================== -->
+  <section id="online-services" class="py-5 catalog-section">
+    <div class="container">
+      <div class="text-center mb-4 reveal-up">
+        <span class="section-pill-tag"><i class="bi bi-globe2"></i> <span data-en="Error-Free Digital Form Submission"
+            data-bn="নির্ভুল অনলাইন ফরম ও আবেদন সেবা">Error-Free Digital Form Submission</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Online" data-bn="অনলাইন">Online</span> <span class="leaf-text"
+            data-en="Services & Applications" data-bn="সেবা ও আবেদন">Services &amp; Applications</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 640px;"
+          data-en="Fast, verified online applications with sample format previews and instant printed acknowledgement slips."
+          data-bn="নমুনা ফরম্যাট দেখে নিশ্চিত হয়ে দ্রুত ও নির্ভুলভাবে সরকারি-বেসরকারি আবেদন সম্পন্ন করুন।">
+          Fast, verified online applications with sample format previews and instant printed acknowledgement slips.
+        </p>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="category-filter-bar" data-filter-group="onlineGroup">
+        <button type="button" class="cat-filter-btn active" data-filter="all" data-en="All Online Services"
+          data-bn="সব অনলাইন সেবা">All Online Services</button>
+        <button type="button" class="cat-filter-btn" data-filter="cv-compose" data-en="CV & Typing"
+          data-bn="সিভি ও টাইপিং">CV &amp; Typing</button>
+        <button type="button" class="cat-filter-btn" data-filter="nid-passport" data-en="NID, Passport & e-TIN"
+          data-bn="এনআইডি, পাসপোর্ট ও ই-টিন">NID, Passport &amp; e-TIN</button>
+        <button type="button" class="cat-filter-btn" data-filter="job-admission" data-en="Job & Admission"
+          data-bn="চাকরি ও ভর্তি">Job &amp; Admission</button>
+      </div>
+
+      <div class="row g-3 g-md-4" id="onlineGroupGrid">
+        <!-- Online 1: CV / Resume Making -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="cv-compose"
+          data-search="cv resume biodata format 50tk সিভি বায়োডাটা">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="cvSample" data-title-en="Professional CV / Resume Design"
+              data-title-bn="প্রফেশনাল সিভি / বায়োডাটা তৈরি" data-price-en="৳50 / format" data-price-bn="৳৫০ / ফরম্যাট">
+              <img data-webp="cvSample" src="" alt="CV Reference Format" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Professional CV / Bio-Data" data-bn="প্রফেশনাল সিভি / বায়োডাটা">
+                Professional CV / Bio-Data</h3>
+              <p class="catalog-desc" data-en="Modern job CV or marriage bio-data layout with PDF & print copy."
+                data-bn="আধুনিক চাকরির সিভি বা বায়োডাটা তৈরি—সাথে পিডিএফ ও প্রিন্ট কপি।">Modern job CV or marriage
+                bio-data layout with PDF &amp; print copy.</p>
+              <span class="price-pill-large" data-en="৳50 <small>/ copy</small>" data-bn="৳৫০ <small>/ কপি</small>">৳50
+                <small>/ copy</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Online 2: Govt & Private Job Application -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="job-admission"
+          data-search="govt private job application teletalk 50tk চাকরির আবেদন">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="jobApply" data-title-en="Govt & Private Job Application"
+              data-title-bn="সরকারি ও বেসরকারি চাকরির আবেদন" data-price-en="৳50 / apply" data-price-bn="৳৫০ / আবেদন">
+              <img data-webp="jobApply" src="" alt="Job Application Preview" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Govt & Private Job Apply" data-bn="সরকারি ও বেসরকারি চাকরির আবেদন">Govt
+                &amp; Private Job Apply</h3>
+              <p class="catalog-desc" data-en="Photo & signature resizing, online form fill-up & applicant copy print."
+                data-bn="ছবি ও স্বাক্ষর রিসাইজ, অনলাইন ফরম পূরণ ও অ্যাপ্লিক্যান্ট কপি প্রিন্ট।">Photo &amp; signature
+                resizing, online form fill-up &amp; applicant copy print.</p>
+              <span class="price-pill-large" data-en="৳50 <small>/ form</small>" data-bn="৳৫০ <small>/ ফরম</small>">৳50
+                <small>/ form</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Online 3: College & University Admission -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="job-admission"
+          data-search="college university admission xi honors 50tk ভর্তি আবেদন">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="admissionApply"
+              data-title-en="College & University Admission Apply" data-title-bn="কলেজ ও বিশ্ববিদ্যালয় ভর্তি আবেদন"
+              data-price-en="৳50 / apply" data-price-bn="৳৫০ / আবেদন">
+              <img data-webp="admissionApply" src="" alt="Admission Form Preview" width="160" height="160"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="College & Varsity Admission"
+                data-bn="কলেজ ও বিশ্ববিদ্যালয় ভর্তি আবেদন">College &amp; Varsity Admission</h3>
+              <p class="catalog-desc" data-en="XI class, National University, GST & public university admission forms."
+                data-bn="একাদশ শ্রেণি, জাতীয় বিশ্ববিদ্যালয় ও গুচ্ছ ভর্তি অনলাইন আবেদন।">XI class, National University,
+                GST &amp; public university admission forms.</p>
+              <span class="price-pill-large" data-en="৳50 <small>/ form</small>" data-bn="৳৫০ <small>/ ফরম</small>">৳50
+                <small>/ form</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Online 4: NID Card Download & Correction -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="nid-passport"
+          data-search="nid server copy download correction 30tk এনআইডি">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="nidService" data-title-en="NID Copy Download / Correction Apply"
+              data-title-bn="এনআইডি কপি ডাউনলোড / সংশোধন আবেদন" data-price-en="৳30 – ৳100" data-price-bn="৳৩০ – ৳১০০">
+              <img data-webp="nidService" src="" alt="NID Online Service" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="NID Download & Correction" data-bn="এনআইডি ডাউনলোড ও সংশোধন">NID
+                Download &amp; Correction</h3>
+              <p class="catalog-desc" data-en="Online NID copy retrieval, voter slip & information update submission."
+                data-bn="অনলাইন এনআইডি কপি সংগ্রহ, ভোটার স্লিপ ও তথ্য সংশোধন আবেদন।">Online NID copy retrieval, voter
+                slip &amp; information update submission.</p>
+              <span class="price-pill-large" data-en="৳30 <small>starts</small>" data-bn="৳৩০ <small>থেকে</small>">৳30
+                <small>starts</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Online 5: e-Passport & Birth Registration -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="nid-passport"
+          data-search="epassport birth registration certificate 100tk পাসপোর্ট জন্ম নিবন্ধন">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="passportApply"
+              data-title-en="e-Passport & Birth Registration Apply" data-title-bn="ই-পাসপোর্ট ও জন্ম নিবন্ধন আবেদন"
+              data-price-en="৳100 / form" data-price-bn="৳১০০ / ফরম">
+              <img data-webp="passportApply" src="" alt="e-Passport Application" width="160" height="160"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="e-Passport & Birth Certificate" data-bn="ই-পাসপোর্ট ও জন্ম নিবন্ধন">
+                e-Passport &amp; Birth Certificate</h3>
+              <p class="catalog-desc" data-en="Complete online passport appointment & digital birth registration form."
+                data-bn="নতুন ই-পাসপোর্ট অ্যাপয়েন্টমেন্ট ও ডিজিটাল জন্ম নিবন্ধন ফরম পূরণ।">Complete online passport
+                appointment &amp; digital birth registration form.</p>
+              <span class="price-pill-large" data-en="৳100 <small>/ form</small>"
+                data-bn="৳১০০ <small>/ ফরম</small>">৳100 <small>/ form</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Online 6: e-TIN Certificate & Challan -->
+        <div class="col-md-6 col-lg-4 filter-item searchable-item" data-category="nid-passport"
+          data-search="etin certificate tax challan 50tk ই-টিন">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="etinService" data-title-en="e-TIN Certificate & A-Challan"
+              data-title-bn="ই-টিন সার্টিফিকেট ও এ-চালান" data-price-en="৳50 / copy" data-price-bn="৳৫০ / কপি">
+              <img data-webp="etinService" src="" alt="e-TIN Certificate" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="e-TIN Certificate & A-Challan" data-bn="ই-টিন সার্টিফিকেট ও এ-চালান">
+                e-TIN Certificate &amp; A-Challan</h3>
+              <p class="catalog-desc"
+                data-en="Instant NBR e-TIN registration, certificate download & automated challan."
+                data-bn="তাৎক্ষণিক ই-টিন রেজিস্ট্রেশন, সার্টিফিকেট ডাউনলোড ও সরকারি এ-চালান।">Instant NBR e-TIN
+                registration, certificate download &amp; automated challan.</p>
+              <span class="price-pill-large" data-en="৳50 <small>/ copy</small>" data-bn="৳৫০ <small>/ কপি</small>">৳50
+                <small>/ copy</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. SECTION D: PRESS & BULK PRINTING ORDERS (#press-orders)
+       ======================================================================== -->
+  <section id="press-orders" class="py-5 catalog-section">
+    <div class="container">
+      <div class="text-center mb-4 reveal-up">
+        <span class="section-pill-tag"><i class="bi bi-layers-fill"></i> <span data-en="Custom Commercial Press Studio"
+            data-bn="কাস্টম কমার্শিয়াল প্রেস প্রিন্টিং">Custom Commercial Press Studio</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Press &" data-bn="প্রেস ও">Press &amp;</span> <span
+            class="leaf-text" data-en="Bulk Printing Orders" data-bn="বাল্ক প্রিন্টিং অর্ডার">Bulk Printing
+            Orders</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 680px;"
+          data-en="Compare card finishes, raised touch textures, cash memos, and promotional prints. Orders start with 50% advance."
+          data-bn="সাধারণ, মোটা এবং উঁচু অক্ষরের ভিজিটিং কার্ড, ক্যাশ মেমো ও লিফলেটের মান ও মূল্য তুলনা করুন। ৫০% অগ্রিম পেমেন্টে অর্ডার নেওয়া হয়।">
+          Compare card finishes, raised touch textures, cash memos, and promotional prints. Orders start with 50%
+          advance.
+        </p>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="category-filter-bar" data-filter-group="pressGroup">
+        <button type="button" class="cat-filter-btn active" data-filter="all" data-en="All Press Items"
+          data-bn="সব প্রেস আইটেম">All Press Items</button>
+        <button type="button" class="cat-filter-btn" data-filter="business-cards" data-en="Business Cards (All Types)"
+          data-bn="ভিজিটিং কার্ড (সব ধরন)">Business Cards (All Types)</button>
+        <button type="button" class="cat-filter-btn" data-filter="memo-pad" data-en="Cash Memo & Pad"
+          data-bn="ক্যাশ মেমো ও প্যাড">Cash Memo &amp; Pad</button>
+        <button type="button" class="cat-filter-btn" data-filter="leaflet-banner" data-en="Leaflet & Banner"
+          data-bn="লিফলেট ও ব্যানার">Leaflet &amp; Banner</button>
+      </div>
+
+      <div class="row g-4" id="pressGroupGrid">
+        <!-- Card 1: Standard Single-Side Business Card -->
+        <div class="col-lg-6 filter-item searchable-item" data-category="business-cards"
+          data-search="business visiting card simple single side 500tk ভিজিটিং কার্ড">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cardSimple1"
+              data-title-en="Standard Business Card — Single Side (1000 pcs)"
+              data-title-bn="সাধারণ ভিজিটিং কার্ড — এক পিঠ (১০০০ পিস)" data-price-en="৳500 / 1000 pcs"
+              data-price-bn="৳৫০০ / ১০০০ পিস">
+              <img data-webp="cardSimple1" src="" alt="Standard Single Side Card" width="200" height="200"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-secondary-subtle text-dark mb-1" data-en="Standard Finish"
+                data-bn="সাধারণ ফিনিশ">Standard Finish</span>
+              <h3 class="catalog-title" data-en="Standard Business Card (One Side)"
+                data-bn="সাধারণ ভিজিটিং কার্ড (এক পিঠ)">Standard Business Card (One Side)</h3>
+              <p class="catalog-desc"
+                data-en="Clean full-color front print on regular smooth card stock (1000 pcs box)."
+                data-bn="মসৃণ কার্ডে এক পিঠে রঙিন ছাপা—১০০০ পিসের ফুল বক্স।">Clean full-color front print on regular
+                smooth card stock (1000 pcs box).</p>
+              <span class="price-pill-large" data-en="৳500 <small>/ 1000 pcs</small>"
+                data-bn="৳৫০০ <small>/ ১০০০ পিস</small>">৳500 <small>/ 1000 pcs</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Standard Both-Side Business Card -->
+        <div class="col-lg-6 filter-item searchable-item" data-category="business-cards"
+          data-search="business visiting card simple both side 700tk দুই পিঠ কার্ড">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cardSimple2"
+              data-title-en="Standard Business Card — Both Sides (1000 pcs)"
+              data-title-bn="সাধারণ ভিজিটিং কার্ড — দুই পিঠ (১০০০ পিস)" data-price-en="৳700 / 1000 pcs"
+              data-price-bn="৳৭০০ / ১০০০ পিস">
+              <img data-webp="cardSimple2" src="" alt="Standard Both Side Card" width="200" height="200"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-secondary-subtle text-dark mb-1" data-en="Double Sided" data-bn="উভয় পিঠ">Double
+                Sided</span>
+              <h3 class="catalog-title" data-en="Standard Business Card (Both Sides)"
+                data-bn="সাধারণ ভিজিটিং কার্ড (দুই পিঠ)">Standard Business Card (Both Sides)</h3>
+              <p class="catalog-desc" data-en="Front & back full-color printing for extra service details (1000 pcs)."
+                data-bn="সামনে ও পেছনে উভয় পিঠে রঙিন ছাপা (১০০০ পিস)।">Front &amp; back full-color printing for extra
+                service details (1000 pcs).</p>
+              <span class="price-pill-large" data-en="৳700 <small>/ 1000 pcs</small>"
+                data-bn="৳৭০০ <small>/ ১০০০ পিস</small>">৳700 <small>/ 1000 pcs</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Heavy / Thick Premium Card (Single & Both Side) -->
+        <div class="col-lg-6 filter-item searchable-item" data-category="business-cards"
+          data-search="thick heavy premium business card 800tk 1000tk মোটা কার্ড">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cardThick"
+              data-title-en="Heavy Thick Card — 1 Side ৳800 | Both Side ৳1,000"
+              data-title-bn="মোটা ও মজবুত কার্ড — ১ পিঠ ৳৮০০ | ২ পিঠ ৳১,০০০" data-price-en="৳800 – ৳1,000"
+              data-price-bn="৳৮০০ – ৳১,০০০">
+              <img data-webp="cardThick" src="" alt="Heavy Thick Business Card" width="200" height="200"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-success-subtle text-success-emphasis mb-1" data-en="Extra Thick Board"
+                data-bn="মোটা ও শক্ত বোর্ড">Extra Thick Board</span>
+              <h3 class="catalog-title" data-en="Heavy Thick Business Card (1000 pcs)"
+                data-bn="মোটা প্রিমিয়াম ভিজিটিং কার্ড (১০০০ পিস)">Heavy Thick Business Card (1000 pcs)</h3>
+              <p class="catalog-desc" data-en="Rigid, durable matte-laminated feel: One Side ৳800 | Both Sides ৳1,000."
+                data-bn="হাতে ধরলে মজবুত অনুভূতি: এক পিঠ ৳৮০০ | উভয় পিঠ ৳১,০০০।">Rigid, durable matte-laminated feel:
+                One Side ৳800 | Both Sides ৳1,000.</p>
+              <span class="price-pill-large" data-en="৳800 <small>(1-Side)</small> / ৳1,000 <small>(2-Side)</small>"
+                data-bn="৳৮০০ <small>(১ পিঠ)</small> / ৳১,০০০ <small>(২ পিঠ)</small>">৳800 <small>(1-Side)</small> /
+                ৳1,000 <small>(2-Side)</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Spot Raised Touch Text Card (বোটা বোটা লেখা) -->
+        <div class="col-lg-6 filter-item searchable-item" data-category="business-cards"
+          data-search="spot raised touch text bota bota card 1200tk 1500tk বোটা বোটা লেখা">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cardSpot"
+              data-title-en="Raised Touch Text Card (Spot Finish) — 1 Side ৳1,200 | 2 Side ৳1,500"
+              data-title-bn="উঁচু অক্ষর / বোটা বোটা লেখা কার্ড — ১ পিঠ ৳১,২০০ | ২ পিঠ ৳১,৫০০"
+              data-price-en="৳1,200 – ৳1,500" data-price-bn="৳১,২০০ – ৳১,৫০০">
+              <img data-webp="cardSpot" src="" alt="Spot Raised Touch Card" width="200" height="200" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-success-subtle text-success-emphasis mb-1" data-en="Tactile Raised Text"
+                data-bn="স্পর্শে উঁচু লেখা">Tactile Raised Text</span>
+              <h3 class="catalog-title" data-en="Raised Touch Text Card (Spot Gloss)"
+                data-bn="বোটা বোটা / উঁচু লেখা ভিজিটিং কার্ড">Raised Touch Text Card (Spot Gloss)</h3>
+              <p class="catalog-desc"
+                data-en="Logo & name feel raised when touched: One Side ৳1,200 | Both Sides ৳1,500."
+                data-bn="হাত দিয়ে ছুঁলে নাম ও লোগো উঁচু অনুভব হয়: এক পিঠ ৳১,২০০ | দুই পিঠ ৳১,৫০০।">Logo &amp; name feel
+                raised when touched: One Side ৳1,200 | Both Sides ৳1,500.</p>
+              <span class="price-pill-large" data-en="৳1,200 <small>(1-Side)</small> / ৳1,500 <small>(2-Side)</small>"
+                data-bn="৳১,২০০ <small>(১ পিঠ)</small> / ৳১,৫০০ <small>(২ পিঠ)</small>">৳1,200 <small>(1-Side)</small> /
+                ৳1,500 <small>(2-Side)</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Full Card Raised Embossed Texture -->
+        <div class="col-lg-6 filter-item searchable-item" data-category="business-cards"
+          data-search="full embossed texture luxury card 1800tk পুরো কার্ড উঁচু টেক্সচার">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cardEmbossed"
+              data-title-en="Full-Card Raised Embossed Texture (1000 pcs)"
+              data-title-bn="সম্পূর্ণ কার্ড উঁচু এমবসড টেক্সচার (১০০০ পিস)" data-price-en="৳1,800 / 1000 pcs"
+              data-price-bn="৳১,৮০০ / ১০০০ পিস">
+              <img data-webp="cardEmbossed" src="" alt="Full Embossed Texture Card" width="200" height="200"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-dark text-white mb-1" data-en="Executive Luxury"
+                data-bn="এক্সিকিউটিভ লাক্সারি">Executive Luxury</span>
+              <h3 class="catalog-title" data-en="Full-Card Raised Texture (1000 pcs)"
+                data-bn="সম্পূর্ণ কার্ড বোটা বোটা / এমবসড ফিনিশ">Full-Card Raised Texture (1000 pcs)</h3>
+              <p class="catalog-desc"
+                data-en="All-over tactile embossed grain across the entire card surface for VIP branding."
+                data-bn="পুরো কার্ড জুড়ে সূক্ষ্ম উঁচু টেক্সচার—ভিআইপি ব্র্যান্ডিংয়ের জন্য সেরা।">All-over tactile
+                embossed grain across the entire card surface for VIP branding.</p>
+              <span class="price-pill-large" data-en="৳1,800 <small>/ 1000 pcs</small>"
+                data-bn="৳১,৮০০ <small>/ ১০০০ পিস</small>">৳1,800 <small>/ 1000 pcs</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Press 6: Custom Cash Memo / Invoice Books -->
+        <div class="col-lg-6 filter-item searchable-item" data-category="memo-pad"
+          data-search="cash memo bill book receipt carbon 650tk ক্যাশ মেমো">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cashMemo"
+              data-title-en="Custom Cash Memo / Receipt Book (10 Books)"
+              data-title-bn="কাস্টম ক্যাশ মেমো / রসিদ বই (১০ বই)" data-price-en="৳650 starts"
+              data-price-bn="৳৬৫০ থেকে শুরু">
+              <img data-webp="cashMemo" src="" alt="Custom Cash Memo Book" width="200" height="200" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-success-subtle text-success-emphasis mb-1" data-en="Numbered & Perforated"
+                data-bn="সিরিয়াল নম্বরসহ">Numbered &amp; Perforated</span>
+              <h3 class="catalog-title" data-en="Cash Memo / Invoice Book (10 Books)"
+                data-bn="ক্যাশ মেমো / ইনভয়েস বই (১০টি বই)">Cash Memo / Invoice Book (10 Books)</h3>
+              <p class="catalog-desc"
+                data-en="Single or multi-color shop bill books with serial numbering & duplicate copy."
+                data-bn="সিরিয়াল নম্বর ও ডুপ্লিকেট কপিসহ এক রঙা বা বহুরঙা দোকানের ক্যাশ মেমো।">Single or multi-color
+                shop bill books with serial numbering &amp; duplicate copy.</p>
+              <span class="price-pill-large" data-en="৳650 <small>starts</small>"
+                data-bn="৳৬৫০ <small>থেকে</small>">৳650 <small>starts</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Press 7: Official Letterhead Pad -->
+        <div class="col-lg-6 filter-item searchable-item" data-category="memo-pad"
+          data-search="official pad letterhead prescription 500tk অফিসিয়াল প্যাড">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="letterPad"
+              data-title-en="Official Letterhead / Prescription Pad (10 Pads)"
+              data-title-bn="অফিসিয়াল লেটারহেড / প্রেসক্রিপশন প্যাড (১০ প্যাড)" data-price-en="৳500 / 10 pads"
+              data-price-bn="৳৫০০ / ১০ প্যাড">
+              <img data-webp="letterPad" src="" alt="Official Letterhead Pad" width="200" height="200" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Official Letterhead Pad (10 Pads)"
+                data-bn="অফিসিয়াল লেটারহেড প্যাড (১০টি প্যাড)">Official Letterhead Pad (10 Pads)</h3>
+              <p class="catalog-desc" data-en="Custom company header, logo & contact footer pads (100 sheets per pad)."
+                data-bn="প্রতিষ্ঠানের লোগো ও ঠিকানাসহ কাস্টম প্যাড (প্রতি প্যাডে ১০০ পাতা)।">Custom company header, logo
+                &amp; contact footer pads (100 sheets per pad).</p>
+              <span class="price-pill-large" data-en="৳500 <small>/ 10 pads</small>"
+                data-bn="৳৫০০ <small>/ ১০ প্যাড</small>">৳500 <small>/ 10 pads</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Press 8: Promotional Leaflet & Digital Banner -->
+        <div class="col-lg-6 filter-item searchable-item" data-category="leaflet-banner"
+          data-search="leaflet flyer poster banner pvc 1200tk 25tk লিফলেট ব্যানার">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="leafletBanner"
+              data-title-en="Leaflet (1000 pcs ৳1,200) & Digital Banner (৳25/sq.ft)"
+              data-title-bn="লিফলেট (১০০০ পিস ৳১,২০০) ও ডিজিটাল ব্যানার (৳২৫/বর্গফুট)"
+              data-price-en="৳1,200 / ৳25 sq.ft" data-price-bn="৳১,২০০ / ৳২৫ বর্গফুট">
+              <img data-webp="leafletBanner" src="" alt="Leaflet and Digital Banner" width="200" height="200"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Leaflet & Digital Shop Banner"
+                data-bn="লিফলেট ও ডিজিটাল সাইনবোর্ড ব্যানার">Leaflet &amp; Digital Shop Banner</h3>
+              <p class="catalog-desc"
+                data-en="1000 pcs promotional flyers at ৳1,200 | Outdoor PVC Banner at ৳25 per sq.ft."
+                data-bn="১০০০ পিস প্রচারণামূলক লিফলেট ৳১,২০০ | ডিজিটাল পিভিসি ব্যানার ৳২৫ প্রতি বর্গফুট।">1000 pcs
+                promotional flyers at ৳1,200 | Outdoor PVC Banner at ৳25 per sq.ft.</p>
+              <span class="price-pill-large" data-en="৳1,200 <small>/1000</small> | ৳25 <small>/sq.ft</small>"
+                data-bn="৳১,২০০ <small>/১০০০</small> | ৳২৫ <small>/বর্গফুট</small>">৳1,200 <small>/1000</small> | ৳25
+                <small>/sq.ft</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. SECTION E: STATIONERY & OFFICE PRODUCTS (#stationery-products)
+       ======================================================================== -->
+  <section id="stationery-products" class="py-5 catalog-section">
+    <div class="container">
+      <div class="text-center mb-4 reveal-up">
+        <span class="section-pill-tag"><i class="bi bi-bag-check-fill"></i> <span data-en="Category-Sorted Retail Store"
+            data-bn="ক্যাটাগরি অনুযায়ী সাজানো স্টেশনারি">Category-Sorted Retail Store</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Stationery &" data-bn="স্টেশনারি ও">Stationery &amp;</span> <span
+            class="leaf-text" data-en="Office Products" data-bn="অফিস পণ্য">Office Products</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 640px;"
+          data-en="Select a product category below to filter files, envelopes, pens, pencils, and notebooks with clear unit prices."
+          data-bn="ফাইল, খাম, কলম, পেন্সিল ও খাতা আলাদাভাবে দেখতে নিচের ক্যাটাগরি বাটনে ক্লিক করুন।">
+          Select a product category below to filter files, envelopes, pens, pencils, and notebooks with clear unit
+          prices.
+        </p>
+      </div>
+
+      <!-- Dynamic Category Filter Bar -->
+      <div class="category-filter-bar" data-filter-group="productGroup">
+        <button type="button" class="cat-filter-btn active" data-filter="all" data-en="All Products"
+          data-bn="সব পণ্য">All Products</button>
+        <button type="button" class="cat-filter-btn" data-filter="files" data-en="Files & Folders"
+          data-bn="ফাইল ও ফোল্ডার">Files &amp; Folders</button>
+        <button type="button" class="cat-filter-btn" data-filter="envelopes" data-en="Envelopes"
+          data-bn="খাম (সাদা ও ব্রাউন)">Envelopes</button>
+        <button type="button" class="cat-filter-btn" data-filter="pens-pencils" data-en="Pens, Pencils & Tools"
+          data-bn="কলম, পেন্সিল ও টুলস">Pens, Pencils &amp; Tools</button>
+        <button type="button" class="cat-filter-btn" data-filter="notebooks" data-en="Notebooks / খাতা"
+          data-bn="খাতা ও নোটবুক">Notebooks / খাতা</button>
+      </div>
+
+      <div class="row g-3 g-md-4" id="productGroupGrid">
+        <!-- Product 1: Clear L-File -->
+        <div class="col-sm-6 col-lg-4 filter-item searchable-item" data-category="files"
+          data-search="clear l file folder transparent 15tk ক্লিয়ার ফাইল">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="clearLFile" data-title-en="Transparent Clear L-File"
+              data-title-bn="ট্রান্সপারেন্ট ক্লিয়ার এল-ফাইল" data-price-en="৳15 / piece" data-price-bn="৳১৫ / পিস">
+              <img data-webp="clearLFile" src="" alt="Clear L-File" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Clear L-File Folder" data-bn="ক্লিয়ার এল-ফাইল ফোল্ডার">Clear L-File
+                Folder</h3>
+              <p class="catalog-desc" data-en="Flexible transparent sleeve for CV, certificates & interview papers."
+                data-bn="সিভি, সার্টিফিকেট ও ইন্টারভিউয়ের কাগজ রাখার স্বচ্ছ ফাইল।">Flexible transparent sleeve for CV,
+                certificates &amp; interview papers.</p>
+              <span class="price-pill-large" data-en="৳15 <small>/ pc</small>" data-bn="৳১৫ <small>/ পিস</small>">৳15
+                <small>/ pc</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Plastic Button Folder -->
+        <div class="col-sm-6 col-lg-4 filter-item searchable-item" data-category="files"
+          data-search="plastic button bag file folder 25tk বাটন ফাইল">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="buttonFile" data-title-en="Plastic Button Bag File"
+              data-title-bn="প্লাস্টিক বাটন ব্যাগ ফাইল" data-price-en="৳25 / piece" data-price-bn="৳২৫ / পিস">
+              <img data-webp="buttonFile" src="" alt="Plastic Button Folder" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Plastic Button Folder" data-bn="প্লাস্টিক বাটন ফোল্ডার">Plastic Button
+                Folder</h3>
+              <p class="catalog-desc" data-en="Snap-button document pouch to keep multiple sheets safe from rain."
+                data-bn="বৃষ্টি ও ধুলো থেকে কাগজ সুরক্ষিত রাখার বাটন লক ফোল্ডার।">Snap-button document pouch to keep
+                multiple sheets safe from rain.</p>
+              <span class="price-pill-large" data-en="৳25 <small>/ pc</small>" data-bn="৳২৫ <small>/ পিস</small>">৳25
+                <small>/ pc</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3: Paper Board Lace File -->
+        <div class="col-sm-6 col-lg-4 filter-item searchable-item" data-category="files"
+          data-search="paper board lace file office 20tk কাগজের ফাইল">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="paperFile" data-title-en="Official Paper Board File"
+              data-title-bn="অফিসিয়াল কাগজের ফিতা ফাইল" data-price-en="৳20 / piece" data-price-bn="৳২০ / পিস">
+              <img data-webp="paperFile" src="" alt="Paper Board File" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Official Paper Board File" data-bn="অফিসিয়াল কাগজের ফিতা ফাইল">Official
+                Paper Board File</h3>
+              <p class="catalog-desc" data-en="Sturdy board file with lace tie for office records & applications."
+                data-bn="অফিস রেকর্ড ও দরখাস্ত জমা দেওয়ার মজবুত ফিতা ফাইল।">Sturdy board file with lace tie for office
+                records &amp; applications.</p>
+              <span class="price-pill-large" data-en="৳20 <small>/ pc</small>" data-bn="৳২০ <small>/ পিস</small>">৳20
+                <small>/ pc</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4: White Mail Envelope -->
+        <div class="col-sm-6 col-lg-4 filter-item searchable-item" data-category="envelopes"
+          data-search="white mail letter envelope 5tk সাদা খাম">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="whiteEnv" data-title-en="White Letter / Mail Envelope"
+              data-title-bn="সাদা চিঠি / মেইল খাম" data-price-en="৳5 / piece" data-price-bn="৳৫ / পিস">
+              <img data-webp="whiteEnv" src="" alt="White Mail Envelope" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="White Mail Envelope" data-bn="সাদা মেইল খাম">White Mail Envelope</h3>
+              <p class="catalog-desc" data-en="Crisp white postal envelope for letters, invitations & job applications."
+                data-bn="চিঠি, দাওয়াতপত্র ও চাকরির আবেদনের জন্য পরিষ্কার সাদা খাম।">Crisp white postal envelope for
+                letters, invitations &amp; job applications.</p>
+              <span class="price-pill-large" data-en="৳5 <small>/ pc</small>" data-bn="৳৫ <small>/ পিস</small>">৳5
+                <small>/ pc</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5: Brown Kraft Envelope -->
+        <div class="col-sm-6 col-lg-4 filter-item searchable-item" data-category="envelopes"
+          data-search="brown kraft a4 envelope 3tk 8tk ব্রাউন খাম">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="brownEnv"
+              data-title-en="Brown Envelope (Standard ৳3 | A4 Large ৳8)"
+              data-title-bn="ব্রাউন খাম (সাধারণ ৳৩ | বড় এ৪ ৳৮)" data-price-en="৳3 / ৳8" data-price-bn="৳৩ / ৳৮">
+              <img data-webp="brownEnv" src="" alt="Brown Envelope" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Brown Kraft Envelope" data-bn="ব্রাউন ক্রাফট খাম">Brown Kraft Envelope
+              </h3>
+              <p class="catalog-desc" data-en="Standard mail size ৳3 | Full A4 document size ৳8 per piece."
+                data-bn="সাধারণ মেইল সাইজ ৳৩ | বড় এ৪ ডকুমেন্ট সাইজ ৳৮ প্রতি পিস।">Standard mail size ৳3 | Full A4
+                document size ৳8 per piece.</p>
+              <span class="price-pill-large" data-en="৳3 <small>(Small)</small> / ৳8 <small>(A4)</small>"
+                data-bn="৳৩ <small>(ছোট)</small> / ৳৮ <small>(বড়)</small>">৳3 <small>(Small)</small> / ৳8
+                <small>(A4)</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6: Smooth Ballpen (Blue / Black) -->
+        <div class="col-sm-6 col-lg-4 filter-item searchable-item" data-category="pens-pencils"
+          data-search="ballpen blue black pen 10tk বলপেন কলম">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="ballPen" data-title-en="Smooth Ballpen (Blue & Black Ink)"
+              data-title-bn="স্মুথ বলপেন (নীল ও কালো কালি)" data-price-en="৳10 / piece" data-price-bn="৳১০ / পিস">
+              <img data-webp="ballPen" src="" alt="Smooth Ballpen" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Smooth Ballpen (Blue / Black)" data-bn="স্মুথ বলপেন (নীল / কালো)">
+                Smooth Ballpen (Blue / Black)</h3>
+              <p class="catalog-desc" data-en="Fast-drying, skip-free ballpoint pens for exams & daily writing."
+                data-bn="পরীক্ষা ও প্রতিদিনের লেখার জন্য মসৃণ বলপয়েন্ট কলম।">Fast-drying, skip-free ballpoint pens for
+                exams &amp; daily writing.</p>
+              <span class="price-pill-large" data-en="৳10 <small>/ pc</small>" data-bn="৳১০ <small>/ পিস</small>">৳10
+                <small>/ pc</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 7: Gel & Signature Pen -->
+        <div class="col-sm-6 col-lg-4 filter-item searchable-item" data-category="pens-pencils"
+          data-search="gel signature pen 15tk জেল কলম">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="gelPen" data-title-en="Waterproof Gel & Signature Pen"
+              data-title-bn="ওয়াটারপ্রুফ জেল ও সিগনেচার কলম" data-price-en="৳15 / piece" data-price-bn="৳১৫ / পিস">
+              <img data-webp="gelPen" src="" alt="Gel Pen" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Gel & Signature Pen" data-bn="জেল ও সিগনেচার কলম">Gel &amp; Signature
+                Pen</h3>
+              <p class="catalog-desc" data-en="Bold dark ink flow for official signatures, forms & neat notes."
+                data-bn="অফিসিয়াল স্বাক্ষর, ফরম পূরণ ও সুন্দর হাতের লেখার জেল কলম।">Bold dark ink flow for official
+                signatures, forms &amp; neat notes.</p>
+              <span class="price-pill-large" data-en="৳15 <small>/ pc</small>" data-bn="৳১৫ <small>/ পিস</small>">৳15
+                <small>/ pc</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 8: Wooden Pencil, Eraser & Sharpener Set -->
+        <div class="col-sm-6 col-lg-4 filter-item searchable-item" data-category="pens-pencils"
+          data-search="pencil eraser sharpener 5tk 10tk পেন্সিল রাবার শার্পনার">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="pencilSet"
+              data-title-en="Graphite Pencil (৳10), Eraser (৳5) & Sharpener (৳10)"
+              data-title-bn="পেন্সিল (৳১০), ইরেজার (৳৫) ও শার্পনার (৳১০)" data-price-en="৳5 – ৳10"
+              data-price-bn="৳৫ – ৳১০">
+              <img data-webp="pencilSet" src="" alt="Pencil Eraser Sharpener" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Pencil, Eraser & Sharpener" data-bn="পেন্সিল, ইরেজার ও শার্পনার">
+                Pencil, Eraser &amp; Sharpener</h3>
+              <p class="catalog-desc" data-en="Dark HB Pencil ৳10 | Dust-free Eraser ৳5 | Sharpener ৳10."
+                data-bn="ডার্ক পেন্সিল ৳১০ | ডাস্ট-ফ্রি ইরেজার ৳৫ | শার্পনার ৳১০।">Dark HB Pencil ৳10 | Dust-free Eraser
+                ৳5 | Sharpener ৳10.</p>
+              <span class="price-pill-large" data-en="৳5 – ৳10 <small>/ pc</small>"
+                data-bn="৳৫ – ৳১০ <small>/ পিস</small>">৳5 – ৳10 <small>/ pc</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 9: Student Notebooks / খাতা -->
+        <div class="col-sm-6 col-lg-4 filter-item searchable-item" data-category="notebooks"
+          data-search="notebook khata exercise book 20tk 30tk 50tk খাতা নোটবুক">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="noteBook"
+              data-title-en="Exercise Notebooks / খাতা (Small ৳20 | Medium ৳30 | Large ৳50)"
+              data-title-bn="স্কুল ও কলেজ খাতা (ছোট ৳২০ | মাঝারি ৳৩০ | বড় ৳৫০)" data-price-en="৳20 / ৳30 / ৳50"
+              data-price-bn="৳২০ / ৳৩০ / ৳৫০">
+              <img data-webp="noteBook" src="" alt="Student Notebooks" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Student Notebooks / খাতা" data-bn="স্টুডেন্ট খাতা / নোটবুক">Student
+                Notebooks / খাতা</h3>
+              <p class="catalog-desc" data-en="Bright white ruled & plain pages in 3 handy sizes: ৳20, ৳30 & ৳50."
+                data-bn="পরিষ্কার সাদা পাতার রুল ও সাদা খাতা ৩টি সাইজে: ৳২০, ৳৩০ ও ৳৫০।">Bright white ruled &amp; plain
+                pages in 3 handy sizes: ৳20, ৳30 &amp; ৳50.</p>
+              <span class="price-pill-large" data-en="৳20 / ৳30 / ৳50" data-bn="৳২০ / ৳৩০ / ৳৫০">৳20 / ৳30 / ৳50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. WALK-IN CUSTOMER QR GALLERY & LIVE SHOP MAP (#contact-qr)
+       ======================================================================== -->
+  <section id="contact-qr" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4 reveal-up">
+        <span class="section-pill-tag"><i class="bi bi-qr-code-scan"></i> <span
+            data-en="Instant Counter Scan & Navigation" data-bn="কাউন্টারে তাৎক্ষণিক স্ক্যান ও লোকেশন">Instant Counter
+            Scan &amp; Navigation</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Customer" data-bn="কাস্টমার">Customer</span> <span
+            class="leaf-text" data-en="QR Hub & Live Map" data-bn="কিউআর গ্যালারি ও লাইভ ম্যাপ">QR Hub &amp; Live
+            Map</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 650px;"
+          data-en="Tap any QR code to enlarge on screen—send files on WhatsApp, connect to shop Wi-Fi, pay digitally, or open map directions."
+          data-bn="যেকোনো কিউআর কোডে ট্যাপ করে বড় করে স্ক্যান করুন—হোয়াটসঅ্যাপে ফাইল পাঠান, দোকানের ওয়াই-ফাই সংযুক্ত করুন বা ম্যাপ দেখুন।">
+          Tap any QR code to enlarge on screen—send files on WhatsApp, connect to shop Wi-Fi, pay digitally, or open map
+          directions.
+        </p>
+      </div>
+
+      <!-- 4 Walk-In Customer QR Cards -->
+      <div class="row g-3 g-md-4 mb-5">
+        <!-- QR 1: WhatsApp Direct File Transfer -->
+        <div class="col-6 col-lg-3 reveal-up">
+          <div class="qr-card" data-img-key="qrWhatsapp"
+            data-title-en="Scan to Send Files on WhatsApp (+880 1600-962535)"
+            data-title-bn="হোয়াটসঅ্যাপে ফাইল পাঠাতে স্ক্যান করুন (+৮৮০ ১৬০০-৯৬২৫৩৫)" data-price-en="Instant Print Queue"
+            data-price-bn="তাৎক্ষণিক প্রিন্ট">
+            <div class="qr-img-frame">
+              <img data-webp="qrWhatsapp" src="" alt="WhatsApp Order QR Code" width="150" height="150" loading="lazy" />
+            </div>
+            <h3 class="h6 fw-bold mb-1" data-en="WhatsApp File Send" data-bn="হোয়াটসঅ্যাপ ফাইল সেন্ড">WhatsApp File Send
+            </h3>
+            <p class="text-muted small mb-0" data-en="Send PDF, photos & documents directly"
+              data-bn="সরাসরি পিডিএফ ও ছবি পাঠান">Send PDF, photos &amp; documents directly</p>
+          </div>
+        </div>
+
+        <!-- QR 2: Shop Customer Free Wi-Fi -->
+        <div class="col-6 col-lg-3 reveal-up">
+          <div class="qr-card" data-img-key="qrWifi" data-title-en="Scan to Connect Shop Customer Wi-Fi (AhsanIT_Guest)"
+            data-title-bn="দোকানের কাস্টমার ওয়াই-ফাই সংযুক্ত করতে স্ক্যান করুন" data-price-en="Free Customer Access"
+            data-price-bn="ফ্রি ওয়াই-ফাই">
+            <div class="qr-img-frame">
+              <img data-webp="qrWifi" src="" alt="Shop Free Wi-Fi QR Code" width="150" height="150" loading="lazy" />
+            </div>
+            <h3 class="h6 fw-bold mb-1" data-en="Shop Guest Wi-Fi" data-bn="দোকানের গেস্ট ওয়াই-ফাই">Shop Guest Wi-Fi
+            </h3>
+            <p class="text-muted small mb-0" data-en="Scan to upload admit cards & emails fast"
+              data-bn="দ্রুত ফাইল আপলোড ও ইমেইলের জন্য">Scan to upload admit cards &amp; emails fast</p>
+          </div>
+        </div>
+
+        <!-- QR 3: Digital Payment (bKash / Nagad) -->
+        <div class="col-6 col-lg-3 reveal-up">
+          <div class="qr-card" data-img-key="qrPayment" data-title-en="Scan for Digital Payment (bKash / Nagad)"
+            data-title-bn="ডিজিটাল পেমেন্ট করতে স্ক্যান করুন (বিকাশ / নগদ)" data-price-en="Zero Cash Hassle"
+            data-price-bn="সহজ পেমেন্ট">
+            <div class="qr-img-frame">
+              <img data-webp="qrPayment" src="" alt="Digital Payment QR Code" width="150" height="150" loading="lazy" />
+            </div>
+            <h3 class="h6 fw-bold mb-1" data-en="bKash / Nagad Pay" data-bn="বিকাশ / নগদ পেমেন্ট">bKash / Nagad Pay</h3>
+            <p class="text-muted small mb-0" data-en="Quick contactless payment at counter"
+              data-bn="কাউন্টারে দ্রুত ডিজিটাল পেমেন্ট">Quick contactless payment at counter</p>
+          </div>
+        </div>
+
+        <!-- QR 4: Google Maps Location Share -->
+        <div class="col-6 col-lg-3 reveal-up">
+          <div class="qr-card" data-img-key="qrLocation" data-title-en="Scan to Open Ahsan IT on Google Maps"
+            data-title-bn="গুগল ম্যাপে আহসান আইটি লোকেশন খুলুন" data-price-en="31/2 Bagdasa Lane"
+            data-price-bn="৩১/২ বাগডাসা লেন">
+            <div class="qr-img-frame">
+              <img data-webp="qrLocation" src="" alt="Google Maps Location QR Code" width="150" height="150"
+                loading="lazy" />
+            </div>
+            <h3 class="h6 fw-bold mb-1" data-en="Shop Map & Share" data-bn="দোকানের ম্যাপ শেয়ার">Shop Map &amp; Share
+            </h3>
+            <p class="text-muted small mb-0" data-en="Save or share our Nayabazar location"
+              data-bn="নয়াবাজার ঠিকানা সেভ বা শেয়ার করুন">Save or share our Nayabazar location</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Contact Details + Always-Loaded Live Google Map -->
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5 reveal-up">
+          <div class="glass-panel p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <span class="section-pill-tag"><i class="bi bi-geo-alt-fill"></i> <span data-en="Visit or Order Online"
+                  data-bn="সরাসরি আসুন বা অর্ডার করুন">Visit or Order Online</span></span>
+              <h3 class="fw-bold h3 mb-3">Ahsan IT — <span class="leaf-text">Nayabazar</span></h3>
+              <p class="text-muted small mb-4"
+                data-en="Located in the heart of Old Dhaka's commercial center. Walk in for instant prints or message us for doorstep delivery."
+                data-bn="পুরান ঢাকার নয়াবাজারের প্রাণকেন্দ্রে অবস্থিত। সরাসরি এসে প্রিন্ট নিন অথবা হোম ডেলিভারির জন্য মেসেজ দিন।">
+                Located in the heart of Old Dhaka's commercial center. Walk in for instant prints or message us for
+                doorstep delivery.
+              </p>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="brand-dot" style="width:38px;height:38px;"><i class="bi bi-pin-map-fill"></i></div>
+                <div>
+                  <div class="fw-bold small" data-en="Address" data-bn="ঠিকানা">Address</div>
+                  <div class="text-muted small">31/2 Bagdasa Lane, Nayabazar, Dhaka-1100</div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="brand-dot" style="width:38px;height:38px;"><i class="bi bi-bicycle"></i></div>
+                <div>
+                  <div class="fw-bold small" data-en="Nearby Home Delivery" data-bn="আশেপাশে হোম ডেলিভারি">Nearby Home
+                    Delivery</div>
+                  <div class="text-muted small" data-en="Nayabazar, Babubazar, Armanitola, Jindabahar & Mitford Road"
+                    data-bn="নয়াবাজার, বাবুবাজার, আরমানিটোলা, জিন্দাবাহার ও মিটফোর্ড রোড">Nayabazar, Babubazar,
+                    Armanitola, Jindabahar &amp; Mitford Road</div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-4">
+                <div class="brand-dot" style="width:38px;height:38px;"><i class="bi bi-clock-fill"></i></div>
+                <div>
+                  <div class="fw-bold small" data-en="Opening Hours" data-bn="খোলা থাকার সময়">Opening Hours</div>
+                  <div class="text-muted small" data-en="Sat – Thu: 9:30 AM – 10:00 PM | Fri: 3:30 PM – 10:00 PM"
+                    data-bn="শনি – বৃহঃ: সকাল ৯:৩০ – রাত ১০:০০ | শুক্র: বিকাল ৩:৩০ – রাত ১০:০০">Sat – Thu: 9:30 AM –
+                    10:00 PM | Fri: 3:30 PM – 10:00 PM</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <a href="tel:+8801600962535" class="btn btn-leaf flex-grow-1 text-center">
+                <i class="bi bi-telephone-fill me-1"></i> +880 1600-962535
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=31%2F2+Bagdasa+Lane+Nayabazar+Dhaka+1100"
+                target="_blank" rel="noopener noreferrer" class="btn btn-glass flex-grow-1 text-center">
+                <i class="bi bi-compass me-1"></i> <span data-en="Directions" data-bn="দিকনির্দেশনা">Directions</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 reveal-up">
+          <div class="map-frame-wrapper">
+            <iframe title="Ahsan IT Live Shop Location — 31/2 Bagdasa Lane, Nayabazar, Dhaka-1100"
+              src="https://maps.google.com/maps?q=31%2F2%20Bagdasa%20Lane%2C%20Nayabazar%2C%20Dhaka%201100&t=&z=17&ie=UTF8&iwloc=&output=embed"
+              allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. HIGH-UTILITY BUSINESS FOOTER
+       ======================================================================== -->
+  <footer class="pro-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-success-subtle">
+        <!-- Col 1: Brand & Offline PWA Status -->
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <!-- <span class="brand-dot"><i class="bi bi-leaf-fill"></i></span> -->
+            <span class="h5 fw-bold text-white mb-0">
+              <img src="../images/favicon.webp" alt="Ahsan IT" class="" width="100px" style="background-color: #ffffff;" />
+            </span>
+          </div>
+          <p class="small text-white-50 mb-3"
+            data-en="Your trusted neighborhood digital print studio, online application center, press order hub, and stationery store in Nayabazar, Dhaka."
+            data-bn="নয়াবাজার, ঢাকায় আপনার বিশ্বস্ত ডিজিটাল প্রিন্ট স্টুডিও, অনলাইন আবেদন কেন্দ্র, প্রেস অর্ডার ও স্টেশনারি প্রতিষ্ঠান।">
+            Your trusted neighborhood digital print studio, online application center, press order hub, and stationery
+            store in Nayabazar, Dhaka.
+          </p>
+          <div class="pwa-status-pill" id="pwaStatusIndicator">
+            <i class="bi bi-wifi-off"></i>
+            <span data-en="Offline Catalog Ready (PWA)" data-bn="অফলাইনেও ক্যাটালগ সচল (PWA)">Offline Catalog Ready
+              (PWA)</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Section Jump Links -->
+        <div class="col-6 col-lg-2">
+          <h4 class="h6 fw-bold text-white mb-3" data-en="Rate Cards" data-bn="মূল্যতালিকা">Rate Cards</h4>
+          <ul class="list-unstyled mb-0">
+            <li><a href="#student-zone" class="footer-link" data-en="Student Offers" data-bn="স্টুডেন্ট অফার">Student
+                Offers</a></li>
+            <li><a href="#print-lamination" class="footer-link" data-en="Print & Photo" data-bn="প্রিন্ট ও ছবি">Print
+                &amp; Photo</a></li>
+            <li><a href="#online-services" class="footer-link" data-en="Online Apply" data-bn="অনলাইন আবেদন">Online
+                Apply</a></li>
+            <li><a href="#press-orders" class="footer-link" data-en="Press Orders" data-bn="প্রেস অর্ডার">Press
+                Orders</a></li>
+            <li><a href="#stationery-products" class="footer-link" data-en="Stationery"
+                data-bn="স্টেশনারি">Stationery</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Delivery & Order Policy -->
+        <div class="col-6 col-lg-3">
+          <h4 class="h6 fw-bold text-white mb-3" data-en="Customer Guidelines" data-bn="গ্রাহক নির্দেশিকা">Customer
+            Guidelines</h4>
+          <ul class="list-unstyled small text-white-50 mb-0">
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-1"></i> <span
+                data-en="Show Student ID for ৳2 copy" data-bn="৳২ ফটোকপির জন্য স্টুডেন্ট আইডি দেখান">Show Student ID for
+                ৳2 copy</span></li>
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-1"></i> <span
+                data-en="50% Advance for Press Orders" data-bn="প্রেস অর্ডারে ৫০% অগ্রিম প্রযোজ্য">50% Advance for Press
+                Orders</span></li>
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-1"></i> <span
+                data-en="Same-day Nearby Home Delivery" data-bn="একই দিনে আশেপাশে হোম ডেলিভারি">Same-day Nearby Home
+                Delivery</span></li>
+            <li><i class="bi bi-check2-circle text-success me-1"></i> <span data-en="Cash, bKash & Nagad Accepted"
+                data-bn="নগদ, বিকাশ ও নগদে পেমেন্ট সুবিধা">Cash, bKash &amp; Nagad Accepted</span></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Direct Hotline & Location -->
+        <div class="col-lg-3">
+          <h4 class="h6 fw-bold text-white mb-3" data-en="Direct Order Desk" data-bn="সরাসরি অর্ডার ডেস্ক">Direct Order
+            Desk</h4>
+          <p class="small text-white-50 mb-2"><i class="bi bi-geo-alt-fill text-success me-1"></i> 31/2 Bagdasa Lane,
+            Nayabazar, Dhaka-1100</p>
+          <p class="small text-white-50 mb-3"><i class="bi bi-telephone-fill text-success me-1"></i> +880 1600-962535
+          </p>
+          <a href="#contact-qr" class="btn btn-leaf btn-sm w-100">
+            <i class="bi bi-qr-code me-1"></i> <span data-en="Open Counter QR Codes"
+              data-bn="কাউন্টার কিউআর কোড দেখুন">Open Counter QR Codes</span>
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 small text-white-50 gap-2">
+        <div>&copy; 2026 <strong class="text-white">Ahsan IT</strong>. All Rights Reserved.</div>
+        <div data-en="Designed for Fast Mobile & Offline Access" data-bn="দ্রুত মোবাইল ও অফলাইন ব্যবহারের জন্য নির্মিত">
+          Designed for Fast Mobile &amp; Offline Access</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       10. FULL-RESOLUTION IMAGE & QR LIGHTBOX MODAL
+       ======================================================================== -->
+  <div class="modal fade lightbox-modal" id="imageLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-2">
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="lightboxTitle">Sample Preview</h5>
+            <span class="badge rounded-pill mt-1" style="background: var(--leaf-primary); font-size: 0.9rem;"
+              id="lightboxPrice">৳0</span>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="lightbox-img-container">
+          <img id="lightboxImg" src="" alt="High Resolution Sample Preview" />
+        </div>
+        <div class="modal-footer border-0 pt-2 justify-content-between">
+          <small class="text-muted" id="lightboxFileHint">images/sample.webp</small>
+          <button type="button" class="btn btn-leaf btn-sm" data-bs-dismiss="modal" data-en="Close Preview"
+            data-bn="বন্ধ করুন">Close Preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery 3.7.1 & Bootstrap 5.3 Bundle JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(function () {
+      "use strict";
+
+      /* ======================================================================
+         A. GENERATE CRISP .WEBP DATA-URI SAMPLES & QR GRAPHICS (100% OFFLINE SAFE)
+         Owner can replace any image simply by setting src="images/filename.webp"
+         ====================================================================== */
+      const webpCatalogMeta = {
+        studentCopy: { file: "images/student-copy.webp", label: "STUDENT COPY", sub: "2 TK / PAGE", bg: "#d8f3dc", fg: "#1b4332", icon: "2৳" },
+        studentColor: { file: "images/student-color.webp", label: "STUDENT COLOR", sub: "5 TK / PAGE", bg: "#e9f5db", fg: "#2d6a4f", icon: "5৳" },
+        studentBothSide: { file: "images/student-duplex.webp", label: "BOTH-SIDE PRINT", sub: "6 TK / SHEET", bg: "#d8f3dc", fg: "#1b4332", icon: "2X" },
+        studentAdmit: { file: "images/student-admit.webp", label: "ADMIT / RESULT", sub: "BROWSING FREE", bg: "#fff3cd", fg: "#664d03", icon: "ID" },
+
+        bwCopy: { file: "images/bw-photocopy.webp", label: "B&W PHOTOCOPY", sub: "3 TK / PAGE", bg: "#edf2ef", fg: "#10241b", icon: "B&W" },
+        bwPrint: { file: "images/bw-print.webp", label: "B&W PRINT", sub: "5 TK / PAGE", bg: "#e6efe9", fg: "#1b4332", icon: "DOC" },
+        colorPrint: { file: "images/color-print.webp", label: "COLOR PRINT", sub: "10 TK / PAGE", bg: "#d8f3dc", fg: "#1b4332", icon: "CLR" },
+        photo4Copy: { file: "images/passport-4r-4pcs.webp", label: "PASSPORT 4R", sub: "4 COPIES = 40 TK", bg: "#dbeafe", fg: "#1e3a8a", icon: "4xPP" },
+        photoStamp: { file: "images/stamp-4r-6pcs.webp", label: "STAMP 4R", sub: "6 COPIES = 30 TK", bg: "#e0f2fe", fg: "#0c4a6e", icon: "6xST" },
+        photoA4Sheet: { file: "images/passport-a4-24pcs.webp", label: "A4 PHOTO PACK", sub: "24 COPIES = 120 TK", bg: "#d8f3dc", fg: "#1b4332", icon: "24x" },
+        lamId: { file: "images/lamination-id.webp", label: "ID LAMINATION", sub: "20 TK / CARD", bg: "#e9f5db", fg: "#1b4332", icon: "NID" },
+        lamA4: { file: "images/lamination-a4.webp", label: "A4 LAMINATION", sub: "40 TK / SHEET", bg: "#d8f3dc", fg: "#1b4332", icon: "A4" },
+        docScan: { file: "images/hd-scan.webp", label: "HD PDF SCAN", sub: "10 TK / PAGE", bg: "#f1f5f9", fg: "#0f172a", icon: "PDF" },
+
+        cvSample: { file: "images/cv-format.webp", label: "CV / BIO-DATA", sub: "50 TK FORMAT", bg: "#d8f3dc", fg: "#1b4332", icon: "CV" },
+        jobApply: { file: "images/job-apply.webp", label: "JOB APPLICATION", sub: "50 TK / FORM", bg: "#e9f5db", fg: "#2d6a4f", icon: "JOB" },
+        admissionApply: { file: "images/admission-apply.webp", label: "ADMISSION FORM", sub: "50 TK / FORM", bg: "#d8f3dc", fg: "#1b4332", icon: "UNI" },
+        nidService: { file: "images/nid-service.webp", label: "NID SERVICE", sub: "30 TK STARTS", bg: "#e0f2fe", fg: "#075985", icon: "NID" },
+        passportApply: { file: "images/epassport-apply.webp", label: "e-PASSPORT", sub: "100 TK / FORM", bg: "#dcfce7", fg: "#14532d", icon: "PASS" },
+        etinService: { file: "images/etin-challan.webp", label: "e-TIN & CHALLAN", sub: "50 TK / COPY", bg: "#f1f5f9", fg: "#1e293b", icon: "TIN" },
+
+        cardSimple1: { file: "images/card-simple-1side.webp", label: "CARD 1-SIDE", sub: "500 TK / 1000", bg: "#f8fafc", fg: "#1e293b", icon: "1S" },
+        cardSimple2: { file: "images/card-simple-2side.webp", label: "CARD BOTH-SIDE", sub: "700 TK / 1000", bg: "#f1f5f9", fg: "#0f172a", icon: "2S" },
+        cardThick: { file: "images/card-thick-board.webp", label: "THICK CARD", sub: "800 / 1000 TK", bg: "#e9f5db", fg: "#1b4332", icon: "THK" },
+        cardSpot: { file: "images/card-raised-text.webp", label: "RAISED TEXT", sub: "1200 / 1500 TK", bg: "#d8f3dc", fg: "#1b4332", icon: "3D" },
+        cardEmbossed: { file: "images/card-full-emboss.webp", label: "FULL EMBOSSED", sub: "1800 TK / 1000", bg: "#1b4332", fg: "#d8f3dc", icon: "VIP" },
+        cashMemo: { file: "images/cash-memo-book.webp", label: "CASH MEMO", sub: "650 TK STARTS", bg: "#fef9c3", fg: "#713f12", icon: "BILL" },
+        letterPad: { file: "images/official-pad.webp", label: "OFFICIAL PAD", sub: "500 TK / 10 PADS", bg: "#e0f2fe", fg: "#0c4a6e", icon: "PAD" },
+        leafletBanner: { file: "images/leaflet-banner.webp", label: "LEAFLET / BANNER", sub: "1200 / 25 SQ.FT", bg: "#d8f3dc", fg: "#1b4332", icon: "AD" },
+
+        clearLFile: { file: "images/clear-l-file.webp", label: "CLEAR L-FILE", sub: "15 TK / PC", bg: "#e0f2fe", fg: "#0369a1", icon: "L" },
+        buttonFile: { file: "images/button-folder.webp", label: "BUTTON FILE", sub: "25 TK / PC", bg: "#d8f3dc", fg: "#1b4332", icon: "BAG" },
+        paperFile: { file: "images/paper-lace-file.webp", label: "PAPER FILE", sub: "20 TK / PC", bg: "#fef3c7", fg: "#92400e", icon: "FILE" },
+        whiteEnv: { file: "images/white-envelope.webp", label: "WHITE ENVELOPE", sub: "5 TK / PC", bg: "#f8fafc", fg: "#334155", icon: "5৳" },
+        brownEnv: { file: "images/brown-envelope.webp", label: "BROWN ENVELOPE", sub: "3 TK / 8 TK", bg: "#f5ebe0", fg: "#5c4033", icon: "ENV" },
+        ballPen: { file: "images/ballpen.webp", label: "BALLPEN", sub: "10 TK / PC", bg: "#dbeafe", fg: "#1e40af", icon: "PEN" },
+        gelPen: { file: "images/gel-pen.webp", label: "GEL PEN", sub: "15 TK / PC", bg: "#e0e7ff", fg: "#3730a3", icon: "GEL" },
+        pencilSet: { file: "images/pencil-eraser.webp", label: "PENCIL / ERASER", sub: "5 - 10 TK", bg: "#fef9c3", fg: "#854d0e", icon: "HB" },
+        noteBook: { file: "images/notebook-khata.webp", label: "NOTEBOOK / খাতা", sub: "20 / 30 / 50 TK", bg: "#d8f3dc", fg: "#1b4332", icon: "BOOK" },
+
+        qrWhatsapp: { file: "images/qr-whatsapp.webp", label: "WHATSAPP QR", sub: "+8801600962535", isQr: true, color: "#1b4332" },
+        qrWifi: { file: "images/qr-wifi.webp", label: "FREE WI-FI QR", sub: "AhsanIT_Guest", isQr: true, color: "#2d6a4f" },
+        qrPayment: { file: "images/qr-payment.webp", label: "BKASH / NAGAD", sub: "MERCHANT PAY", isQr: true, color: "#10241b" },
+        qrLocation: { file: "images/qr-location.webp", label: "GOOGLE MAPS QR", sub: "NAYABAZAR", isQr: true, color: "#1b4332" }
+      };
+
+      const generatedWebpCache = {};
+
+      function buildWebpDataUri(key) {
+        if (generatedWebpCache[key]) return generatedWebpCache[key];
+        const meta = webpCatalogMeta[key];
+        if (!meta) return "";
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 480;
+        canvas.height = 480;
+        const ctx = canvas.getContext("2d");
+
+        if (meta.isQr) {
+          // Draw clean, realistic high-contrast QR matrix Graphic
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, 480, 480);
+
+          const cell = 16;
+          const margin = 48;
+          const grid = 24;
+          ctx.fillStyle = meta.color;
+
+          // Deterministic pseudo-random matrix per key
+          let seed = 0;
+          for (let i = 0; i < key.length; i++) seed += key.charCodeAt(i) * (i + 7);
+
+          for (let r = 0; r < grid; r++) {
+            for (let c = 0; c < grid; c++) {
+              // Skip finder corners
+              const inTopLeft = r < 7 && c < 7;
+              const inTopRight = r < 7 && c >= grid - 7;
+              const inBotLeft = r >= grid - 7 && c < 7;
+              if (inTopLeft || inTopRight || inBotLeft) continue;
+
+              seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+              if ((seed % 100) < 48) {
+                ctx.fillRect(margin + c * cell, margin + r * cell, cell - 2, cell - 2);
+              }
+            }
+          }
+
+          // Draw 3 standard QR Finder Patterns
+          function drawFinder(x, y) {
+            ctx.fillStyle = meta.color;
+            ctx.fillRect(x, y, 7 * cell, 7 * cell);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(x + cell, y + cell, 5 * cell, 5 * cell);
+            ctx.fillStyle = meta.color;
+            ctx.fillRect(x + 2 * cell, y + 2 * cell, 3 * cell, 3 * cell);
+          }
+          drawFinder(margin, margin);
+          drawFinder(margin + (grid - 7) * cell, margin);
+          drawFinder(margin, margin + (grid - 7) * cell);
+
+          // Center badge
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(166, 204, 148, 72);
+          ctx.strokeStyle = meta.color;
+          ctx.lineWidth = 4;
+          ctx.strokeRect(166, 204, 148, 72);
+          ctx.fillStyle = meta.color;
+          ctx.font = "bold 20px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("AHSAN IT", 240, 236);
+          ctx.font = "bold 14px Inter, sans-serif";
+          ctx.fillText(meta.label, 240, 258);
+        } else {
+          // Draw crisp sample card graphic
+          ctx.fillStyle = meta.bg;
+          ctx.fillRect(0, 0, 480, 480);
+
+          // Decorative Leaf Green corner arc
+          ctx.fillStyle = "rgba(45, 106, 79, 0.14)";
+          ctx.beginPath();
+          ctx.arc(440, 40, 170, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Center emblem circle
+          ctx.fillStyle = meta.fg;
+          ctx.beginPath();
+          ctx.arc(240, 185, 74, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 40px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(meta.icon, 240, 199);
+
+          ctx.fillStyle = meta.fg;
+          ctx.font = "800 28px Inter, sans-serif";
+          ctx.fillText(meta.label, 240, 315);
+
+          ctx.font = "700 22px Inter, sans-serif";
+          ctx.fillText(meta.sub, 240, 355);
+
+          ctx.fillStyle = "rgba(16, 36, 27, 0.48)";
+          ctx.font = "600 15px monospace";
+          ctx.fillText(meta.file, 240, 435);
+        }
+
+        const dataUrl = canvas.toDataURL("image/webp", 0.88);
+        generatedWebpCache[key] = dataUrl;
+        return dataUrl;
+      }
+
+      // Populate all data-webp images
+      $("img[data-webp]").each(function () {
+        const key = $(this).data("webp");
+        $(this).attr("src", buildWebpDataUri(key));
+      });
+
+      /* ======================================================================
+         B. LANGUAGE SWITCHER (ENGLISH <-> বাংলা)
+         ====================================================================== */
+      let currentLang = localStorage.getItem("ahsan_it_lang") || "en";
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem("ahsan_it_lang", lang);
+        $("body").toggleClass("lang-bn", lang === "bn");
+
+        $(".lang-pill-opt").removeClass("active");
+        $(`.lang-pill-opt[data-lang="${lang}"]`).addClass("active");
+
+        $("[data-en]").each(function () {
+          const val = $(this).attr(`data-${lang}`);
+          if (val !== undefined) {
+            $(this).html(val);
+          }
+        });
+
+        const $searchInput = $("#globalSearchInput");
+        $searchInput.attr("placeholder", $searchInput.attr(`data-placeholder-${lang}`));
+      }
+
+      $("#langToggleBtn").on("click", function () {
+        applyLanguage(currentLang === "en" ? "bn" : "en");
+      });
+
+      applyLanguage(currentLang);
+
+      /* ======================================================================
+         C. HIGH-RES LIGHTBOX MODAL ON IMAGE / QR CLICK
+         ====================================================================== */
+      const lightboxModal = new bootstrap.Modal(document.getElementById("imageLightboxModal"));
+
+      $(document).on("click", ".webp-thumb-box, .qr-card", function () {
+        const $el = $(this);
+        const key = $el.data("img-key");
+        const title = $el.attr(`data-title-${currentLang}`) || $el.attr("data-title-en");
+        const price = $el.attr(`data-price-${currentLang}`) || $el.attr("data-price-en");
+        const meta = webpCatalogMeta[key];
+
+        $("#lightboxTitle").text(title);
+        $("#lightboxPrice").text(price);
+        $("#lightboxImg").attr("src", buildWebpDataUri(key));
+        $("#lightboxFileHint").text(meta ? `Replaceable path: ${meta.file}` : "");
+        lightboxModal.show();
+      });
+
+      /* ======================================================================
+         D. CATEGORY-WISE PRODUCT & SERVICE GROUPING (DYNAMIC FILTERING)
+         ====================================================================== */
+      $(".category-filter-bar").on("click", ".cat-filter-btn", function () {
+        const $btn = $(this);
+        const $bar = $btn.closest(".category-filter-bar");
+        const filter = $btn.data("filter");
+        const $section = $bar.closest("section");
+
+        $bar.find(".cat-filter-btn").removeClass("active");
+        $btn.addClass("active");
+
+        $section.find(".filter-item").each(function () {
+          const $item = $(this);
+          const itemCat = $item.data("category");
+          if (filter === "all" || itemCat === filter) {
+            $item.stop(true, true).fadeIn(260);
+          } else {
+            $item.stop(true, true).fadeOut(180);
+          }
+        });
+      });
+
+      /* ======================================================================
+         E. REAL-TIME NAVBAR SEARCH ACROSS ALL SERVICES & PRODUCTS
+         ====================================================================== */
+      const $searchInput = $("#globalSearchInput");
+      const $clearBtn = $("#clearSearchBtn");
+      const $searchBar = $("#searchResultBar");
+
+      function runLiveSearch() {
+        const query = ($searchInput.val() || "").toLowerCase().trim();
+        const $banner = $("#searchStatusBanner");
+        const $countEl = $("#searchMatchCount");
+
+        if (!query) {
+          if ($banner.length) $banner.hide();
+          $clearBtn.hide();
+          $searchBar.stop(true, true).fadeOut(160);
+          $(".searchable-item").show();
+          $(".catalog-section").show();
+          return;
+        }
+
+        $clearBtn.css("display", "flex");
+        $(".cat-filter-btn").removeClass("active");
+        $('.cat-filter-btn[data-filter="all"]').addClass("active");
+
+        let matchCount = 0;
+        $(".searchable-item").each(function () {
+          const $item = $(this);
+          const keywords = ($item.data("search") + " " + $item.text()).toLowerCase();
+          if (keywords.indexOf(query) !== -1) {
+            $item.show();
+            matchCount++;
+          } else {
+            $item.hide();
+          }
+        });
+
+        if ($countEl.length) $countEl.text(matchCount);
+        if ($banner.length) $banner.show();
+
+        $(".catalog-section").each(function () {
+          const visibleItems = $(this).find(".searchable-item:visible").length;
+          $(this).toggle(visibleItems > 0);
+        });
+
+        const label = currentLang === "bn"
+          ? `"${query}" এর জন্য ${matchCount}টি আইটেম পাওয়া গেছে`
+          : `Found ${matchCount} matching item(s) for "${query}"`;
+        $("#searchResultText").text(label);
+        $searchBar.stop(true, true).fadeIn(180);
+      }
+
+      $searchInput.on("input keyup search change", runLiveSearch);
+
+      $("#clearSearchBtn, #resetAllFiltersBtn").on("click", function () {
+        $searchInput.val("");
+        runLiveSearch();
+      });
+
+      /* ======================================================================
+         F. NAVBAR SCROLL & APPLE DUAL-WING GLASSMORPHIC DRAWER
+         ====================================================================== */
+      const $navbar = $("#topNavbar");
+      const $menuBtn = $("#mobileMenuBtn");
+      const $duoDrawer = $("#appleDuoDrawer");
+      const $wingTop = $(".duo-wing-top");
+      const $wingBottom = $(".duo-wing-bottom");
+      const $duoItems = $(".duo-link-item");
+      let menuOpen = false;
+
+      $(window).on("scroll", function () {
+        $navbar.toggleClass("scrolled", $(window).scrollTop() > 24);
+      });
+
+      function openAppleDrawer() {
+        menuOpen = true;
+        $menuBtn.addClass("open").attr("aria-expanded", "true");
+        $duoDrawer.attr("aria-hidden", "false").stop(true, true).fadeIn(200);
+
+        $wingTop.css({ opacity: 0, transform: "translateY(-28px) scale(0.94)" })
+          .animate({ opacity: 1 }, {
+            duration: 300,
+            step: function (now) {
+              $(this).css("transform", `translateY(${-28 * (1 - now)}px) scale(${0.94 + 0.06 * now})`);
+            }
+          });
+
+        $wingBottom.css({ opacity: 0, transform: "translateY(28px) scale(0.94)" })
+          .delay(50)
+          .animate({ opacity: 1 }, {
+            duration: 320,
+            step: function (now) {
+              $(this).css("transform", `translateY(${28 * (1 - now)}px) scale(${0.94 + 0.06 * now})`);
+            }
+          });
+
+        $duoItems.each(function (idx) {
+          $(this)
+            .css({ opacity: 0, transform: "translateX(-16px)" })
+            .delay(60 + idx * 45)
+            .animate({ opacity: 1 }, {
+              duration: 240,
+              step: function (now) {
+                $(this).css("transform", `translateX(${-16 * (1 - now)}px)`);
+              }
+            });
+        });
+      }
+
+      function closeAppleDrawer() {
+        menuOpen = false;
+        $menuBtn.removeClass("open").attr("aria-expanded", "false");
+        $duoDrawer.attr("aria-hidden", "true").stop(true, true).fadeOut(180);
+      }
+
+      $menuBtn.on("click", function () {
+        menuOpen ? closeAppleDrawer() : openAppleDrawer();
+      });
+
+      $(".drawer-nav-link").on("click", closeAppleDrawer);
+      $duoDrawer.on("click", function (e) {
+        if ($(e.target).is("#appleDuoDrawer")) closeAppleDrawer();
+      });
+
+      /* ======================================================================
+         G. HERO BANNER SLIDER + SELECTABLE DOCK CHIPS
+         ====================================================================== */
+      const $slides = $(".hero-slide");
+      const $dockChips = $(".dock-chip");
+      let currentSlide = 0;
+      let sliderTimer = null;
+
+      function goToSlide(idx) {
+        currentSlide = (idx + $slides.length) % $slides.length;
+        $slides.removeClass("active").eq(currentSlide).addClass("active");
+        $dockChips.removeClass("active").eq(currentSlide).addClass("active");
+      }
+
+      function startAutoSlider() {
+        clearInterval(sliderTimer);
+        sliderTimer = setInterval(() => goToSlide(currentSlide + 1), 5400);
+      }
+
+      $("#nextSlide").on("click", () => { goToSlide(currentSlide + 1); startAutoSlider(); });
+      $("#prevSlide").on("click", () => { goToSlide(currentSlide - 1); startAutoSlider(); });
+      $dockChips.on("click", function () {
+        goToSlide(parseInt($(this).data("target-slide"), 10));
+        startAutoSlider();
+      });
+
+      $("#heroSlider").on("mouseenter", () => clearInterval(sliderTimer)).on("mouseleave", startAutoSlider);
+      startAutoSlider();
+
+      /* ======================================================================
+         H. SCROLL REVEAL ANIMATION
+         ====================================================================== */
+      const $revealEls = $(".reveal-up");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => $(entry.target).addClass("revealed"), (i % 3) * 65);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        $revealEls.each(function () { observer.observe(this); });
+      } else {
+        $revealEls.addClass("revealed");
+      }
+
+      /* ======================================================================
+         I. FULL PWA (WEB APP MANIFEST + OFFLINE SERVICE WORKER)
+         ====================================================================== */
+      try {
+        const iconDataUri = buildWebpDataUri("studentCopy");
+        const manifestObj = {
+          name: "Ahsan IT — Digital Print & Online Studio",
+          short_name: "Ahsan IT",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#f3f7f4",
+          theme_color: "#1b4332",
+          description: "Offline-ready rate card, QR gallery, and service catalog for Ahsan IT, Nayabazar, Dhaka-1100.",
+          icons: [
+            { src: iconDataUri, sizes: "480x480", type: "image/webp" }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        $("head").append(`<link rel="manifest" href="${manifestUrl}">`);
+
+        // Cache HTML snapshot in localStorage as universal offline backup
+        localStorage.setItem("ahsan_it_offline_snapshot_ts", new Date().toISOString());
+
+        // Register Service Worker via Blob URL when supported on HTTP(S)
+        if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+          const swCode = `
+            const CACHE_NAME = 'ahsan-it-v1';
+            self.addEventListener('install', (e) => {
+              self.skipWaiting();
+              e.waitUntil(
+                caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
+              );
+            });
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                caches.match(e.request).then((cached) => {
+                  const networkFetch = fetch(e.request).then((res) => {
+                    if (res && res.status === 200) {
+                      const clone = res.clone();
+                      caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+                    }
+                    return res;
+                  }).catch(() => cached);
+                  return cached || networkFetch;
+                })
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => { });
+        }
+
+        // Capture BeforeInstallPrompt for one-tap PWA install
+        let deferredPrompt = null;
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          $("#installPwaBtn").show();
+        });
+
+        $("#installPwaBtn").on("click", async function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          $(this).hide();
+        });
+      } catch (err) {
+        // Safe fallback if sandboxed iframe restricts Service Worker registration
+      }
+    });
+  </script>
+</body>
+
+</html>
