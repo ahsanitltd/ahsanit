@@ -5,26 +5,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahsan IT LTD — Bijoy to Avro (Unicode) Converter</title>
-    <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- Google Fonts: Inter & Noto Sans Bengali (fallback for SolaimanLipi) -->
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <style>
         :root {
-            --brand-primary: #0d6efd;
-            --brand-accent: #198754;
+            --brand-primary: #0f766e;
+            --brand-green: #15803d;
+            --brand-green-dark: #14532d;
+            --brand-green-soft: rgba(21, 128, 61, 0.10);
+            --brand-ring: rgba(21, 128, 61, 0.22);
             --panel-bg: #ffffff;
-            --editor-bg: #f8f9fa;
+            --editor-bg: #f4fbf7;
+            --page-bg: #edf6f1;
         }
 
         [data-bs-theme="dark"] {
-            --panel-bg: #1a1d20;
-            --editor-bg: #212529;
+            --brand-primary: #22c55e;
+            --brand-green: #16a34a;
+            --brand-green-dark: #052e16;
+            --brand-green-soft: rgba(34, 197, 94, 0.16);
+            --brand-ring: rgba(34, 197, 94, 0.25);
+            --panel-bg: #111c16;
+            --editor-bg: #16241c;
+            --page-bg: #0b140f;
         }
 
         body {
@@ -32,6 +39,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            background: var(--page-bg);
         }
 
         .navbar-brand {
@@ -39,30 +47,71 @@
             letter-spacing: -0.3px;
         }
 
+        .brand-nav {
+            background: linear-gradient(90deg, #0b3b24 0%, #14532d 55%, #15803d 100%);
+        }
+
+        .btn-brand {
+            background-color: var(--brand-green);
+            border-color: var(--brand-green);
+            color: #fff;
+        }
+
+        .btn-brand:hover,
+        .btn-brand:focus {
+            background-color: var(--brand-green-dark);
+            border-color: var(--brand-green-dark);
+            color: #fff;
+        }
+
+        .btn-outline-brand {
+            color: var(--brand-green);
+            border-color: var(--brand-green);
+        }
+
+        .btn-outline-brand:hover {
+            background-color: var(--brand-green);
+            color: #fff;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--brand-green);
+            color: #fff;
+        }
+
+        .nav-pills .nav-link {
+            color: var(--brand-green);
+        }
+
         .unicode-font {
             font-family: 'SolaimanLipi', 'Noto Sans Bengali', 'Kalpurush', sans-serif;
-            font-size: 1.05rem;
-            line-height: 1.65;
+            font-size: 1.08rem;
+            line-height: 1.72;
         }
 
         .editor-box {
-            min-height: 290px;
-            max-height: 460px;
+            min-height: 310px;
+            max-height: 490px;
             overflow-y: auto;
             background-color: var(--editor-bg);
             border: 1px solid var(--bs-border-color);
-            border-radius: 0.5rem;
+            border-radius: 0.6rem;
             padding: 1rem;
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .editor-box:focus {
-            border-color: var(--brand-primary);
-            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+            border-color: var(--brand-green);
+            box-shadow: 0 0 0 0.2rem var(--brand-ring);
         }
 
-        /* Preserve Word Table Styling inside Editors */
+        .editor-box[contenteditable="true"]:empty:before {
+            content: attr(data-placeholder);
+            color: #6c757d;
+            pointer-events: none;
+        }
+
         .editor-box table {
             width: 100%;
             border-collapse: collapse;
@@ -78,7 +127,7 @@
         }
 
         .editor-box th {
-            background-color: rgba(13, 110, 253, 0.08);
+            background-color: var(--brand-green-soft);
             font-weight: 600;
         }
 
@@ -109,103 +158,105 @@
             z-index: 1080;
         }
 
-        .toolbar-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
+        .card {
+            background-color: var(--panel-bg);
+            border-radius: 0.85rem;
         }
     </style>
 </head>
 
-<body class="bg-body-tertiary">
+<body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm sticky-top">
+    <nav class="navbar navbar-expand-lg brand-nav navbar-dark shadow-sm sticky-top">
         <div class="container-fluid px-3 px-lg-4">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                <span class="badge bg-primary rounded-2 p-2"><i class="bi bi-arrow-left-right"></i></span>
-                <span>Ahsan IT LTD</span>
-                <span class="badge bg-secondary-subtle text-secondary fw-normal fs-6 d-none d-sm-inline">Bijoy → Avro
-                    Converter</span>
+                <span class="badge bg-light text-success rounded-2 p-2">
+                    <img src="../images/favicon.webp?v=5" alt="Ahsan IT" class="ahsan-brand-logo" width="70"
+                        height="auto" loading="lazy" decoding="async"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+                </span>
+                <span class="badge text-white fw-normal fs-6 d-none d-sm-inline">
+                    Bijoy → Avro
+                </span>
             </a>
-            <div class="d-flex align-items-center gap-2">
-                <button id="btnLoadExample" class="btn btn-outline-primary btn-sm fw-medium">
-                    <i class="bi bi-lightning-charge-fill me-1"></i>Load Example Text
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <div class="form-check form-switch text-white small mb-0 me-1 d-flex align-items-center gap-1">
+                    <input class="form-check-input" type="checkbox" id="liveConvertSwitch" checked>
+                    <label class="form-check-label" for="liveConvertSwitch">Live</label>
+                </div>
+                <button id="btnLoadExample" class="btn btn-light btn-sm fw-semibold text-success">
+                    <i class="bi bi-lightning-charge-fill me-1"></i>Load Example
                 </button>
-                <button id="btnThemeToggle" class="btn btn-outline-secondary btn-sm" title="Toggle Dark/Light Mode">
+                <button id="btnThemeToggle" class="btn btn-outline-light btn-sm" title="Toggle Dark/Light Mode">
                     <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- Main Container -->
     <main class="container-fluid px-3 px-lg-4 py-3 flex-grow-1">
 
-        <!-- Info Alert / Important Note -->
-        <div class="alert alert-info border-0 shadow-sm d-flex align-items-start gap-2 py-2 px-3 mb-3 small">
-            <i class="bi bi-info-circle-fill fs-5 text-info flex-shrink-0 mt-1"></i>
+        <div class="alert alert-success border-0 shadow-sm d-flex align-items-start gap-2 py-2 px-3 mb-3 small">
+            <i class="bi bi-shield-check-fill fs-5 text-success flex-shrink-0 mt-1"></i>
             <div>
-                <strong>গুরুত্বপূর্ণ নোট:</strong>
-                MS Word থেকে <strong>Table, Bold, Italic এবং Graphics/Images</strong> কপি করে বাম পাশের <strong>Rich
-                    Paste (Table &amp; Graphics)</strong> বক্সে পেস্ট করুন—ছবি ও টেবিল ঠিক রেখে শুধু ভেতরের <em>Bijoy
-                    (SutonnyMJ)</em> লেখাগুলো <em>Avro (Unicode / SolaimanLipi)</em>-তে কনভার্ট হবে। তবে <strong>Scanned
-                    PDF / Image</strong>-এর ভেতরের লেখা সরাসরি কনভার্ট হয় না; তার জন্য আগে <strong>OCR</strong> করে নিতে
-                হবে।
+                <strong>Ahsan IT Bijoy → Avro Converter:</strong> MS Word থেকে <strong>Table, Bold, Italic এবং
+                    Images</strong>
+                পেস্ট করলে ফরম্যাটিং অক্ষত রেখে ভেতরের <em>Bijoy (SutonnyMJ)</em> লেখা <em>Avro (Unicode)</em>-তে
+                রূপান্তর হয়। <strong>Live</strong> অন থাকলে টাইপ/পেস্ট করার সাথে সাথে কনভার্ট হবে। Scanned PDF/Image-এর
+                জন্য আগে OCR করুন।
             </div>
         </div>
 
-        <!-- Toolbar & Conversion Stats -->
         <div class="card border-0 shadow-sm mb-3">
             <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <button id="btnConvert" class="btn btn-primary fw-semibold px-3">
-                        <i class="bi bi-magic me-1"></i>Convert to Avro (Unicode)
+                    <button id="btnConvert" class="btn btn-brand fw-semibold px-3">
+                        <i class="bi bi-magic me-1"></i>Convert Now
                     </button>
                     <button id="btnCheckBroken" class="btn btn-outline-warning btn-sm fw-medium">
                         <i class="bi bi-search me-1"></i>Check Broken Chars
+                    </button>
+                    <button id="btnCleanHtml" class="btn btn-outline-brand btn-sm fw-medium"
+                        title="Strip Word junk styles">
+                        <i class="bi bi-brush me-1"></i>Clean Word Junk
                     </button>
                     <button id="btnClear" class="btn btn-outline-danger btn-sm">
                         <i class="bi bi-trash3 me-1"></i>Clear All
                     </button>
                 </div>
 
-                <!-- Verification Badges -->
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <span class="badge bg-secondary-subtle text-body stat-pill px-2 py-2">
-                        Input: <span id="statInputChars" class="fw-bold">0</span> chars
+                        Input: <span id="statInputChars" class="fw-bold">0</span>
                     </span>
                     <span class="badge bg-success-subtle text-success stat-pill px-2 py-2">
-                        Unicode (বাংলা): <span id="statUnicodeChars" class="fw-bold">0</span> chars
+                        Words: <span id="statWords" class="fw-bold">0</span>
+                    </span>
+                    <span class="badge bg-success-subtle text-success stat-pill px-2 py-2">
+                        Unicode: <span id="statUnicodeChars" class="fw-bold">0</span>
                     </span>
                     <span class="badge bg-warning-subtle text-warning-emphasis stat-pill px-2 py-2">
-                        Unmapped / ??: <span id="statBrokenChars" class="fw-bold">0</span>
+                        Broken: <span id="statBrokenChars" class="fw-bold">0</span>
                     </span>
-                    <span id="statBadgeStatus" class="badge bg-light text-muted border stat-pill px-2 py-2">
-                        Ready
-                    </span>
+                    <span id="statBadgeStatus" class="badge bg-light text-muted border stat-pill px-2 py-2">Ready</span>
                 </div>
             </div>
         </div>
 
-        <!-- Two-Column Editor Layout -->
         <div class="row g-3">
-
-            <!-- Left Panel: Bijoy Input -->
             <div class="col-12 col-lg-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div
                         class="card-header bg-transparent border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
                         <div class="fw-semibold d-flex align-items-center gap-2">
-                            <i class="bi bi-file-earmark-font text-primary"></i>
+                            <i class="bi bi-file-earmark-font text-success"></i>
                             <span>Bijoy Input (ANSI / SutonnyMJ)</span>
                         </div>
                         <ul class="nav nav-pills nav-fill small" id="inputTabs" role="tablist">
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link active py-1 px-2" id="rich-tab" data-bs-toggle="tab"
                                     data-bs-target="#richInputPane" type="button" role="tab">
-                                    <i class="bi bi-table me-1"></i>Rich Paste (Word)
+                                    <i class="bi bi-table me-1"></i>Rich Paste
                                 </button>
                             </li>
                             <li class="nav-item" role="presentation">
@@ -218,29 +269,29 @@
                     </div>
                     <div class="card-body p-3 d-flex flex-column">
                         <div class="tab-content flex-grow-1">
-                            <!-- Rich HTML Input (Preserves Tables, Bold, Italic, Images) -->
                             <div class="tab-pane fade show active" id="richInputPane" role="tabpanel">
                                 <div id="bijoyRichInput" class="editor-box" contenteditable="true"
-                                    placeholder="এখানে MS Word থেকে টেবিলসহ Bijoy লেখা পেস্ট করুন..."></div>
-                                <div class="form-text mt-2">
-                                    টিপস: Word ফাইলে <code>Ctrl+A</code> → <code>Ctrl+C</code> দিয়ে এখানে
-                                    <code>Ctrl+V</code> করুন। টেবিল, বোল্ড ও ইমেজ ঠিক থাকবে।
+                                    data-placeholder="এখানে MS Word থেকে টেবিলসহ Bijoy লেখা পেস্ট করুন..."></div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="form-text m-0"><code>Ctrl+A</code> → <code>Ctrl+C</code> →
+                                        <code>Ctrl+V</code> দিয়ে পেস্ট করুন।</span>
+                                    <label class="btn btn-sm btn-outline-brand mb-0">
+                                        <i class="bi bi-upload me-1"></i>.txt/.html
+                                        <input type="file" id="fileInput" accept=".txt,.html,.htm" class="d-none">
+                                    </label>
                                 </div>
                             </div>
-                            <!-- Plain Textarea Input -->
                             <div class="tab-pane fade" id="plainInputPane" role="tabpanel">
                                 <textarea id="bijoyPlainInput" class="form-control editor-box"
                                     placeholder="এখানে সাধারণ Bijoy টেক্সট লিখুন বা পেস্ট করুন..."></textarea>
-                                <div class="form-text mt-2">
-                                    টিপস: সাধারণ টেক্সট বা বড় প্যারাগ্রাফের জন্য এই ট্যাবটি ব্যবহার করুন।
-                                </div>
+                                <div class="form-text mt-2">বড় প্যারাগ্রাফ বা raw ANSI টেক্সটের জন্য এই ট্যাব ব্যবহার
+                                    করুন।</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Panel: Avro Unicode Output -->
             <div class="col-12 col-lg-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div
@@ -256,126 +307,45 @@
                             <button id="btnCopyHtml" class="btn btn-outline-success" title="Copy HTML with Table">
                                 <i class="bi bi-table me-1"></i>Copy w/ Table
                             </button>
-                            <button id="btnDownloadDoc" class="btn btn-success" title="Download as Word .doc">
+                            <button id="btnDownloadDoc" class="btn btn-brand" title="Download Word .doc">
                                 <i class="bi bi-download me-1"></i>.DOC
                             </button>
-                            <button id="btnDownloadHtml" class="btn btn-outline-secondary" title="Download as .html">
+                            <button id="btnDownloadHtml" class="btn btn-outline-secondary" title="Download .html">
                                 .HTML
                             </button>
                         </div>
                     </div>
                     <div class="card-body p-3 d-flex flex-column">
                         <div id="avroOutput" class="editor-box unicode-font" contenteditable="true"
-                            placeholder="কনভার্ট করা Avro (Unicode) লেখা এখানে দেখাবে..."></div>
+                            data-placeholder="কনভার্ট করা Avro (Unicode) লেখা এখানে দেখাবে..."></div>
                         <div class="d-flex justify-content-between align-items-center mt-2">
-                            <span class="form-text m-0">
-                                ফন্ট: <strong>SolaimanLipi</strong> (fallback: Noto Sans Bengali)। আউটপুট বক্সে সরাসরি
-                                এডিট করতে পারবেন।
-                            </span>
+                            <span class="form-text m-0">ফন্ট: <strong>SolaimanLipi</strong> / Noto Sans Bengali</span>
                             <span id="diffSummary" class="small text-muted fw-medium"></span>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
 
     </main>
 
-    <!-- Footer -->
     <footer class="bg-body border-top py-2 px-3 mt-auto">
         <div class="container-fluid d-flex flex-wrap justify-content-between align-items-center small text-muted">
-            <span>&copy; 2026 <strong>Ahsan IT LTD</strong> — Offline-Ready Browser Converter (No Data Sent to
-                Server)</span>
-            <span>Built for Word Tables, Bold/Italic &amp; Fast Unicode Verification</span>
+            <span>&copy; 2026 <strong>Ahsan IT LTD</strong> — Offline Greenish Pro Converter</span>
+            <span>No Server Upload • Safe DOM Table &amp; Image Preservation</span>
         </div>
     </footer>
 
-    <!-- Toast Notification Container -->
     <div id="toastContainer"></div>
 
-    <!-- jQuery & Bootstrap 5 JS CDN -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        const bijoyToUniMap = [
-            // Multi-char conjuncts & modifiers (must come first)
-            ["evsjv", "বাংলা"],
-            ["‡`", "দে"],
-            ["†`", "দে"],
-            ["›`", "ন্দ"],
-            ["Avgv", "আমা"],
-            // Pre-base vowels handled separately after char replacement
-            ["GKwU", "একটি"],
-            ["my", "সু"],
-            ["KvR", "কাজ"],
-            ["P‡j", "চলে"],
-            // Single basic vowels/consonants/symbols
-            ["`", "দ"],
-            ["k", "শ"],
-            ["i", "র"],
-            ["|", "।"],
-            ["v", "া"],
-            ["‡", "ে"],
-            ["†", "ে"],
-            ["w", "ি"],
-            ["y", "ু"]
-        ];
-
-        function reorderUnicodeKar(text) {
-            // Move pre-base e-kar (ে), oi-kar (ৈ), i-kar (ি) after the following consonant (+ optional hasanta/conjunct)
-            return text.replace(/([েৈি])([ক-হড়ঢ়য়ৎ](?:্[ক-হড়ঢ়য়ৎ])*)/g, "$2$1");
-        }
-
-        function checkBrokenChars(output) {
-            // Detect stray Bijoy/ASCII symbols or unmapped chars
-            const brokenMatches = output.match(/[‡†›`~^?□]/g) || [];
-            const badge = $("#verifyBadge");
-
-            if (brokenMatches.length > 0) {
-                badge
-                    .removeClass("bg-success")
-                    .addClass("bg-warning text-dark")
-                    .text(`Warning: ${brokenMatches.length} broken char(s)`);
-            } else {
-                badge
-                    .removeClass("bg-warning text-dark")
-                    .addClass("bg-success")
-                    .text("✔ Verified Unicode");
-            }
-            return brokenMatches;
-        }
-
-
-        /**
-         * =========================================================================
-         * Ahsan IT LTD - Built-in Bijoy (ANSI/SutonnyMJ) to Avro (Unicode) Engine
-         * =========================================================================
-         * Handles:
-         * - Vowels, Consonants, Digits & Punctuation
-         * - Pre-kar signs (ি, ে, ৈ) and split-kar reordering (ো, ৌ)
-         * - Reph (র্) reordering before conjuncts/consonants
-         * - Common Juktakkhor (ক্ষ, জ্ঞ, ত্র, শ্র, ন্ত, ন্ধ, স্ত, স্থ, ক্ত, ত্ত, etc.)
-         * - Safe DOM traversal to keep <table>, <b>, <i>, <img> intact
-         */
         const BijoyToUnicode = (function () {
-            // Comprehensive mapping from SutonnyMJ (Bijoy ANSI) to Unicode
             const charMap = {
-                // Multi-char conjuncts & special glyphs (longest keys matched first)
-                'Av': 'আ',
-                'A': 'অ',
-                'B': 'ই',
-                'C': 'ঈ',
-                'D': 'উ',
-                'E': 'ঊ',
-                'F': 'ঋ',
-                'G': 'এ',
-                'H': 'ঐ',
-                'I': 'ও',
-                'J': 'ঔ',
-
-                // Consonants
+                'Av': 'আ', 'A': 'অ', 'B': 'ই', 'C': 'ঈ', 'D': 'উ', 'E': 'ঊ',
+                'F': 'ঋ', 'G': 'এ', 'H': 'ঐ', 'I': 'ও', 'J': 'ঔ',
                 'K': 'ক', 'L': 'খ', 'M': 'গ', 'N': 'ঘ', 'O': 'ঙ',
                 'P': 'চ', 'Q': 'ছ', 'R': 'জ', 'S': 'ঝ', 'T': 'ঞ',
                 'U': 'ট', 'V': 'ঠ', 'W': 'ড', 'X': 'ঢ', 'Y': 'ণ',
@@ -384,167 +354,54 @@
                 'h': 'য', 'i': 'র', 'j': 'ল', 'k': 'শ', 'l': 'ষ',
                 'm': 'স', 'n': 'হ', 'o': 'ড়', 'p': 'ঢ়', 'q': 'য়',
                 'r': 'ৎ', 's': 'ং', 't': 'ঃ', 'u': 'ঁ',
-
-                // Common Bijoy Digits (0-9)
                 '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪',
                 '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯',
-
-                // Kar Signs (Vowel Marks)
-                'v': 'া',
-                'w': 'ি',
-                'x': 'ী',
-                'y': 'ু',
-                'z': 'ু',
-                '~': 'ূ',
-                '„': 'ৃ',
-                '‡': 'ে',
-                '†': 'ে',
-                'ˆ': 'ৈ',
-                '‰': 'ৈ',
-                'ª': '্র',
-                '«': '্র',
-                '¨': '্য',
-                '©': 'র্',
-                '&': '্',
-                '|': '।',
-
-                // Extended Conjuncts / Juktakkhor common in SutonnyMJ
-                '¶': 'ক্ষ',
-                'Á': 'জ্ঞ',
-                'Î': 'ত্র',
-                'kª': 'শ্র',
-                '¯Í': 'স্ত',
-                '¯’': 'স্থ',
-                '¯ú': 'স্প',
-                '¯^': 'স্ব',
-                '¯§': 'স্ম',
-                '¯¿': 'স্ত্র',
-                '›`': 'ন্দ',
-                '›Z': 'ন্ত',
-                'Ü': 'ন্ধ',
-                '¤ú': 'ম্প',
-                '¤^': 'ম্ব',
-                '¤¢': 'ম্ভ',
-                '¤§': 'ম্ম',
-                '³': 'ক্ত',
-                'Ë': 'ত্ত',
-                'Ë¡': 'ত্ত্ব',
-                'Ï': 'দ্দ',
-                '×': 'দ্ধ',
-                'Ø': 'দ্ব',
-                'Ù': 'দ্ম',
-                'Ö': 'প্র',
-                'å': 'ভ্র',
-                '›U': 'ন্ট',
-                '›V': 'ন্ঠ',
-                'Ó': 'ন্ড',
-                '°': 'ক্ক',
-                '±': 'ক্ট',
-                '²': 'ক্ত',
-                'µ': 'ক্র',
-                '·': 'ক্ষ',
-                '¼': 'ঙ্ক',
-                '½': 'ঙ্গ',
-                '¾': 'জ্জ',
-                '¿': 'ত্র',
-                'À': 'ত্ম',
-                'Â': 'ঞ্চ',
-                'Ã': 'ঞ্ছ',
-                'Ä': 'ঞ্জ',
-                'Å': 'ঞ্ঝ',
-                'Æ': 'ট্ট',
-                'Ç': 'ড্ড',
-                'È': 'ণ্ট',
-                'É': 'ণ্ঠ',
-                'Ê': 'ণ্ড',
-                'Ì': 'ত্ত',
-                'Í': 'ত্থ',
-                'Ð': 'দ্ভ',
-                'Ñ': 'দ্ম',
-                'Ò': 'দ্ধ',
-                'Ô': 'ন্ত',
-                'Õ': 'ন্থ',
-                'Ý': 'ন্স',
-                'Þ': 'প্ট',
-                'ß': 'প্ত',
-                'à': 'প্ন',
-                'á': 'প্প',
-                'â': 'প্ল',
-                'ã': 'প্স',
-                'ä': 'ফ্র',
-                'æ': 'ব্জ',
-                'ç': 'ব্দ',
-                'è': 'ব্ধ',
-                'é': 'ব্ব',
-                'ê': 'ব্ল',
-                'ë': 'ভ্র',
-                'ì': 'ম্ন',
-                'í': 'ম্প',
-                'î': 'ম্ফ',
-                'ï': 'ম্ব',
-                'ð': 'ম্ভ',
-                'ñ': 'ম্ম',
-                'ò': 'ম্ল',
-                'ó': 'ল্ক',
-                'ô': 'ল্গ',
-                'õ': 'ল্ট',
-                'ö': 'ল্ড',
-                '÷': 'ল্প',
-                'ø': 'ল্ফ',
-                'ù': 'ল্ম',
-                'ú': 'প',
-                'û': 'হু',
-                'ü': 'হৃ',
-                'ý': 'হ্ন',
-                'ÿ': 'ক্ষ',
-                '—': '—',
-                '–': '–',
-                '‘': '‘',
-                '’': '’',
-                '“': '“',
-                '”': '”'
+                'v': 'া', 'w': 'ি', 'x': 'ী', 'y': 'ু', 'z': 'ু', '~': 'ূ',
+                '„': 'ৃ', '‡': 'ে', '†': 'ে', 'ˆ': 'ৈ', '‰': 'ৈ',
+                'ª': '্র', '«': '্র', '¨': '্য', '©': 'র্', '&': '্', '|': '।',
+                '¶': 'ক্ষ', 'Á': 'জ্ঞ', 'Î': 'ত্র', 'kª': 'শ্র', '¯Í': 'স্ত',
+                '¯’': 'স্থ', '¯ú': 'স্প', '¯^': 'স্ব', '¯§': 'স্ম', '¯¿': 'স্ত্র',
+                '›`': 'ন্দ', '›Z': 'ন্ত', 'Ü': 'ন্ধ', '¤ú': 'ম্প', '¤^': 'ম্ব',
+                '¤¢': 'ম্ভ', '¤§': 'ম্ম', '³': 'ক্ত', 'Ë': 'ত্ত', 'Ë¡': 'ত্ত্ব',
+                'Ï': 'দ্দ', '×': 'দ্ধ', 'Ø': 'দ্ব', 'Ù': 'দ্ম', 'Ö': 'প্র',
+                'å': 'ভ্র', '›U': 'ন্ট', '›V': 'ন্ঠ', 'Ó': 'ন্ড', '°': 'ক্ক',
+                '±': 'ক্ট', '²': 'ক্ত', 'µ': 'ক্র', '·': 'ক্ষ', '¼': 'ঙ্ক',
+                '½': 'ঙ্গ', '¾': 'জ্জ', '¿': 'ত্র', 'À': 'ত্ম', 'Â': 'ঞ্চ',
+                'Ã': 'ঞ্ছ', 'Ä': 'ঞ্জ', 'Å': 'ঞ্ঝ', 'Æ': 'ট্ট', 'Ç': 'ড্ড',
+                'È': 'ণ্ট', 'É': 'ণ্ঠ', 'Ê': 'ণ্ড', 'Ì': 'ত্ত', 'Í': 'ত্থ',
+                'Ð': 'দ্ভ', 'Ñ': 'দ্ম', 'Ò': 'দ্ধ', 'Ô': 'ন্ত', 'Õ': 'ন্থ',
+                'Ý': 'ন্স', 'Þ': 'প্ট', 'ß': 'প্ত', 'à': 'প্ন', 'á': 'প্প',
+                'â': 'প্ল', 'ã': 'প্স', 'ä': 'ফ্র', 'æ': 'ব্জ', 'ç': 'ব্দ',
+                'è': 'ব্ধ', 'é': 'ব্ব', 'ê': 'ব্ল', 'ë': 'ভ্র', 'ì': 'ম্ন',
+                'í': 'ম্প', 'î': 'ম্ফ', 'ï': 'ম্ব', 'ð': 'ম্ভ', 'ñ': 'ম্ম',
+                'ò': 'ম্ল', 'ó': 'ল্ক', 'ô': 'ল্গ', 'õ': 'ল্ট', 'ö': 'ল্ড',
+                '÷': 'ল্প', 'ø': 'ল্ফ', 'ù': 'ল্ম', 'ú': 'প', 'û': 'হু',
+                'ü': 'হৃ', 'ý': 'হ্ন', 'ÿ': 'ক্ষ'
             };
 
-            // Pre-sort keys by length descending so multi-character combos match first
             const sortedKeys = Object.keys(charMap).sort((a, b) => b.length - a.length);
             const escapedKeys = sortedKeys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
             const regex = new RegExp(escapedKeys.join('|'), 'g');
 
             function reorderBengali(str) {
-                // 1. Move pre-kar (ি, ে, ৈ) after consonant/conjunct cluster
-                // Pattern: (ি|ে|ৈ) + (consonant + optional (্ + consonant)*)
                 const cons = '[ক-হড়ঢ়য়ৎ]';
                 const cluster = `(?:${cons}(?:্${cons})*(?:্য|্র)?)`;
-
                 str = str.replace(new RegExp(`([িেৈ])(${cluster})`, 'g'), '$2$1');
-
-                // 2. Combine ে + া -> ো and ে + ৗ -> ৌ
                 str = str.replace(/ো/g, 'ো');
                 str = str.replace(/ৌ/g, 'ৌ');
-
-                // 3. Reorder Reph (র্) before the preceding consonant cluster
-                // In Bijoy, reph often appears after the character it belongs to
                 str = str.replace(new RegExp(`(${cluster})(©|র্)`, 'g'), 'র্$1');
-
-                // 4. Clean up double hasanta or stray spaces before kar signs
                 str = str.replace(/্+/g, '্');
                 str = str.replace(/\s+([ািীুূৃেৈোৌংঃঁ।])/g, '$1');
-
                 return str;
             }
 
             function convertText(input) {
                 if (!input) return '';
-                let converted = input.replace(regex, match => charMap[match] || match);
-                converted = reorderBengali(converted);
-                return converted;
+                return reorderBengali(input.replace(regex, m => charMap[m] || m));
             }
 
-            // Recursively traverse DOM nodes and convert only text nodes
-            // Leaves <table>, <b>, <i>, <img>, <a> tags completely intact
             function convertHtmlNode(node) {
                 if (node.nodeType === Node.TEXT_NODE) {
-                    // Only convert non-empty text
                     if (node.nodeValue && node.nodeValue.trim() !== '') {
                         node.nodeValue = convertText(node.nodeValue);
                     }
@@ -556,182 +413,179 @@
                 }
             }
 
-            return { convertText, convertHtmlNode };
+            function stripWordJunk(html) {
+                const tmp = document.createElement('div');
+                tmp.innerHTML = html;
+                tmp.querySelectorAll('*').forEach(el => {
+                    el.removeAttribute('class');
+                    el.removeAttribute('style');
+                    if (el.tagName === 'SPAN' && !el.attributes.length) {
+                        el.replaceWith(...el.childNodes);
+                    }
+                });
+                return tmp.innerHTML;
+            }
+
+            return { convertText, convertHtmlNode, stripWordJunk };
         })();
 
-        // =========================================================================
-        // UI Logic & Event Handlers (jQuery)
-        // =========================================================================
         $(document).ready(function () {
+            let liveTimer = null;
 
-            // Toast helper (replaces alert())
             function showToast(message, type = 'success') {
                 const id = 'toast_' + Date.now();
                 const bg = type === 'success' ? 'text-bg-success' : (type === 'warning' ? 'text-bg-warning' : 'text-bg-danger');
-                const html = `
+                $('#toastContainer').append(`
                     <div id="${id}" class="toast align-items-center ${bg} border-0 show mb-2" role="alert">
                         <div class="d-flex">
                             <div class="toast-body fw-medium">${message}</div>
                             <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
                         </div>
-                    </div>`;
-                $('#toastContainer').append(html);
-                setTimeout(() => $('#' + id).fadeOut(300, function () { $(this).remove(); }), 3000);
+                    </div>`);
+                setTimeout(() => $('#' + id).fadeOut(250, function () { $(this).remove(); }), 2600);
             }
 
-            // Update verification statistics
             function updateStats(rawInputText, convertedText) {
-                const inputLen = rawInputText.length;
+                const words = convertedText.trim() ? convertedText.trim().split(/\s+/).length : 0;
                 const unicodeMatches = convertedText.match(/[\u0980-\u09FF]/g) || [];
                 const brokenMatches = convertedText.match(/(\?\?|□|[©‡†ˆ‰ª«¨¯°±²µ¶¸¹º»¼½¾¿])/g) || [];
 
-                $('#statInputChars').text(inputLen);
+                $('#statInputChars').text(rawInputText.length);
+                $('#statWords').text(words);
                 $('#statUnicodeChars').text(unicodeMatches.length);
                 $('#statBrokenChars').text(brokenMatches.length);
 
-                if (inputLen === 0) {
+                if (!rawInputText.length) {
                     $('#statBadgeStatus').attr('class', 'badge bg-light text-muted border stat-pill px-2 py-2').text('Ready');
                     $('#diffSummary').text('');
-                } else if (unicodeMatches.length > 0 && brokenMatches.length === 0) {
-                    $('#statBadgeStatus').attr('class', 'badge bg-success text-white stat-pill px-2 py-2').html('<i class="bi bi-check-circle me-1"></i>Verified Unicode');
-                    $('#diffSummary').html(`<span class="text-success"><i class="bi bi-check2-all"></i> ${unicodeMatches.length} Bangla Unicode characters verified</span>`);
-                } else if (brokenMatches.length > 0) {
-                    $('#statBadgeStatus').attr('class', 'badge bg-warning text-dark stat-pill px-2 py-2').html('<i class="bi bi-exclamation-triangle me-1"></i>Check Needed');
-                    $('#diffSummary').html(`<span class="text-warning-emphasis">${brokenMatches.length} possible unmapped chars found</span>`);
+                } else if (unicodeMatches.length > 0 && !brokenMatches.length) {
+                    $('#statBadgeStatus').attr('class', 'badge bg-success text-white stat-pill px-2 py-2').html('<i class="bi bi-check-circle me-1"></i>Verified');
+                    $('#diffSummary').html(`<span class="text-success"><i class="bi bi-check2-all"></i> ${unicodeMatches.length} Unicode chars</span>`);
+                } else {
+                    $('#statBadgeStatus').attr('class', 'badge bg-warning text-dark stat-pill px-2 py-2').html('<i class="bi bi-exclamation-triangle me-1"></i>Check');
+                    $('#diffSummary').html(`<span class="text-warning-emphasis">${brokenMatches.length} possible unmapped chars</span>`);
                 }
             }
 
-            // Main Convert Function
-            function performConversion() {
+            function performConversion(silent = false) {
                 const isRichActive = $('#rich-tab').hasClass('active');
-
                 if (isRichActive) {
-                    const $sourceHtml = $('#bijoyRichInput').html();
+                    const sourceHtml = $('#bijoyRichInput').html();
                     const rawText = $('#bijoyRichInput').text();
-                    if (!rawText.trim() && !$sourceHtml.includes('<img')) {
-                        showToast('দয়া করে বাম পাশে Bijoy লেখা পেস্ট করুন।', 'warning');
+                    if (!rawText.trim() && !sourceHtml.includes('<img')) {
+                        if (!silent) showToast('বাম পাশে Bijoy লেখা পেস্ট করুন।', 'warning');
                         return;
                     }
-                    // Clone into a temporary container and convert text nodes safely
                     const tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = $sourceHtml;
+                    tempDiv.innerHTML = sourceHtml;
                     BijoyToUnicode.convertHtmlNode(tempDiv);
-
                     $('#avroOutput').html(tempDiv.innerHTML);
                     updateStats(rawText, $('#avroOutput').text());
                 } else {
                     const rawText = $('#bijoyPlainInput').val();
                     if (!rawText.trim()) {
-                        showToast('দয়া করে Plain Text বক্সে Bijoy লেখা দিন।', 'warning');
+                        if (!silent) showToast('Plain Text বক্সে Bijoy লেখা দিন।', 'warning');
                         return;
                     }
                     const converted = BijoyToUnicode.convertText(rawText);
-                    // Preserve line breaks in output div
                     $('#avroOutput').text(converted).css('white-space', 'pre-wrap');
                     updateStats(rawText, converted);
                 }
-
-                showToast('সফলভাবে Avro (Unicode)-তে কনভার্ট হয়েছে!', 'success');
+                if (!silent) showToast('Avro (Unicode)-তে কনভার্ট হয়েছে!', 'success');
             }
 
-            // Button: Convert
-            $('#btnConvert').on('click', performConversion);
+            function scheduleLive() {
+                if (!$('#liveConvertSwitch').is(':checked')) return;
+                clearTimeout(liveTimer);
+                liveTimer = setTimeout(() => performConversion(true), 140);
+            }
 
-            // Button: Load Example Text (Paragraph + Table)
-            $('#btnLoadExample').on('click', function () {
-                const exampleHtml = `
-<p><b>Avgvi †mvbvi evsjv,</b> Avwg †Zvgvq fv‡jvevwm| Ahsan IT LTD-‡Z Avcbv‡K ¯^vMZg|</p>
-<p>GB cÖ‡R‡± <b>†Uwej, †evì</b> Ges mvaviY evsjv †jLv Av‡Q hv Bijoy (SutonnyMJ) †_‡K Avro (Unicode)-‡Z KbffvU© n‡e:</p>
-<table>
-    <thead>
-        <tr>
-            <th>µwgK bs</th>
-            <th>‡mevi bvg</th>
-            <th>cwigvY (‡cR)</th>
-            <th>i (UvKv)</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>01</td>
-            <td>Bijoy †_‡K Avro Kbffvk©b</td>
-            <td>50 ‡cR</td>
-            <td>1,000 UvKv</td>
-        </tr>
-        <tr>
-            <td>02</td>
-            <td>‡Uwej I †jAvDU wVK Kiv</td>
-            <td>50 ‡cR</td>
-            <td>500 UvKv</td>
-        </tr>
-    </tbody>
-</table>`;
-                // Switch to Rich Paste tab and load example
-                const tabTrigger = new bootstrap.Tab(document.querySelector('#rich-tab'));
-                tabTrigger.show();
-                $('#bijoyRichInput').html(exampleHtml);
-                performConversion();
+            $('#bijoyRichInput').on('input paste', scheduleLive);
+            $('#bijoyPlainInput').on('input paste', scheduleLive);
+            $('#btnConvert').on('click', () => performConversion(false));
+
+            $('#btnCleanHtml').on('click', function () {
+                const cleaned = BijoyToUnicode.stripWordJunk($('#bijoyRichInput').html());
+                $('#bijoyRichInput').html(cleaned);
+                performConversion(false);
+                showToast('Word junk style পরিষ্কার করা হয়েছে।', 'success');
             });
 
-            // Button: Check & Highlight Broken Characters
+            $('#fileInput').on('change', function (e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const content = String(ev.target.result || '');
+                    if (/\.html?$/i.test(file.name)) {
+                        new bootstrap.Tab(document.querySelector('#rich-tab')).show();
+                        $('#bijoyRichInput').html(content);
+                    } else {
+                        new bootstrap.Tab(document.querySelector('#plain-tab')).show();
+                        $('#bijoyPlainInput').val(content);
+                    }
+                    performConversion(false);
+                };
+                reader.readAsText(file);
+                this.value = '';
+            });
+
+            $('#btnLoadExample').on('click', function () {
+                const exampleHtml = `
+                <p><b>Avgvi †mvbvi evsjv,</b> Avwg †Zvgvq fv‡jvevwm| Ahsan IT LTD-‡Z Avcbv‡K ¯^vMZg|</p>
+                <table>
+                    <thead><tr><th>µwgK bs</th><th>‡mevi bvg</th><th>cwigvY</th></tr></thead>
+                    <tbody>
+                        <tr><td>01</td><td>Bijoy †_‡K Avro Kbffvk©b</td><td>50 ‡cR</td></tr>
+                        <tr><td>02</td><td>‡Uwej I †jAvDU wVK Kiv</td><td>50 ‡cR</td></tr>
+                    </tbody>
+                </table>`;
+                new bootstrap.Tab(document.querySelector('#rich-tab')).show();
+                $('#bijoyRichInput').html(exampleHtml);
+                performConversion(false);
+            });
+
             $('#btnCheckBroken').on('click', function () {
                 const $out = $('#avroOutput');
-                // Remove old highlights first
-                $out.find('span.broken-highlight').each(function () {
-                    $(this).replaceWith($(this).text());
-                });
-
+                $out.find('span.broken-highlight').each(function () { $(this).replaceWith($(this).text()); });
                 let count = 0;
-                function highlightNode(node) {
+                function walk(node) {
                     if (node.nodeType === Node.TEXT_NODE) {
-                        const brokenRegex = /(\?\?|□|[©‡†ˆ‰ª«¨¯°±²µ¶¸¹º»¼½¾¿])/g;
-                        if (brokenRegex.test(node.nodeValue)) {
+                        const re = /(\?\?|□|[©‡†ˆ‰ª«¨¯°±²µ¶¸¹º»¼½¾¿])/g;
+                        if (re.test(node.nodeValue)) {
                             const span = document.createElement('span');
-                            span.innerHTML = node.nodeValue.replace(brokenRegex, function (m) {
-                                count++;
-                                return `<span class="broken-highlight" title="Unmapped Bijoy/Broken Char">${m}</span>`;
-                            });
+                            span.innerHTML = node.nodeValue.replace(re, m => { count++; return `<span class="broken-highlight">${m}</span>`; });
                             node.parentNode.replaceChild(span, node);
                         }
                     } else if (node.nodeType === Node.ELEMENT_NODE) {
-                        Array.from(node.childNodes).forEach(child => highlightNode(child));
+                        Array.from(node.childNodes).forEach(walk);
                     }
                 }
-                highlightNode($out[0]);
+                walk($out[0]);
                 $('#statBrokenChars').text(count);
-
-                if (count > 0) {
-                    showToast(`${count} টি সন্দেহজনক বা আনম্যাপড ক্যারেক্টার হাইলাইট করা হয়েছে।`, 'warning');
-                } else {
-                    showToast('কোনো ভাঙা বা আনম্যাপড ক্যারেক্টার পাওয়া যায়নি!', 'success');
-                }
+                showToast(count ? `${count} টি broken char হাইলাইট হয়েছে।` : 'কোনো broken char নেই!', count ? 'warning' : 'success');
             });
 
-            // Button: Clear All
             $('#btnClear').on('click', function () {
                 $('#bijoyRichInput').html('');
                 $('#bijoyPlainInput').val('');
                 $('#avroOutput').html('').css('white-space', 'normal');
                 updateStats('', '');
-                showToast('সব বক্স ক্লিয়ার করা হয়েছে।', 'success');
+                showToast('সব ক্লিয়ার করা হয়েছে।', 'success');
             });
 
-            // Copy Plain Text (iframe-safe execCommand fallback)
             $('#btnCopyText').on('click', function () {
                 const text = $('#avroOutput').text();
-                if (!text.trim()) return showToast('কপি করার মতো কোনো টেক্সট নেই।', 'warning');
-
-                const temp = $('<textarea>').val(text).appendTo('body').select();
+                if (!text.trim()) return showToast('কপি করার মতো টেক্সট নেই।', 'warning');
+                const t = $('<textarea>').val(text).appendTo('body').select();
                 document.execCommand('copy');
-                temp.remove();
+                t.remove();
                 showToast('Plain Unicode Text কপি হয়েছে!', 'success');
             });
 
-            // Copy HTML with Table Formatting
             $('#btnCopyHtml').on('click', function () {
                 const el = document.getElementById('avroOutput');
-                if (!el.innerHTML.trim()) return showToast('কপি করার মতো কোনো HTML/Table নেই।', 'warning');
-
+                if (!el.innerHTML.trim()) return showToast('কপি করার মতো HTML/Table নেই।', 'warning');
                 const range = document.createRange();
                 range.selectNodeContents(el);
                 const sel = window.getSelection();
@@ -739,52 +593,38 @@
                 sel.addRange(range);
                 document.execCommand('copy');
                 sel.removeAllRanges();
-                showToast('টেবিল ও ফরম্যাটিংসহ কপি হয়েছে! এখন MS Word-এ পেস্ট করুন।', 'success');
+                showToast('টেবিলসহ কপি হয়েছে!', 'success');
             });
 
-            // Download as .DOC (MS Word compatible HTML)
+            function downloadFile(content, filename, mime) {
+                const blob = new Blob(['\ufeff', content], { type: mime });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
             $('#btnDownloadDoc').on('click', function () {
                 const content = $('#avroOutput').html();
-                if (!content.trim()) return showToast('ডাউনলোড করার মতো কোনো আউটপুট নেই।', 'warning');
-
-                const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-<head><meta charset='utf-8'><title>Ahsan IT LTD - Avro Unicode</title>
-<style>body{font-family:'SolaimanLipi','Noto Sans Bengali',sans-serif;font-size:12pt;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #333;padding:6px;}</style>
-</head><body>`;
-                const footer = "</body></html>";
-                const blob = new Blob(['\ufeff', header + content + footer], { type: 'application/msword' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'Ahsan_IT_Avro_Unicode.doc';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('.DOC ফাইল ডাউনলোড হয়েছে!', 'success');
+                if (!content.trim()) return showToast('আউটপুট নেই।', 'warning');
+                const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><style>body{font-family:'SolaimanLipi','Noto Sans Bengali',sans-serif;font-size:12pt;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #333;padding:6px;}</style></head><body>${content}</body></html>`;
+                downloadFile(doc, 'Ahsan_IT_Avro_Unicode.doc', 'application/msword');
+                showToast('.DOC ডাউনলোড হয়েছে!', 'success');
             });
 
-            // Download as .HTML
             $('#btnDownloadHtml').on('click', function () {
                 const content = $('#avroOutput').html();
-                if (!content.trim()) return showToast('ডাউনলোড করার মতো কোনো আউটপুট নেই।', 'warning');
+                if (!content.trim()) return showToast('আউটপুট নেই।', 'warning');
 
-                const htmlDoc = `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>Ahsan IT Avro Output</title>
-<style>body{font-family:'SolaimanLipi','Noto Sans Bengali',sans-serif;padding:20px;line-height:1.6;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #ccc;padding:8px;}</style>
-</head><body>${content}</body></html>`;
-                const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'Ahsan_IT_Avro_Unicode.html';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('.HTML ফাইল ডাউনলোড হয়েছে!', 'success');
+                const doc = `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><style>body{font-family:'SolaimanLipi','Noto Sans Bengali',sans-serif;padding:20px;line-height:1.6;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #ccc;padding:8px;}</style></head><body>${content}</body></html>`;
+                downloadFile(doc, 'Ahsan_IT_Avro_Unicode.html', 'text/html;charset=utf-8');
+                showToast('.HTML ডাউনলোড হয়েছে!', 'success');
             });
 
-            // Dark / Light Theme Toggle
             $('#btnThemeToggle').on('click', function () {
                 const html = document.documentElement;
                 const isDark = html.getAttribute('data-bs-theme') === 'dark';

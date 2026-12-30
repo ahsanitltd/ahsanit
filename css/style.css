@@ -1324,3 +1324,22 @@ mark.search-hit {
   background: rgba(216, 243, 220, 0.95);
   border-color: rgba(27, 67, 50, 0.24);
 }
+
+.vvi-hub-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vvi-hub-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vvi-hub-tag {
+  margin-left: auto;
+  flex-shrink: 0;
+}
