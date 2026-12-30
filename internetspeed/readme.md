@@ -5,16 +5,12 @@
 
 ---
 
-## 🚀 Live Demo
-
-🟢 [Click here to open the dashboard](https://ahsanjuly29.github.io/InternetSpeedMeter/)
-
 ---
 
 ## 📸 Screenshot
 
 <!-- Replace the link below with your actual screenshot image URL -->
-<img src="https://ahsanjuly29.github.io/InternetSpeedMeter/ism.png" alt="Dashboard Preview" width="100%">
+<img src="ism.png" alt="Dashboard Preview" width="100%">
 
 ---
 
