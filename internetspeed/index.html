@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- pwa  -->
+    <link rel="manifest" href="../manifest.json?v=11">
+    <meta name="theme-color" content="#1b4332">
+    <script src="../js/pwa.js" defer></script>
+
+    <title>Ahsan IT — Network Dashboard Pro</title>
+
+    <link rel="icon" type="image/webp" href="../images/favicon.webp?v=7" />
+    <link rel="shortcut icon" type="image/webp" href="../images/favicon.webp?v=7" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css?v=7" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        .net-shell {
+            padding-top: clamp(86px, 9vw, 106px);
+            padding-bottom: clamp(28px, 4vw, 48px);
+        }
+
+        .net-brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--leaf-primary);
+        }
+
+        .net-logo-box {
+            height: 38px;
+            min-width: 44px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            background: var(--leaf-mint);
+            border: 1px solid var(--leaf-border-subtle);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .net-logo-box img {
+            height: 28px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .net-card {
+            background: var(--leaf-surface-strong);
+            border: 1px solid var(--leaf-border-subtle);
+            border-radius: var(--radius-card);
+            padding: var(--space-card);
+            height: 100%;
+            box-shadow: var(--leaf-shadow);
+        }
+
+        .net-card h5 {
+            color: var(--leaf-primary);
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .net-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 20px;
+            background: var(--leaf-surface-strong);
+            border: 1px solid var(--leaf-border-subtle);
+            box-shadow: var(--leaf-shadow);
+            margin-bottom: 20px;
+        }
+
+        .net-grade-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            background: var(--leaf-mint);
+            color: var(--leaf-primary);
+            border: 1px solid rgba(27, 67, 50, 0.22);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(27, 67, 50, 0.14);
+            color: var(--leaf-ink);
+            font-size: clamp(0.88rem, 0.25vw + 0.84rem, 1rem);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item span {
+            font-weight: 700;
+            color: var(--leaf-mid);
+            text-align: right;
+        }
+
+        .net-live-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin-bottom: 12px;
+        }
+
+        .net-live-metrics h5 {
+            margin: 0;
+            font-size: clamp(0.92rem, 0.35vw + 0.86rem, 1.08rem);
+        }
+
+        .net-chart-box {
+            background: rgba(243, 247, 244, 0.92);
+            border: 1px solid var(--leaf-border-subtle);
+            border-radius: 18px;
+            padding: 12px;
+        }
+
+        .net-file-item {
+            background: rgba(243, 247, 244, 0.85) !important;
+            color: var(--leaf-ink) !important;
+            border-color: var(--leaf-border-subtle) !important;
+            border-radius: 12px !important;
+            margin-bottom: 8px;
+        }
+
+        .net-file-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .net-log-table th,
+        .net-log-table td {
+            font-size: 0.82rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="mac-navbar">
+        <div class="d-flex align-items-center justify-content-between w-100">
+            <a href="../" class="net-brand-link ahsan-brand-link" aria-label="Ahsan IT Home">
+                <span class="net-logo-box">
+                    <img src="../images/favicon.webp?v=7" alt="Ahsan IT"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('d-none');" />
+                    <span class="d-none fw-bold small">Ahsan IT</span>
+                </span>
+                <span class="brand-text-wrap d-none d-sm-flex flex-column lh-1">
+                    <small class="text-muted" style="font-size: 0.7rem;">Network Lab Pro</small>
+                </span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+                <a href="../QRMaker"
+                    class="btn-glass py-1 px-3 small text-decoration-none d-none d-md-inline-flex align-items-center gap-1">
+                    <i class="bi bi-qr-code-scan"></i> QR Maker
+                </a>
+                <a href="../Studio"
+                    class="btn-glass py-1 px-3 small text-decoration-none d-none d-md-inline-flex align-items-center gap-1">
+                    <i class="bi bi-camera-reels-fill"></i> Studio
+                </a>
+                <a href="../"
+                    class="btn-leaf py-1 px-3 small text-decoration-none d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-house-door-fill"></i> Home
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container net-shell">
+        <div class="text-center mb-3">
+            <div class="section-pill-tag">
+                <i class="bi bi-activity"></i> Live Telemetry + Active Diagnostics
+            </div>
+            <h1 class="fw-bold mb-1">
+                Advanced Network <span class="leaf-text">Dashboard Pro</span>
+            </h1>
+        </div>
+
+        <!-- Control & Health Bar -->
+        <div class="net-toolbar">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="net-grade-pill" id="netGradeBadge">
+                    <i class="bi bi-shield-check"></i> Grade: <span id="netGrade">--</span>
+                </span>
+                <span class="badge rounded-pill text-bg-light border" id="onlineStateBadge">Online</span>
+                <span class="small text-muted" id="probeModeLabel">Mode: Hybrid (API + Probe)</span>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <select id="pollInterval" class="form-select form-select-sm w-auto rounded-pill">
+                    <option value="1000" selected>1s</option>
+                    <option value="2000">2s</option>
+                    <option value="5000">5s</option>
+                </select>
+                <button type="button" id="btnToggleStream" class="btn-glass py-1 px-3 small">
+                    <i class="bi bi-pause-fill"></i> Pause
+                </button>
+                <button type="button" id="btnRunSpeedTest" class="btn-leaf py-1 px-3 small">
+                    <i class="bi bi-lightning-charge-fill"></i> Speed Test
+                </button>
+                <button type="button" id="btnExportJson" class="btn-glass py-1 px-3 small">
+                    <i class="bi bi-download"></i> JSON
+                </button>
+            </div>
+        </div>
+
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="net-card">
+                    <h5><i class="bi bi-wifi"></i> Network Info (Browser API)</h5>
+                    <div class="info-item">Effective Connection Type: <span id="effectiveType">N/A</span></div>
+                    <div class="info-item">Downlink (Mbps): <span id="downlink">N/A</span></div>
+                    <div class="info-item">RTT (ms): <span id="rtt">N/A</span></div>
+                    <div class="info-item">Save Data Mode: <span id="saveData">N/A</span></div>
+                    <div class="info-item">Type: <span id="type">N/A</span></div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="net-card">
+                    <h5><i class="bi bi-cpu"></i> System Info</h5>
+                    <div class="info-item">Device Memory (GB): <span id="deviceMemory">N/A</span></div>
+                    <div class="info-item">Logical CPU Cores: <span id="cpuCores">N/A</span></div>
+                    <div class="info-item">Packet Loss Est.: <span id="packetLoss">0.0%</span></div>
+                    <div class="info-item" style="word-break: break-word;">User Agent: <span id="userAgent">N/A</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <div class="net-card">
+                    <h5><i class="bi bi-speedometer2"></i> Telemetry & Measured Metrics</h5>
+                    <div class="info-item">Download Speed (Mbps): <span id="simDownload">N/A</span></div>
+                    <div class="info-item">Upload Speed (Mbps): <span id="simUpload">N/A</span></div>
+                    <div class="info-item">Ping (ms): <span id="simPing">N/A</span></div>
+                    <div class="info-item">Jitter (ms): <span id="simJitter">N/A</span></div>
+                    <div class="info-item">Last Speed Test: <span id="lastSpeedTest">Not run</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row gy-4 mt-1">
+            <div class="col-lg-6">
+                <div class="net-card">
+                    <div class="net-live-metrics">
+                        <h5>Download Speed: <span id="liveDownloadTitle" class="text-success">0</span> Mbps</h5>
+                        <h5>Upload Speed: <span id="liveUploadTitle" class="text-primary">0</span> Mbps</h5>
+                    </div>
+                    <div class="net-chart-box">
+                        <canvas id="speedChart" height="240"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="net-card">
+                    <div class="net-live-metrics">
+                        <h5>Ping: <span id="livePingTitle" class="text-warning">0</span> ms</h5>
+                        <h5>Jitter: <span id="liveJitterTitle" class="text-danger">0</span> ms</h5>
+                    </div>
+                    <div class="net-chart-box">
+                        <canvas id="pingChart" height="240"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row gy-4 mt-1">
+            <div class="col-lg-6">
+                <div class="net-card">
+                    <h5><i class="bi bi-cloud-download"></i> Estimated Download Times</h5>
+                    <ul id="downloadTimes" class="list-group list-group-flush"></ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="net-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <h5 class="mb-0"><i class="bi bi-clock-history"></i> Session Diagnostic Log</h5>
+                        <button type="button" id="btnClearLog"
+                            class="btn btn-sm btn-outline-secondary rounded-pill">Clear</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-sm net-log-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Down</th>
+                                    <th>Ping</th>
+                                    <th>Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="diagLogBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        $(function () {
+            const STORAGE_KEY = 'ahsanit_net_logs_v1';
+            const maxPoints = 30;
+            const labels = Array(maxPoints).fill('');
+            const simDownloadSpeeds = Array(maxPoints).fill(0);
+            const simUploadSpeeds = Array(maxPoints).fill(0);
+            const simPings = Array(maxPoints).fill(0);
+            const simJitters = Array(maxPoints).fill(0);
+
+            let paused = false;
+            let timerId = null;
+            let lastPing = null;
+            let failedProbes = 0;
+            let totalProbes = 0;
+            let measuredDownMbps = null;
+            let latestSnapshot = {};
+
+            const speedCtx = document.getElementById('speedChart').getContext('2d');
+            const pingCtx = document.getElementById('pingChart').getContext('2d');
+
+            const speedChart = new Chart(speedCtx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Download Speed', data: simDownloadSpeeds, borderColor: '#1b4332', backgroundColor: 'rgba(64, 145, 108, 0.25)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 },
+                        { label: 'Upload Speed', data: simUploadSpeeds, borderColor: '#2d6a4f', backgroundColor: 'rgba(216, 243, 220, 0.55)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 }
+                    ]
+                },
+                options: { animation: false, scales: { y: { beginAtZero: true, suggestedMax: 150 }, x: { grid: { display: false } } }, plugins: { legend: { labels: { color: '#10241b', font: { weight: 600 } } } } }
+            });
+
+            const pingChart = new Chart(pingCtx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Ping', data: simPings, borderColor: '#40916c', backgroundColor: 'rgba(64, 145, 108, 0.22)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 },
+                        { label: 'Jitter', data: simJitters, borderColor: '#0f766e', backgroundColor: 'rgba(15, 118, 110, 0.16)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 }
+                    ]
+                },
+                options: { animation: false, scales: { y: { beginAtZero: true, suggestedMax: 200 }, x: { grid: { display: false } } }, plugins: { legend: { labels: { color: '#10241b', font: { weight: 600 } } } } }
+            });
+
+            function formatSeconds(sec) {
+                if (!sec || !isFinite(sec)) return 'N/A';
+                if (sec < 60) return sec.toFixed(1) + ' sec';
+                const min = Math.floor(sec / 60);
+                const s = (sec % 60).toFixed(1);
+                return `${min} min ${s} sec`;
+            }
+
+            function computeGrade(downMbps, pingMs, lossPct) {
+                if (!navigator.onLine || lossPct > 25) return 'Offline / Poor';
+                if (downMbps >= 50 && pingMs <= 45 && lossPct < 1) return 'A+ Fiber';
+                if (downMbps >= 20 && pingMs <= 90 && lossPct < 3) return 'Good';
+                if (downMbps >= 5 && pingMs <= 160) return 'Fair';
+                return 'Weak';
+            }
+
+            async function measurePingProbe() {
+                totalProbes++;
+                const start = performance.now();
+                try {
+                    await fetch(`../images/favicon.webp?probe=${Date.now()}`, { cache: 'no-store', mode: 'same-origin' });
+                    return Math.max(1, performance.now() - start);
+                } catch (_) {
+                    failedProbes++;
+                    return null;
+                }
+            }
+
+            function loadLogs() {
+                try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { return []; }
+            }
+
+            function renderLogs() {
+                const logs = loadLogs().slice(-6).reverse();
+                const $tbody = $('#diagLogBody').empty();
+                if (!logs.length) {
+                    $tbody.append('<tr><td colspan="4" class="text-muted text-center">No entries yet</td></tr>');
+                    return;
+                }
+                logs.forEach((row) => {
+                    $tbody.append(`<tr><td>${row.time}</td><td>${row.down} Mbps</td><td>${row.ping} ms</td><td><span class="badge bg-success-subtle text-success-emphasis">${row.grade}</span></td></tr>`);
+                });
+            }
+
+            function appendLog(entry) {
+                const logs = loadLogs();
+                logs.push(entry);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(logs.slice(-30)));
+                renderLogs();
+            }
+
+            async function tick() {
+                if (paused) return;
+                const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+                const online = navigator.onLine;
+
+                $('#onlineStateBadge')
+                    .text(online ? 'Online' : 'Offline')
+                    .toggleClass('text-bg-success', online)
+                    .toggleClass('text-bg-danger', !online)
+                    .toggleClass('text-bg-light', false);
+
+                $('#effectiveType').text(connection.effectiveType || 'N/A');
+                $('#downlink').text(connection.downlink ? connection.downlink.toFixed(2) : 'N/A');
+                $('#rtt').text(connection.rtt ? connection.rtt : 'N/A');
+                $('#saveData').text(connection.saveData ? 'Yes' : 'No');
+                $('#type').text(connection.type || 'N/A');
+
+                $('#deviceMemory').text(navigator.deviceMemory || 'N/A');
+                $('#cpuCores').text(navigator.hardwareConcurrency || 'N/A');
+                $('#userAgent').text(navigator.userAgent || 'N/A');
+
+                const probedPing = await measurePingProbe();
+                const pingVal = probedPing ?? (connection.rtt || 95);
+                const jitterVal = lastPing !== null ? Math.abs(pingVal - lastPing) : Math.max(2, pingVal * 0.12);
+                lastPing = pingVal;
+
+                const lossPct = totalProbes > 0 ? (failedProbes / totalProbes) * 100 : 0;
+                $('#packetLoss').text(`${lossPct.toFixed(1)}%`);
+
+                const baseDown = measuredDownMbps ?? (connection.downlink || 12);
+                const simDown = online ? Math.max(0.5, baseDown * (0.92 + Math.random() * 0.16)) : 0;
+                const simUp = online ? simDown * 0.42 : 0;
+                const grade = computeGrade(simDown, pingVal, lossPct);
+
+                $('#simDownload').text(simDown.toFixed(2));
+                $('#simUpload').text(simUp.toFixed(2));
+                $('#simPing').text(pingVal.toFixed(1));
+                $('#simJitter').text(jitterVal.toFixed(1));
+                $('#netGrade').text(grade);
+
+                $('#liveDownloadTitle').text(simDown.toFixed(2));
+                $('#liveUploadTitle').text(simUp.toFixed(2));
+                $('#livePingTitle').text(pingVal.toFixed(1));
+                $('#liveJitterTitle').text(jitterVal.toFixed(1));
+
+                simDownloadSpeeds.push(simDown); simDownloadSpeeds.shift();
+                simUploadSpeeds.push(simUp); simUploadSpeeds.shift();
+                simPings.push(pingVal); simPings.shift();
+                simJitters.push(jitterVal); simJitters.shift();
+                speedChart.update();
+                pingChart.update();
+
+                const fileSizesMB = [1, 10, 100, 500, 1024];
+                const $list = $('#downloadTimes').empty();
+                fileSizesMB.forEach((size) => {
+                    const speedMBps = simDown * 0.125;
+                    const timeSec = speedMBps > 0 ? size / speedMBps : Infinity;
+                    $list.append(`<li class="list-group-item net-file-item border d-flex justify-content-between"><span><strong>${size >= 1024 ? (size / 1024).toFixed(1) + ' GB' : size + ' MB'}</strong> file</span><span>${formatSeconds(timeSec)}</span></li>`);
+                });
+
+                latestSnapshot = {
+                    timestamp: new Date().toISOString(),
+                    online,
+                    effectiveType: connection.effectiveType || 'N/A',
+                    downloadMbps: Number(simDown.toFixed(2)),
+                    uploadMbps: Number(simUp.toFixed(2)),
+                    pingMs: Number(pingVal.toFixed(1)),
+                    jitterMs: Number(jitterVal.toFixed(1)),
+                    packetLossPct: Number(lossPct.toFixed(1)),
+                    grade
+                };
+            }
+
+            $('#btnRunSpeedTest').on('click', async function () {
+                const $btn = $(this).prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Testing...');
+                try {
+                    const start = performance.now();
+                    const res = await fetch(`../images/favicon.webp?speedtest=${Date.now()}`, { cache: 'no-store' });
+                    const blob = await res.blob();
+                    const elapsedSec = Math.max(0.05, (performance.now() - start) / 1000);
+                    const mbps = (blob.size * 8) / (elapsedSec * 1e6);
+                    measuredDownMbps = Math.max(mbps, (navigator.connection && navigator.connection.downlink) || mbps);
+                    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    $('#lastSpeedTest').text(`${measuredDownMbps.toFixed(1)} Mbps @ ${nowStr}`);
+                    appendLog({ time: nowStr, down: measuredDownMbps.toFixed(1), ping: (lastPing || 0).toFixed(0), grade: $('#netGrade').text() });
+                } finally {
+                    $btn.prop('disabled', false).html('<i class="bi bi-lightning-charge-fill"></i> Speed Test');
+                }
+            });
+
+            $('#btnToggleStream').on('click', function () {
+                paused = !paused;
+                $(this).html(paused ? '<i class="bi bi-play-fill"></i> Resume' : '<i class="bi bi-pause-fill"></i> Pause');
+            });
+
+            $('#pollInterval').on('change', function () {
+                clearInterval(timerId);
+                timerId = setInterval(tick, Number($(this).val()) || 1000);
+            });
+
+            $('#btnExportJson').on('click', function () {
+                const payload = { snapshot: latestSnapshot, logs: loadLogs() };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ahsanit-network-report-${Date.now()}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            $('#btnClearLog').on('click', function () {
+                localStorage.removeItem(STORAGE_KEY);
+                renderLogs();
+            });
+
+            window.addEventListener('online', tick);
+            window.addEventListener('offline', tick);
+
+            renderLogs();
+            tick();
+            timerId = setInterval(tick, 1000);
+        });
+    </script>
+</body>
+
+</html>

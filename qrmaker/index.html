@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- pwa  -->
+  <link rel="manifest" href="../manifest.json?v=11">
+  <meta name="theme-color" content="#1b4332">
+  <script src="../js/pwa.js" defer></script>
+
+  <title>Ahsan IT — QR Maker Pro</title>
+  <meta name="theme-color" content="#1b4332" />
+
+  <!-- Ahsan IT Main Theme CSS (includes Bootstrap 5.3.3 & Bootstrap Icons) -->
+  <link rel="stylesheet" href="../css/style.css?v=7" />
+  <link rel="icon" type="image/webp" href="../images/favicon.webp?v=7" />
+
+  <style>
+    body {
+      background: var(--leaf-ambient), var(--leaf-bg);
+      color: var(--leaf-ink);
+      min-height: 100vh;
+    }
+
+    .qr-navbar {
+      background: var(--leaf-surface-strong);
+      border: 1px solid var(--leaf-border);
+      box-shadow: var(--leaf-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 20px;
+    }
+
+    .qr-brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 155px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-card-glass {
+      background: var(--leaf-surface-strong);
+      border: 1px solid var(--leaf-border);
+      box-shadow: var(--leaf-shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 22px;
+    }
+
+    .qr-type-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .qr-type-btn {
+      border: 1px solid var(--leaf-border-subtle);
+      background: #fff;
+      color: var(--leaf-ink);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s var(--apple-spring);
+    }
+
+    .qr-type-btn:hover {
+      border-color: var(--leaf-accent);
+      background: var(--leaf-mint);
+    }
+
+    .qr-type-btn.active {
+      background: var(--leaf-gradient);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(27, 67, 50, 0.22);
+    }
+
+    .qr-preview-stage {
+      background: #fff;
+      border: 1.5px dashed var(--leaf-border-subtle);
+      border-radius: 18px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+    }
+
+    #qrOutputCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(16, 36, 27, 0.08);
+    }
+
+    .preset-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .preset-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .history-chip {
+      border: 1px solid var(--leaf-border-subtle);
+      background: #fff;
+      border-radius: 12px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .history-chip:hover {
+      background: var(--leaf-mint);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--leaf-accent);
+      box-shadow: 0 0 0 0.2rem rgba(64, 145, 108, 0.18);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      #printArea,
+      #printArea * {
+        visibility: visible;
+      }
+
+      #printArea {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header Bar with Ahsan IT Logo -->
+  <header class="container py-3">
+    <nav class="qr-navbar px-3 py-2 d-flex align-items-center justify-content-between gap-2">
+      <a href="../" class="d-flex align-items-center text-decoration-none flex-shrink-0" aria-label="Ahsan IT Home">
+        <img src="../images/favicon.webp?v=7" alt="Ahsan IT" class="qr-brand-logo" loading="lazy"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+        <span class="fw-bold fs-5" style="display:none; color: var(--leaf-primary);">Ahsan IT</span>
+      </a>
+
+      <div class="d-none d-sm-flex flex-column text-center">
+        <span class="fw-bold lh-1" style="color: var(--leaf-primary); font-size: 1rem;">QR Maker Pro</span>
+        <small class="text-muted" style="font-size: 0.72rem;">Ready • Print Quality</small>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="../" class="btn btn-sm rounded-pill px-3 fw-semibold"
+          style="border: 1px solid var(--leaf-border-subtle); color: var(--leaf-primary); background: #fff;">
+          <i class="bi bi-arrow-left me-1"></i>Home
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container pb-5">
+    <div class="row g-4 align-items-start">
+      <!-- Left: QR Controls -->
+      <div class="col-lg-9">
+        <div class="qr-card-glass p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div>
+              <h1 class="h4 fw-bold mb-0" style="color: var(--leaf-primary);">
+                <i class="bi bi-qr-code-scan me-2"></i>Create Custom QR Code
+              </h1>
+              <small class="text-muted">Multiple formats, custom logo, colors & print-ready export</small>
+            </div>
+            <span class="badge rounded-pill px-3 py-2"
+              style="background: var(--leaf-mint); color: var(--leaf-primary);">
+              Pro Software
+            </span>
+          </div>
+
+          <!-- QR Type Tabs -->
+          <div class="qr-type-tabs mb-3" id="qrTypeTabs">
+            <button type="button" class="qr-type-btn active" data-type="url"><i
+                class="bi bi-link-45deg"></i>URL</button>
+            <button type="button" class="qr-type-btn" data-type="text"><i class="bi bi-fonts"></i>Text</button>
+            <button type="button" class="qr-type-btn" data-type="whatsapp"><i
+                class="bi bi-whatsapp"></i>WhatsApp</button>
+            <button type="button" class="qr-type-btn" data-type="wifi"><i class="bi bi-wifi"></i>Wi-Fi</button>
+            <button type="button" class="qr-type-btn" data-type="phone"><i class="bi bi-telephone"></i>Phone</button>
+            <button type="button" class="qr-type-btn" data-type="email"><i class="bi bi-envelope"></i>Email</button>
+            <button type="button" class="qr-type-btn" data-type="sms"><i class="bi bi-chat-dots"></i>SMS</button>
+            <button type="button" class="qr-type-btn" data-type="vcard"><i class="bi bi-person-vcard"></i>vCard</button>
+          </div>
+
+          <!-- Dynamic Input Forms -->
+          <div id="qrFormArea" class="mb-4"></div>
+
+          <!-- Styling Accordion -->
+          <div class="border-top pt-3">
+            <h2 class="h6 fw-bold mb-3" style="color: var(--leaf-primary);">
+              <i class="bi bi-sliders me-1"></i>Customize Design
+            </h2>
+
+            <div class="row g-3">
+              <div class="col-6 col-md-4">
+                <label class="form-label small fw-semibold mb-1">QR Color</label>
+                <div class="d-flex align-items-center gap-2">
+                  <input type="color" id="qrColorDark" class="form-control form-control-color" value="#1b4332" />
+                  <span class="small text-muted" id="darkHex">#1b4332</span>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <label class="form-label small fw-semibold mb-1">Background</label>
+                <div class="d-flex align-items-center gap-2">
+                  <input type="color" id="qrColorLight" class="form-control form-control-color" value="#ffffff" />
+                  <span class="small text-muted" id="lightHex">#ffffff</span>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label small fw-semibold mb-1">Color Presets</label>
+                <div class="d-flex align-items-center gap-2 pt-1">
+                  <button type="button" class="preset-dot" style="background:#1b4332" title="Ahsan Leaf"
+                    data-d="#1b4332" data-l="#ffffff"></button>
+                  <button type="button" class="preset-dot" style="background:#000000" title="Classic Black"
+                    data-d="#000000" data-l="#ffffff"></button>
+                  <button type="button" class="preset-dot" style="background:#0d47a1" title="Deep Blue" data-d="#0d47a1"
+                    data-l="#ffffff"></button>
+                  <button type="button" class="preset-dot" style="background:#6a1b9a" title="Royal Purple"
+                    data-d="#6a1b9a" data-l="#ffffff"></button>
+                  <button type="button" class="preset-dot" style="background:#b71c1c" title="Crimson" data-d="#b71c1c"
+                    data-l="#fff8f8"></button>
+                  <button type="button" class="preset-dot" style="background:#ffffff" title="Ahsan white"
+                    data-d="#ffffff" data-l="#ffffff"></button>
+                </div>
+              </div>
+
+              <div class="col-6 col-md-4">
+                <label class="form-label small fw-semibold mb-1">Size (Resolution)</label>
+                <select id="qrSize" class="form-select form-select-sm">
+                  <option value="256">256 × 256 px</option>
+                  <option value="384">384 × 384 px</option>
+                  <option value="512" selected>512 × 512 px (HD)</option>
+                  <option value="768">768 × 768 px</option>
+                  <option value="1024">1024 × 1024 px (Print)</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-4">
+                <label class="form-label small fw-semibold mb-1">Error Correction</label>
+                <select id="qrLevel" class="form-select form-select-sm">
+                  <option value="L">Low (L - 7%)</option>
+                  <option value="M">Medium (M - 15%)</option>
+                  <option value="Q">Quartile (Q - 25%)</option>
+                  <option value="H" selected>High (H - 30% • Logo)</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label small fw-semibold mb-1">Frame Label (Optional)</label>
+                <input type="text" id="qrCaption" class="form-control form-control-sm" placeholder="e.g. Scan Me" />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold mb-1">Center Logo Upload</label>
+                <div class="input-group input-group-sm">
+                  <input type="file" id="qrLogoInput" class="form-control" accept="image/*" />
+                  <button type="button" class="btn btn-outline-secondary" id="clearLogoBtn" title="Remove Logo">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold mb-1">Margin / Padding (<span
+                    id="marginVal">16</span>px)</label>
+                <input type="range" id="qrMargin" class="form-range" min="0" max="48" value="16" />
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <button type="button" id="generateBtn" class="btn px-4 fw-semibold text-white rounded-pill"
+              style="background: var(--leaf-gradient); box-shadow: 0 10px 20px rgba(27,67,50,0.22);">
+              <i class="bi bi-magic me-1"></i>Generate QR
+            </button>
+            <button type="button" id="resetBtn" class="btn btn-outline-secondary px-3 rounded-pill">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Preview & Export -->
+      <div class="col-lg-3">
+        <div class="qr-card-glass p-3 p-md-4 mb-4">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h6 fw-bold mb-0" style="color: var(--leaf-primary);">Live Preview</h2>
+            <small class="text-muted" id="payloadBadge">URL</small>
+          </div>
+
+          <div id="printArea" class="qr-preview-stage mb-3">
+            <canvas id="qrOutputCanvas" width="320" height="320"></canvas>
+            <div id="hiddenQrHolder" style="display:none;"></div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="button" id="downloadPngBtn" class="btn fw-semibold text-white rounded-pill"
+              style="background: var(--leaf-gradient);">
+              <i class="bi bi-download me-1"></i>Download High-Res PNG
+            </button>
+            <div class="d-flex gap-2">
+              <button type="button" id="copyImgBtn"
+                class="btn btn-sm btn-outline-success flex-fill rounded-pill fw-semibold">
+                <i class="bi bi-clipboard me-1"></i>Copy Image
+              </button>
+              <button type="button" id="printQrBtn"
+                class="btn btn-sm btn-outline-dark flex-fill rounded-pill fw-semibold">
+                <i class="bi bi-printer me-1"></i>Print QR
+              </button>
+            </div>
+          </div>
+
+          <div id="toastMsg" class="small text-center mt-2 fw-semibold"
+            style="color: var(--leaf-accent); min-height: 1.2rem;"></div>
+        </div>
+
+        <!-- Recent History -->
+        <div class="qr-card-glass p-3 mb-4">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h6 fw-bold mb-0" style="color: var(--leaf-primary);">
+              <i class="bi bi-clock-history me-1"></i>Recent QR History
+            </h2>
+            <button type="button" id="clearHistoryBtn"
+              class="btn btn-link btn-sm p-0 text-decoration-none text-muted">Clear</button>
+          </div>
+          <div id="historyList" class="d-flex flex-column gap-2">
+            <small class="text-muted">No saved QR yet.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs@gh-pages/qrcode.min.js"></script>
+
+  <script>
+    (() => {
+      const formTemplates = {
+        url: `
+          <label class="form-label small fw-semibold">Website URL</label>
+          <input type="url" class="form-control qr-field" data-key="url" value="" placeholder="https://ahsanit.net/" />
+        `,
+        text: `
+          <label class="form-label small fw-semibold">Plain Text / Message</label>
+          <textarea class="form-control qr-field" data-key="text" rows="3" placeholder="Type any text here...">Ahsan IT - Bagdasa Lane, Nayabazar</textarea>
+        `,
+        whatsapp: `
+          <div class="row g-2">
+            <div class="col-12">
+              <label class="form-label small fw-semibold">WhatsApp Number (with country code)</label>
+              <input type="tel" class="form-control qr-field" data-key="waPhone" value="8801948484161" placeholder="88019XXXXXXXX" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Pre-filled Message</label>
+              <input type="text" class="form-control qr-field" data-key="waText" value="Hello Ahsan IT, I need a service." />
+            </div>
+          </div>
+        `,
+        wifi: `
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Network Name (SSID)</label>
+              <input type="text" class="form-control qr-field" data-key="ssid" placeholder="MyWiFi" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Password</label>
+              <input type="text" class="form-control qr-field" data-key="wifiPass" placeholder="Password" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Security</label>
+              <select class="form-select qr-field" data-key="wifiEnc">
+                <option value="WPA">WPA/WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (Open)</option>
+              </select>
+            </div>
+            <div class="col-md-6 d-flex align-items-end">
+              <div class="form-check">
+                <input class="form-check-input qr-field" type="checkbox" data-key="wifiHidden" id="wifiHidden" />
+                <label class="form-check-label small" for="wifiHidden">Hidden Network</label>
+              </div>
+            </div>
+          </div>
+        `,
+        phone: `
+          <label class="form-label small fw-semibold">Phone Number</label>
+          <input type="tel" class="form-control qr-field" data-key="phone" value="+8801948484161" placeholder="+88019XXXXXXXX" />
+        `,
+        email: `
+          <div class="row g-2">
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Email Address</label>
+              <input type="email" class="form-control qr-field" data-key="emailTo" placeholder="ahsanitltd@gmail.com" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Subject</label>
+              <input type="text" class="form-control qr-field" data-key="emailSub" placeholder="Inquiry" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Message</label>
+              <textarea class="form-control qr-field" data-key="emailBody" rows="2"></textarea>
+            </div>
+          </div>
+        `,
+        sms: `
+          <div class="row g-2">
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Phone Number</label>
+              <input type="tel" class="form-control qr-field" data-key="smsPhone" placeholder="019XXXXXXXX" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">SMS Text</label>
+              <input type="text" class="form-control qr-field" data-key="smsBody" placeholder="Hello..." />
+            </div>
+          </div>
+        `,
+        vcard: `
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Full Name</label>
+              <input type="text" class="form-control qr-field" data-key="vName" value="Ahsan IT" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Phone</label>
+              <input type="tel" class="form-control qr-field" data-key="vPhone" value="+8801948484161" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Email</label>
+              <input type="email" class="form-control qr-field" data-key="vEmail" placeholder="ahsanitltd@gmail.com" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Website</label>
+              <input type="url" class="form-control qr-field" data-key="vWeb" value="https://ahsanit.net" />
+            </div>
+          </div>
+        `
+      };
+
+      const STORAGE_KEY = 'ahsanit_qr_history_v1';
+      let currentType = 'url';
+      let logoImage = null;
+
+      const formArea = document.getElementById('qrFormArea');
+      const outputCanvas = document.getElementById('qrOutputCanvas');
+      const hiddenHolder = document.getElementById('hiddenQrHolder');
+      const payloadBadge = document.getElementById('payloadBadge');
+      const toastMsg = document.getElementById('toastMsg');
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => (toastMsg.textContent = ''), 2400);
+      }
+
+      function renderForm(type) {
+        currentType = type;
+        payloadBadge.textContent = type.toUpperCase();
+        formArea.innerHTML = formTemplates[type] || formTemplates.url;
+        formArea.querySelectorAll('.qr-field').forEach((el) => {
+          el.addEventListener('input', () => generateQR(false));
+          el.addEventListener('change', () => generateQR(false));
+        });
+      }
+
+      function getField(key) {
+        const el = formArea.querySelector(`[data-key="${key}"]`);
+        if (!el) return '';
+        return el.type === 'checkbox' ? el.checked : el.value.trim();
+      }
+
+      function buildPayload() {
+        switch (currentType) {
+          case 'url': return getField('url') || 'https://ahsanit.net';
+          case 'text': return getField('text') || 'Ahsan IT';
+          case 'whatsapp': {
+            const p = getField('waPhone').replace(/[^\d]/g, '');
+            const t = getField('waText');
+            return p ? `https://wa.me/${p}${t ? `?text=${encodeURIComponent(t)}` : ''}` : 'https://wa.me/8801948484161';
+          }
+          case 'wifi':
+            return `WIFI:T:${getField('wifiEnc')};S:${getField('ssid')};P:${getField('wifiPass')};H:${getField('wifiHidden') ? 'true' : 'false'};;`;
+          case 'phone': return `tel:${getField('phone')}`;
+          case 'email':
+            return `mailto:${getField('emailTo')}?subject=${encodeURIComponent(getField('emailSub'))}&body=${encodeURIComponent(getField('emailBody'))}`;
+          case 'sms': return `SMSTO:${getField('smsPhone')}:${getField('smsBody')}`;
+          case 'vcard':
+            return [
+              'BEGIN:VCARD',
+              'VERSION:3.0',
+              `FN:${getField('vName')}`,
+              `TEL:${getField('vPhone')}`,
+              `EMAIL:${getField('vEmail')}`,
+              `URL:${getField('vWeb')}`,
+              'END:VCARD'
+            ].join('\n');
+          default: return 'https://ahsanit.net';
+        }
+      }
+
+      function saveHistory(type, payload) {
+        try {
+          const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
+            .filter((item) => item.payload !== payload);
+          list.unshift({ type, payload, time: Date.now() });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 5)));
+          renderHistory();
+        } catch (_) { }
+      }
+
+      function renderHistory() {
+        const container = document.getElementById('historyList');
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { }
+        if (!list.length) {
+          container.innerHTML = '<small class="text-muted">No saved QR yet.</small>';
+          return;
+        }
+        container.innerHTML = list.map((item, idx) => `
+          <div class="history-chip" data-idx="${idx}">
+            <span class="text-truncate"><strong>${item.type.toUpperCase()}:</strong> ${item.payload}</span>
+            <i class="bi bi-arrow-up-right-circle text-success"></i>
+          </div>
+        `).join('');
+        container.querySelectorAll('.history-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const item = list[Number(chip.dataset.idx)];
+            if (!item) return;
+            const tab = document.querySelector(`.qr-type-btn[data-type="${item.type}"]`);
+            if (tab) tab.click();
+            const firstInput = formArea.querySelector('.qr-field');
+            if (firstInput && item.type !== 'vcard' && item.type !== 'wifi') {
+              firstInput.value = item.payload;
+              generateQR(false);
+            }
+          });
+        });
+      }
+
+      function generateQR(save = true) {
+        const payload = buildPayload();
+        const size = parseInt(document.getElementById('qrSize').value, 10) || 512;
+        const margin = parseInt(document.getElementById('qrMargin').value, 10) || 16;
+        const colorDark = document.getElementById('qrColorDark').value;
+        const colorLight = document.getElementById('qrColorLight').value;
+        const levelKey = document.getElementById('qrLevel').value || 'H';
+        const caption = document.getElementById('qrCaption').value.trim();
+
+        document.getElementById('darkHex').textContent = colorDark;
+        document.getElementById('lightHex').textContent = colorLight;
+        document.getElementById('marginVal').textContent = margin;
+
+        hiddenHolder.innerHTML = '';
+        new QRCode(hiddenHolder, {
+          text: payload,
+          width: size,
+          height: size,
+          colorDark,
+          colorLight,
+          correctLevel: QRCode.CorrectLevel[levelKey] || QRCode.CorrectLevel.H
+        });
+
+        setTimeout(() => {
+          const srcCanvas = hiddenHolder.querySelector('canvas');
+          if (!srcCanvas) return;
+
+          const extraH = caption ? Math.round(size * 0.12) : 0;
+          outputCanvas.width = size + margin * 2;
+          outputCanvas.height = size + margin * 2 + extraH;
+
+          const ctx = outputCanvas.getContext('2d');
+          ctx.fillStyle = colorLight;
+          ctx.fillRect(0, 0, outputCanvas.width, outputCanvas.height);
+          ctx.drawImage(srcCanvas, margin, margin, size, size);
+
+          if (logoImage) {
+            const logoSize = Math.round(size * 0.22);
+            const lx = Math.round((outputCanvas.width - logoSize) / 2);
+            const ly = Math.round(margin + (size - logoSize) / 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(lx - 6, ly - 6, logoSize + 12, logoSize + 12);
+            ctx.drawImage(logoImage, lx, ly, logoSize, logoSize);
+          }
+
+          if (caption) {
+            ctx.fillStyle = colorDark;
+            ctx.font = `700 ${Math.max(18, Math.round(size * 0.055))}px "Segoe UI", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(caption, outputCanvas.width / 2, margin + size + extraH / 2);
+          }
+
+          if (save) {
+            saveHistory(currentType, payload);
+            showToast('QR generated successfully!');
+          }
+        }, 30);
+      }
+
+      // Events
+      document.querySelectorAll('.qr-type-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.qr-type-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderForm(btn.dataset.type);
+          generateQR(false);
+        });
+      });
+
+      document.querySelectorAll('.preset-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          document.getElementById('qrColorDark').value = dot.dataset.d;
+          document.getElementById('qrColorLight').value = dot.dataset.l;
+          generateQR(false);
+        });
+      });
+
+      ['qrColorDark', 'qrColorLight', 'qrSize', 'qrLevel', 'qrCaption', 'qrMargin'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => generateQR(false));
+        document.getElementById(id).addEventListener('change', () => generateQR(false));
+      });
+
+      document.getElementById('qrLogoInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => { logoImage = img; generateQR(false); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('clearLogoBtn').addEventListener('click', () => {
+        logoImage = null;
+        document.getElementById('qrLogoInput').value = '';
+        generateQR(false);
+      });
+
+      document.getElementById('generateBtn').addEventListener('click', () => generateQR(true));
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        logoImage = null;
+        document.getElementById('qrLogoInput').value = '';
+        document.getElementById('qrColorDark').value = '#1b4332';
+        document.getElementById('qrColorLight').value = '#ffffff';
+        document.getElementById('qrCaption').value = '';
+        document.getElementById('qrMargin').value = '16';
+        renderForm(currentType);
+        generateQR(false);
+      });
+
+      document.getElementById('downloadPngBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = `ahsanit-qr-${currentType}.png`;
+        link.href = outputCanvas.toDataURL('image/png');
+        link.click();
+        showToast('PNG downloaded!');
+      });
+
+      document.getElementById('copyImgBtn').addEventListener('click', async () => {
+        try {
+          const blob = await new Promise((res) => outputCanvas.toBlob(res, 'image/png'));
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showToast('QR image copied!');
+        } catch {
+          showToast('Copy not supported on this browser.');
+        }
+      });
+
+      document.getElementById('printQrBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistory();
+      });
+
+      // Init
+      renderForm('url');
+      renderHistory();
+      generateQR(false);
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- pwa  -->
+    <link rel="manifest" href="../manifest.json?v=11">
+    <meta name="theme-color" content="#1b4332">
+    <script src="../js/pwa.js" defer></script>
+
+    <link rel="icon" type="image/webp" href="../images/favicon.webp?v=7" />
+
+    <title>Ahsan IT — CV Maker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css?v=7" />
+
+    <style>
+        .cv-shell {
+            padding-top: clamp(84px, 9vw, 104px);
+            padding-bottom: 36px;
+        }
+
+        .cv-panel {
+            background: var(--leaf-surface-strong, #fff);
+            border: 1px solid var(--leaf-border-subtle, rgba(27, 67, 50, 0.16));
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: var(--leaf-shadow);
+            max-height: calc(100vh - 125px);
+            overflow-y: auto;
+        }
+
+        .cv-preview-wrap {
+            background: rgba(27, 67, 50, 0.06);
+            border: 1px solid var(--leaf-border-subtle, rgba(27, 67, 50, 0.16));
+            border-radius: 22px;
+            padding: 16px;
+            overflow: auto;
+        }
+
+        #cvStage {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 14px 36px rgba(16, 36, 27, 0.16);
+        }
+
+        .cv-logo-box {
+            height: 36px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            background: var(--leaf-mint, #d8f3dc);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .cv-logo-box img {
+            height: 26px;
+            width: auto;
+        }
+
+        .sec-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--leaf-primary, #1b4332);
+            border-bottom: 1px solid rgba(27, 67, 50, 0.16);
+            padding-bottom: 4px;
+            margin-top: 6px;
+        }
+
+        #cvStage {
+            --cv-primary: #1b4332;
+            --cv-accent: #2d6a4f;
+            --cv-tint: #edf6ef;
+        }
+
+        @media print {
+            body {
+                background: #fff !important;
+            }
+
+            .mac-navbar,
+            .cv-form-col,
+            .cv-toolbar {
+                display: none !important;
+            }
+
+            .cv-preview-col {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+
+            .cv-preview-wrap {
+                background: none !important;
+                border: none !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+
+            #cvStage {
+                box-shadow: none !important;
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="mac-navbar">
+        <div class="d-flex align-items-center justify-content-between w-100">
+            <a href="../" class="d-inline-flex align-items-center gap-2 text-decoration-none">
+                <span class="cv-logo-box"><img src="../images/favicon.webp?v=7" alt="Ahsan IT" /></span>
+                <span class="d-none d-sm-flex flex-column lh-1">
+                    <strong class="small fw-bold" style="color: var(--leaf-primary);">Ahsan IT</strong>
+                    <small class="text-muted" style="font-size: 0.7rem;">CV Maker</small>
+                </span>
+            </a>
+            <div class="d-flex align-items-center gap-2 cv-toolbar">
+                <button type="button" id="btnResetForm" class="btn-glass py-1 px-3 small">Reset</button>
+                <button type="button" id="btnPrintCv" class="btn-leaf py-1 px-3 small">
+                    <i class="bi bi-printer"></i> Print / PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid px-3 px-lg-4 cv-shell">
+        <div class="row g-4">
+            <div class="col-lg-5 cv-form-col">
+                <form id="cvForm" class="cv-panel vstack gap-2">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <h5 class="fw-bold mb-0" style="color: var(--leaf-primary);">
+                            <i class="bi bi-sliders"></i> Complete CV Editor
+                        </h5>
+                        <span class="badge rounded-pill text-bg-success-subtle text-success-emphasis"
+                            id="tplStatus">Loading...</span>
+                    </div>
+
+                    <label class="form-label small fw-semibold mb-0">Template</label>
+                    <select id="templateSelect" class="form-select form-select-sm"></select>
+
+                    <div class="row g-2 mt-1">
+                        <div class="col-md-8">
+                            <label class="form-label small fw-semibold mb-1">Color Theme</label>
+                            <select id="cvColorTheme" class="form-select form-select-sm">
+                                <option value="leaf" selected>Ahsan IT Leaf Green</option>
+                                <option value="navy">Classic Bank Navy</option>
+                                <option value="slate">Executive Slate</option>
+                                <option value="maroon">Corporate Maroon</option>
+                                <option value="custom">Custom Accent</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold mb-1">Accent</label>
+                            <input type="color" id="cvCustomColor"
+                                class="form-control form-control-sm form-control-color w-100" value="#1b4332" />
+                        </div>
+                    </div>
+
+                    <div class="sec-label">1. Header & Contact</div>
+                    <div class="row g-2">
+                        <div class="col-md-7"><input type="text" name="full_name" class="form-control form-control-sm"
+                                placeholder="Full Name" /></div>
+                        <div class="col-md-5"><input type="file" id="photoInput" accept="image/*"
+                                class="form-control form-control-sm" /></div>
+                        <div class="col-md-6"><input type="text" name="mobile" class="form-control form-control-sm"
+                                placeholder="Mobile" /></div>
+                        <div class="col-md-6"><input type="email" name="email" class="form-control form-control-sm"
+                                placeholder="Email" /></div>
+                        <div class="col-12"><input type="text" name="address" class="form-control form-control-sm"
+                                placeholder="Present Address" /></div>
+                        <div class="col-md-6"><input type="text" name="linkedin" class="form-control form-control-sm"
+                                placeholder="LinkedIn URL" /></div>
+                        <div class="col-md-6"><input type="text" name="github" class="form-control form-control-sm"
+                                placeholder="GitHub / Portfolio URL" /></div>
+                    </div>
+
+                    <div class="sec-label">2. Objective & Summary</div>
+                    <textarea name="objective" rows="2" class="form-control form-control-sm"
+                        placeholder="Career Objective (editable)"></textarea>
+                    <textarea name="summary" rows="3" class="form-control form-control-sm"
+                        placeholder="Career Summary (editable)"></textarea>
+
+                    <div class="sec-label">3. Employment History</div>
+                    <input type="text" name="total_exp" class="form-control form-control-sm"
+                        placeholder="Total Years of Experience (e.g. 6.4 yrs)" />
+                    <textarea name="experience_raw" rows="4" class="form-control form-control-sm"
+                        placeholder="Role | Org | Location | Period | Expertise | Duties (1 per line)"></textarea>
+
+                    <div class="sec-label">4. Academic Qualification</div>
+                    <textarea name="education_raw" rows="3" class="form-control form-control-sm"
+                        placeholder="Exam | Major | Institute | Result | Year | Duration | Achievement"></textarea>
+
+                    <div class="sec-label">5. Training Summary</div>
+                    <textarea name="training_raw" rows="2" class="form-control form-control-sm"
+                        placeholder="Course Title | Topic | Institute | Location | Duration"></textarea>
+
+                    <div class="sec-label">6. Career & Application Info</div>
+                    <div class="row g-2">
+                        <div class="col-md-6"><input type="text" name="looking_for" class="form-control form-control-sm"
+                                placeholder="Looking For (e.g. Mid - Senior Level)" /></div>
+                        <div class="col-md-6"><input type="text" name="job_type" class="form-control form-control-sm"
+                                placeholder="Available For (e.g. Full Time)" /></div>
+                        <div class="col-md-6"><input type="text" name="preferred_category"
+                                class="form-control form-control-sm" placeholder="Preferred Category" /></div>
+                        <div class="col-md-6"><input type="text" name="preferred_district"
+                                class="form-control form-control-sm" placeholder="Preferred District" /></div>
+                        <div class="col-12"><input type="text" name="preferred_orgs"
+                                class="form-control form-control-sm" placeholder="Preferred Organization Types" /></div>
+                    </div>
+
+                    <div class="sec-label">7. Skills & Core Competencies</div>
+                    <input type="text" name="skills_lang" class="form-control form-control-sm"
+                        placeholder="Core Languages & Frameworks" />
+                    <input type="text" name="skills_db" class="form-control form-control-sm"
+                        placeholder="Database & Caching" />
+                    <textarea name="competencies_raw" rows="3" class="form-control form-control-sm"
+                        placeholder="1. Area: Details (1 competency per line)"></textarea>
+
+                    <div class="sec-label">8. Extra-Curricular & Languages</div>
+                    <textarea name="extracurricular_raw" rows="2" class="form-control form-control-sm"
+                        placeholder="Extra-curricular activities (1 per line)"></textarea>
+                    <textarea name="languages_raw" rows="2" class="form-control form-control-sm"
+                        placeholder="Language | Reading | Writing | Speaking (1 per line)"></textarea>
+
+                    <div class="sec-label">9. Personal Details & Declaration</div>
+                    <div class="row g-2">
+                        <div class="col-md-6"><input type="text" name="father_name" class="form-control form-control-sm"
+                                placeholder="Father's Name" /></div>
+                        <div class="col-md-6"><input type="text" name="mother_name" class="form-control form-control-sm"
+                                placeholder="Mother's Name" /></div>
+                        <div class="col-md-4"><input type="text" name="dob" class="form-control form-control-sm"
+                                placeholder="Date of Birth" /></div>
+                        <div class="col-md-4"><input type="text" name="gender" class="form-control form-control-sm"
+                                placeholder="Gender" /></div>
+                        <div class="col-md-4"><input type="text" name="marital_status"
+                                class="form-control form-control-sm" placeholder="Marital Status" /></div>
+                        <div class="col-md-4"><input type="text" name="nationality" class="form-control form-control-sm"
+                                placeholder="Nationality" /></div>
+                        <div class="col-md-4"><input type="text" name="religion" class="form-control form-control-sm"
+                                placeholder="Religion" /></div>
+                        <div class="col-md-4"><input type="text" name="permanent_addr"
+                                class="form-control form-control-sm" placeholder="Permanent Location" /></div>
+                    </div>
+                    <textarea name="declaration" rows="2" class="form-control form-control-sm"
+                        placeholder="Declaration text"></textarea>
+                    <div class="row g-2">
+                        <div class="col-md-6"><input type="text" name="signature_label"
+                                class="form-control form-control-sm" placeholder="Signature Label" /></div>
+                        <div class="col-md-6"><input type="text" name="cv_date" class="form-control form-control-sm"
+                                placeholder="Date" /></div>
+                    </div>
+
+                    <div class="d-flex gap-2 pt-1">
+                        <button type="button" id="btnLoadAhsanSample" class="btn-glass flex-fill py-2 small">Load
+                            Sample</button>
+                        <button type="submit" class="btn-leaf flex-fill py-2 small">Apply All</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-lg-7 cv-preview-col">
+                <div class="cv-preview-wrap">
+                    <div id="cvStage"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const $select = document.getElementById('templateSelect');
+            const $stage = document.getElementById('cvStage');
+            const $form = document.getElementById('cvForm');
+            const $photo = document.getElementById('photoInput');
+            const $status = document.getElementById('tplStatus');
+            const $colorTheme = document.getElementById('cvColorTheme');
+            const $customColor = document.getElementById('cvCustomColor');
+
+            const CV_THEMES = {
+                leaf: { primary: '#1b4332', mid: '#2d6a4f', accent: '#40916c', mint: '#d8f3dc', tint: '#edf6ef', bg: '#f3f7f4' },
+                navy: { primary: '#0f294a', mid: '#1e3a8a', accent: '#2563eb', mint: '#dbeafe', tint: '#eff6ff', bg: '#f3f6fb' },
+                slate: { primary: '#1e293b', mid: '#334155', accent: '#475569', mint: '#e2e8f0', tint: '#f1f5f9', bg: '#f4f6f8' },
+                maroon: { primary: '#5c1d28', mid: '#7f1d1d', accent: '#9f1239', mint: '#ffe4e6', tint: '#fff1f2', bg: '#fbf4f5' }
+            };
+
+            let templateHtmlCache = '';
+            let photoDataUrl = '';
+
+            const esc = (s = '') => String(s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+            const lines = (raw = '') => raw.split('\n').map(l => l.trim()).filter(Boolean);
+
+            function hexToRgb(hex) {
+                const clean = (hex || '#1b4332').replace('#', '');
+                const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+                const n = parseInt(full, 16);
+                return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+            }
+
+            function applyCvColorTheme() {
+                if (!$colorTheme) return;
+                const root = document.documentElement;
+                const key = $colorTheme.value;
+                let t = CV_THEMES[key];
+
+                if (key === 'custom' || !t) {
+                    const hex = ($customColor && $customColor.value) || '#1b4332';
+                    const rgb = hexToRgb(hex);
+                    t = {
+                        primary: hex,
+                        mid: hex,
+                        accent: hex,
+                        mint: `rgba(${rgb}, 0.18)`,
+                        tint: `rgba(${rgb}, 0.09)`,
+                        bg: `rgba(${rgb}, 0.05)`
+                    };
+                } else if ($customColor) {
+                    $customColor.value = t.primary;
+                }
+
+                const rgb = hexToRgb(t.primary);
+
+                root.style.setProperty('--leaf-primary', t.primary);
+                root.style.setProperty('--leaf-mid', t.mid);
+                root.style.setProperty('--leaf-accent', t.accent);
+                root.style.setProperty('--leaf-mint', t.mint);
+                root.style.setProperty('--leaf-bg', t.bg);
+                root.style.setProperty('--leaf-border-subtle', `rgba(${rgb}, 0.22)`);
+                root.style.setProperty('--leaf-gradient', `linear-gradient(135deg, ${t.primary} 0%, ${t.mid} 100%)`);
+                root.style.setProperty('--leaf-ambient',
+                    `radial-gradient(circle at 12% 10%, rgba(${rgb}, 0.14), transparent 36%),` +
+                    `radial-gradient(circle at 88% 18%, rgba(${rgb}, 0.10), transparent 40%)`
+                );
+
+                document.body.style.backgroundColor = t.bg;
+
+                if ($stage) {
+                    $stage.style.setProperty('--cv-primary', t.primary);
+                    $stage.style.setProperty('--cv-accent', t.accent);
+                    $stage.style.setProperty('--cv-tint', t.tint);
+                }
+            }
+
+            function buildData() {
+                const d = Object.fromEntries(new FormData($form).entries());
+
+                const expHtml = lines(d.experience_raw).map(l => {
+                    const [role = '', org = '', loc = '', period = '', exp = '', duties = ''] = l.split('|').map(x => x.trim());
+                    return `<div class="cv-exp-item">
+            <div class="cv-exp-head"><strong>${esc(role)}</strong><span>${esc(period)}</span></div>
+            <div class="cv-exp-org">${esc(org)}${loc ? ` | ${esc(loc)}` : ''}</div>
+            ${exp ? `<div class="cv-exp-meta"><strong>Expertise:</strong> ${esc(exp)}</div>` : ''}
+            ${duties ? `<div class="cv-exp-duties"><strong>Duties:</strong> ${esc(duties)}</div>` : ''}
+          </div>`;
+                }).join('');
+
+                const eduHtml = lines(d.education_raw).map(l => {
+                    const [exam = '', major = '', inst = '', res = '', yr = '', dur = '', ach = ''] = l.split('|').map(x => x.trim());
+                    return `<tr><td>${esc(exam)}</td><td>${esc(major)}</td><td>${esc(inst)}</td><td>${esc(res)}</td><td>${esc(yr)}</td><td>${esc(dur)}</td><td>${esc(ach)}</td></tr>`;
+                }).join('');
+
+                const trainHtml = lines(d.training_raw).map(l => {
+                    const [title = '', topic = '', inst = '', loc = '', dur = ''] = l.split('|').map(x => x.trim());
+                    return `<tr><td>${esc(title)}</td><td>${esc(topic)}</td><td>${esc(inst)}</td><td>${esc(loc)}</td><td>${esc(dur)}</td></tr>`;
+                }).join('');
+
+                const compHtml = lines(d.competencies_raw).map(l => `<div class="cv-line">${esc(l)}</div>`).join('');
+                const extraHtml = lines(d.extracurricular_raw).map(l => `<div class="cv-line">${esc(l)}</div>`).join('');
+
+                const langHtml = lines(d.languages_raw).map(l => {
+                    const [lang = '', r = '', w = '', s = ''] = l.split('|').map(x => x.trim());
+                    return `<tr><td>${esc(lang)}</td><td>${esc(r)}</td><td>${esc(w)}</td><td>${esc(s)}</td></tr>`;
+                }).join('');
+
+                return {
+                    full_name: esc(d.full_name || 'APPLICANT NAME'),
+                    photo_src: photoDataUrl || '../images/favicon.webp?v=7',
+                    address: esc(d.address || 'Dhaka, Bangladesh'),
+                    mobile: esc(d.mobile || 'N/A'),
+                    email: esc(d.email || 'N/A'),
+                    linkedin: esc(d.linkedin || ''),
+                    github: esc(d.github || ''),
+                    objective: esc(d.objective || 'To secure a responsible banking/financial role leveraging analytical accuracy, compliance, and operational excellence.'),
+                    summary: esc(d.summary || 'Result-oriented professional with proven experience in structured reporting, risk awareness, and cross-functional execution.'),
+                    total_exp: esc(d.total_exp || 'N/A'),
+                    experience_rows: expHtml || '<div class="cv-exp-item">No employment records added.</div>',
+                    education_rows: eduHtml || '<tr><td colspan="7">No academic records added.</td></tr>',
+                    training_rows: trainHtml || '<tr><td colspan="5">No training records added.</td></tr>',
+                    looking_for: esc(d.looking_for || 'Mid - Senior Level'),
+                    job_type: esc(d.job_type || 'Full Time'),
+                    preferred_category: esc(d.preferred_category || 'Banking / Financial Institution'),
+                    preferred_district: esc(d.preferred_district || 'Dhaka'),
+                    preferred_orgs: esc(d.preferred_orgs || 'Banks, FinTech, Corporate'),
+                    skills_lang: esc(d.skills_lang || 'N/A'),
+                    skills_db: esc(d.skills_db || 'N/A'),
+                    competencies_rows: compHtml || '<div class="cv-line">N/A</div>',
+                    extracurricular_rows: extraHtml || '<div class="cv-line">N/A</div>',
+                    language_rows: langHtml || '<tr><td>English</td><td>High</td><td>High</td><td>High</td></tr>',
+                    father_name: esc(d.father_name || 'N/A'),
+                    mother_name: esc(d.mother_name || 'N/A'),
+                    dob: esc(d.dob || 'N/A'),
+                    gender: esc(d.gender || 'N/A'),
+                    marital_status: esc(d.marital_status || 'N/A'),
+                    nationality: esc(d.nationality || 'Bangladeshi'),
+                    religion: esc(d.religion || 'Islam'),
+                    permanent_addr: esc(d.permanent_addr || d.address || 'N/A'),
+                    declaration: esc(d.declaration || 'I hereby confirm that all information provided above is true and valid to the best of my knowledge.'),
+                    signature_label: esc(d.signature_label || "Applicant's Signature"),
+                    cv_date: esc(d.cv_date || new Date().toLocaleDateString('en-GB'))
+                };
+            }
+
+            function render() {
+                if (!templateHtmlCache) return;
+                const data = buildData();
+                let html = templateHtmlCache.replace(/\{\{#if\s+(\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (_, k, block) => data[k] ? block : '');
+                html = html.replace(/\{\{(\w+)\}\}/g, (_, k) => (data[k] !== undefined ? data[k] : ''));
+                $stage.innerHTML = html;
+                applyCvColorTheme();
+            }
+
+            async function loadTemplates() {
+                let list = [{ id: 'bank', label: 'Bank CV (bank.html)', file: './templates/bank.html' }];
+                try {
+                    const r = await fetch('./templates/manifest.json', { cache: 'no-store' });
+                    if (r.ok) {
+                        const j = await r.json();
+                        if (Array.isArray(j.templates) && j.templates.length) list = j.templates;
+                    }
+                } catch (_) { }
+                $select.innerHTML = list.map(t => `<option value="${esc(t.file)}">${esc(t.label || t.id)}</option>`).join('');
+                await loadTemplate($select.value);
+            }
+
+            async function loadTemplate(file) {
+                $status.textContent = 'Loading...';
+                const r = await fetch(`${file}?v=${Date.now()}`, { cache: 'no-store' });
+                templateHtmlCache = await r.text();
+                $status.textContent = file.split('/').pop();
+                render();
+            }
+
+            $select.addEventListener('change', (e) => loadTemplate(e.target.value));
+            $form.addEventListener('input', render);
+            $form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+            $photo.addEventListener('change', (e) => {
+                const f = e.target.files && e.target.files[0];
+                if (!f) return;
+                const rd = new FileReader();
+                rd.onload = () => { photoDataUrl = rd.result; render(); };
+                rd.readAsDataURL(f);
+            });
+
+            if ($colorTheme) $colorTheme.addEventListener('change', applyCvColorTheme);
+            if ($customColor) {
+                $customColor.addEventListener('input', () => {
+                    if ($colorTheme) $colorTheme.value = 'custom';
+                    applyCvColorTheme();
+                });
+            }
+
+            document.getElementById('btnResetForm').addEventListener('click', () => {
+                $form.reset();
+                photoDataUrl = '';
+                render();
+            });
+
+            document.getElementById('btnLoadAhsanSample').addEventListener('click', () => {
+                const f = $form;
+                f.full_name.value = 'AHSAN AHMED';
+                f.mobile.value = '01948484161';
+                f.email.value = 'ahsan.july29@gmail.com';
+                f.address.value = '61/2 Bagdasa Lane, Nayabazar, Dhaka';
+                f.linkedin.value = 'https://www.linkedin.com/in/ahsanjuly29/';
+                f.github.value = 'https://github.com/ahsanjuly29';
+                f.total_exp.value = '6.4 yrs';
+                f.experience_raw.value =
+                    'Senior Software Engineer / Technical Consultant | Global Remote Clients | Remote | 01 Mar, 2020 - Continuing | FinTech, Laravel, MySQL/PostgreSQL | Multi-Regional Payment, Ledger Orchestration & Cloud Infra\n' +
+                    'Senior Software Engineer (Backend & DevOps) | iBook (Malaysia) | Malaysia/International | 01 Jul, 2024 - 31 Jul, 2025 | Backend, Cloud, FinTech | Server Infrastructure Recovery & High-Frequency Data Orchestration';
+                f.education_raw.value =
+                    'BSc | CSE | Eastern University | CGPA 3.1/4 | 2019 | 4 Years | Core CS & DB Systems\n' +
+                    'HSC | Science | Dhaka Bigyan College | GPA 4.2/5 | 2014 | 2 Years | Higher Secondary\n' +
+                    'SSC | Science | Ahmed Bawany Academy | GPA 4.69/5 | 2012 | - | Secondary';
+                f.training_raw.value =
+                    'Advanced Application Development with Laravel | Laravel Ecosystem | Creative IT | Dhanmondi | 2020 - 2022';
+                f.looking_for.value = 'Mid - Senior Level';
+                f.job_type.value = 'Full Time';
+                f.preferred_category.value = 'Bank / Non-Bank Fin-Institution, Software Engineering';
+                f.preferred_district.value = 'Dhaka';
+                f.preferred_orgs.value = 'Banks, FinTech, Telecom, Software Companies';
+                f.skills_lang.value = 'PHP, Laravel, Blade, Bootstrap, JS/jQuery, React/Next.js';
+                f.skills_db.value = 'MySQL, SQLite, PostgreSQL, Redis, Memcached';
+                f.competencies_raw.value =
+                    '1. System Architecture: SOLID, Service/Repository, Event-Driven & Multi-Tenant Design\n' +
+                    '2. FinTech Core Logic: Double-entry Ledger Integrity, ACID & Idempotency';
+                f.extracurricular_raw.value =
+                    '1. Mentoring junior developers on system design\n' +
+                    '2. Contributing to tech communities & cloud infrastructure';
+                f.languages_raw.value =
+                    'Bangla | High | High | High\n' +
+                    'English | High | High | High';
+                f.father_name.value = 'Jahangir Alam';
+                f.mother_name.value = 'Masuda Begum';
+                f.dob.value = 'July 29, 1997';
+                f.gender.value = 'Male';
+                f.marital_status.value = 'Single';
+                f.nationality.value = 'Bangladeshi';
+                f.religion.value = 'Islam';
+                f.permanent_addr.value = '61/2 Bagdasa Lane, Nayabazar, Dhaka';
+                render();
+            });
+
+            document.getElementById('btnPrintCv').addEventListener('click', () => window.print());
+            applyCvColorTheme();
+            loadTemplates();
+        })();
+    </script>
+</body>
+
+</html>

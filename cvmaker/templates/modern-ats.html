@@ -1,0 +1,244 @@
+<style>
+    .ats-cv {
+        --cv-primary: var(--leaf-primary, #1b4332);
+        --cv-accent: var(--leaf-mid, #2d6a4f);
+        --cv-tint: var(--leaf-mint, #edf6ef);
+        font-family: 'Segoe UI', Inter, Arial, sans-serif;
+        color: #0f172a;
+        padding: 11mm 13mm;
+        font-size: 9.2pt;
+        line-height: 1.42;
+    }
+
+    .ats-banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        background: var(--cv-tint);
+        border-top: 4px solid var(--cv-primary);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 11px;
+    }
+
+    .ats-name {
+        font-size: 18pt;
+        font-weight: 800;
+        color: var(--cv-primary);
+        margin: 0;
+        letter-spacing: 0.3px;
+    }
+
+    .ats-role {
+        font-size: 9.5pt;
+        font-weight: 700;
+        color: var(--cv-accent);
+        margin-top: 2px;
+    }
+
+    .ats-contact {
+        font-size: 8.2pt;
+        color: #334155;
+        margin-top: 5px;
+    }
+
+    .ats-photo {
+        width: 74px;
+        height: 74px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2.5px solid var(--cv-primary);
+        flex-shrink: 0;
+    }
+
+    .ats-kpis {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 11px;
+    }
+
+    .ats-kpi {
+        border: 1px solid #cbd5e1;
+        border-left: 3px solid var(--cv-accent);
+        border-radius: 6px;
+        padding: 6px 9px;
+        background: #ffffff;
+    }
+
+    .ats-kpi small {
+        display: block;
+        font-size: 7.4pt;
+        text-transform: uppercase;
+        color: #64748b;
+        font-weight: 700;
+    }
+
+    .ats-kpi strong {
+        font-size: 8.8pt;
+        color: var(--cv-primary);
+    }
+
+    .ats-sec {
+        margin-top: 10px;
+    }
+
+    .ats-sec-title {
+        font-size: 9.2pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--cv-primary);
+        border-bottom: 1.5px solid var(--cv-primary);
+        padding-bottom: 2px;
+        margin-bottom: 6px;
+    }
+
+    .ats-cv .cv-exp-item {
+        margin-bottom: 7px;
+        break-inside: avoid;
+    }
+
+    .ats-cv .cv-exp-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 9pt;
+    }
+
+    .ats-cv .cv-exp-org {
+        font-size: 8.4pt;
+        font-weight: 700;
+        color: var(--cv-accent);
+    }
+
+    .ats-cv .cv-exp-meta,
+    .ats-cv .cv-exp-duties,
+    .ats-cv .cv-line {
+        font-size: 8.3pt;
+        color: #334155;
+    }
+
+    .ats-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.2pt;
+    }
+
+    .ats-table th,
+    .ats-table td {
+        border: 1px solid #cbd5e1;
+        padding: 3.5px 6px;
+        text-align: left;
+    }
+
+    .ats-table th {
+        background: var(--cv-tint);
+        color: var(--cv-primary);
+    }
+
+    .ats-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px 14px;
+        font-size: 8.5pt;
+    }
+</style>
+
+<div class="ats-cv">
+    <div class="ats-banner">
+        <div>
+            <h1 class="ats-name">{{full_name}}</h1>
+            <div class="ats-role">{{looking_for}} — {{preferred_category}}</div>
+            <div class="ats-contact">
+                {{address}} | {{mobile}} | {{email}}
+                {{#if linkedin}} | {{linkedin}}{{/if}}
+                {{#if github}} | {{github}}{{/if}}
+            </div>
+        </div>
+        <img class="ats-photo" src="{{photo_src}}" alt="Applicant Photo" />
+    </div>
+
+    <div class="ats-kpis">
+        <div class="ats-kpi"><small>Experience</small><strong>{{total_exp}}</strong></div>
+        <div class="ats-kpi"><small>Availability</small><strong>{{job_type}}</strong></div>
+        <div class="ats-kpi"><small>Location</small><strong>{{preferred_district}}</strong></div>
+    </div>
+
+    <div class="ats-sec">
+        <div class="ats-sec-title">Executive Summary</div>
+        <p class="mb-0">{{summary}}</p>
+    </div>
+
+    <div class="ats-sec">
+        <div class="ats-sec-title">Career Objective</div>
+        <p class="mb-0">{{objective}}</p>
+    </div>
+
+    <div class="ats-sec">
+        <div class="ats-sec-title">Core Skills & Competencies</div>
+        <div class="ats-grid-2 mb-1">
+            <div><strong>Core Stack:</strong> {{skills_lang}}</div>
+            <div><strong>Data & Tools:</strong> {{skills_db}}</div>
+        </div>
+        {{competencies_rows}}
+    </div>
+
+    <div class="ats-sec">
+        <div class="ats-sec-title">Work Experience</div>
+        {{experience_rows}}
+    </div>
+
+    <div class="ats-sec">
+        <div class="ats-sec-title">Education</div>
+        <table class="ats-table">
+            <thead>
+                <tr>
+                    <th>Degree</th>
+                    <th>Major</th>
+                    <th>Institute</th>
+                    <th>Result</th>
+                    <th>Year</th>
+                    <th>Duration</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>{{education_rows}}</tbody>
+        </table>
+    </div>
+
+    <div class="ats-sec">
+        <div class="ats-sec-title">Certifications & Training</div>
+        <table class="ats-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Topic</th>
+                    <th>Institute</th>
+                    <th>Location</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>{{training_rows}}</tbody>
+        </table>
+    </div>
+
+    <div class="ats-sec">
+        <div class="ats-sec-title">Languages & Profile</div>
+        <div class="ats-grid-2">
+            <div><strong>Preferred Orgs:</strong> {{preferred_orgs}}</div>
+            <div><strong>Nationality:</strong> {{nationality}}</div>
+        </div>
+        <table class="ats-table mt-1">
+            <thead>
+                <tr>
+                    <th>Language</th>
+                    <th>Reading</th>
+                    <th>Writing</th>
+                    <th>Speaking</th>
+                </tr>
+            </thead>
+            <tbody>{{language_rows}}</tbody>
+        </table>
+    </div>
+</div>

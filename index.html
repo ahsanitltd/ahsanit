@@ -1,0 +1,2003 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b4332" />
+  <title>
+    Ahsan IT — Digital Print, Online Service &amp; Stationery | Nayabazar, Dhaka-1100
+  </title>
+  <meta name="description"
+    content="Ahsan IT at  BagdasaLane, Nayabazar, Dhaka-1100. Transparent pricing for student printing, studio passport photos, lamination, online applications, press printing, and stationery." />
+
+  <!-- pwa  -->
+  <link rel="manifest" href="./manifest.json?v=11">
+  <meta name="theme-color" content="#1b4332">
+  <script src="./js/pwa.js" defer></script>
+
+  <!-- Dynamic Ahsan IT App Icon -->
+  <link id="dynamicFavicon" rel="icon" type="image/webp" href="images/favicon.webp?v=7" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="images/favicon.webp?v=7" />
+
+  <link rel="icon" type="image/webp" sizes="32x32" href="images/favicon.webp?v=8" />
+  <link rel="shortcut icon" type="image/webp" href="images/favicon.webp?v=8" />
+  <link rel="apple-touch-icon" href="images/favicon.webp?v=8" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@100..900&family=Noto+Sans+Bengali:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ========================================================================
+       1. FIXED GLASSMORPHIC TOP NAVBAR
+       ======================================================================== -->
+  <header class="mac-navbar" id="topNavbar">
+    <div class="d-flex align-items-center justify-content-between gap-2">
+      <a href="#home" class="d-flex align-items-center text-decoration-none flex-shrink-0 ahsan-brand-link"
+        aria-label="Ahsan IT">
+        <img src="images/favicon.webp?v=5" alt="Ahsan IT" class="ahsan-brand-logo" width="140" height="44"
+          loading="lazy" decoding="async"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+        <span class="ahsan-brand-fallback" style="display:none;">Ahsan IT</span>
+      </a>
+
+      <!-- Debounced Whole-Page Search -->
+      <div class="nav-search-box">
+        <i class="bi bi-search search-icon"></i>
+        <input type="search" id="globalSearchInput" aria-label="Search anywhere on the page"
+          placeholder="Search A4, 3R, 5R, CV, NID..." data-placeholder-en="Search A4, 3R, 5R, CV, NID..."
+          data-placeholder-bn="A4, 3R, 5R, CV, NID খুঁজুন..." />
+        <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="Clear search">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+
+      <nav class="d-none d-xl-flex align-items-center top-subnav-wrap top-vvi-nav" aria-label="Primary Navigation">
+        <div class="vvi-hub-grid vvi-hub-grid--clean vvi-hub-grid--top" role="group" aria-label="Primary Tools">
+          <a href="./Studio" class="vvi-hub-card">
+            <span class="vvi-hub-icon"><i class="bi bi-camera-reels-fill"></i></span>
+            <span class="vvi-hub-title" data-en="Studio" data-bn="স্টুডিও">Studio</span>
+            <span class="vvi-hub-tag">PRO</span>
+          </a>
+
+          <a href="./QRMaker" class="vvi-hub-card">
+            <span class="vvi-hub-icon"><i class="bi bi-qr-code-scan"></i></span>
+            <span class="vvi-hub-title" data-en="QR Maker" data-bn="QR মেকার">QR Maker</span>
+            <span class="vvi-hub-tag">PRO</span>
+          </a>
+
+          <a href="./cvmaker/" class="vvi-hub-card drawer-nav-link">
+            <span class="vvi-hub-icon"><i class="bi bi-file-earmark-person"></i></span>
+            <span class="vvi-hub-title" data-en="CV Maker" data-bn="সিভি মেকার">CV Maker</span>
+          </a>
+
+          <a href="./InternetSpeed" class="vvi-hub-card">
+            <span class="vvi-hub-icon"><i class="bi bi-speedometer2"></i></span>
+            <span class="vvi-hub-title" data-en="Net Speed" data-bn="নেট স্পিড">Net Speed</span>
+            <span class="vvi-hub-tag vvi-hub-tag--live" data-en="Live" data-bn="লাইভ">Live</span>
+          </a>
+
+          <a href="https://ahsanitltd.com/softwares/" class="vvi-hub-card open-software-popup">
+            <span class="vvi-hub-icon"><i class="bi bi-code-slash"></i></span>
+            <span class="vvi-hub-title" data-en="Softwares" data-bn="সফটওয়্যার">Softwares</span>
+            <span class="vvi-hub-tag vvi-hub-tag--soon" data-en="Live" data-bn="live">Live</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Language + PWA Install + Apple Duo Drawer -->
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+
+        <button type="button"
+          class="btn btn-leaf btn-sm py-1 px-2 d-inline-flex d-md-none align-items-center install-app-trigger"
+          id="navInstallPwaBtn" aria-label="Install App">
+          <img src="images/app.png?v=5" alt="Install Ahsan IT App" width="24" height="24" loading="lazy"
+            decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span class="small fw-semibold" style="display:none;" data-en="Install" data-bn="ইনস্টল">Install</span>
+        </button>
+
+        <button type="button" class="lang-toggle-btn" id="langToggleBtn" aria-label="Switch Language">
+          <span class="lang-pill-opt active" data-lang="en">EN</span>
+          <span class="lang-pill-opt" data-lang="bn">বাংলা</span>
+        </button>
+
+        <button type="button" class="apple-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Drawer"
+          aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Search Counter Pill -->
+  <div id="searchResultBar" class="d-none align-items-center justify-content-between">
+    <span id="searchResultText">Showing matching items...</span>
+    <button type="button" class="btn btn-sm btn-light rounded-pill py-0 px-2 fw-bold" id="resetAllFiltersBtn"
+      data-en="Show All" data-bn="সব দেখুন">
+      Show All
+    </button>
+  </div>
+
+  <!-- Apple Dual-Wing Glassmorphic Drawer -->
+  <div class="apple-duo-overlay" id="appleDuoDrawer" aria-hidden="true">
+    <div class="duo-stage">
+      <div class="duo-wing-top">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="badge rounded-pill px-3 py-2" style="background: var(--leaf-primary);"
+            data-en="Ahsan IT Services" data-bn="আহসান আইটি সার্ভিসেস">Services</span>
+        </div>
+
+        <div class="vvi-hub-grid vvi-hub-grid--clean" role="group" aria-label="Primary Apps & Shortcuts">
+          <a href="./Studio" class="vvi-hub-card drawer-nav-link">
+            <span class="vvi-hub-icon"><i class="bi bi-camera-reels-fill"></i></span>
+            <span class="vvi-hub-title" data-en="Studio" data-bn="স্টুডিও">Studio</span>
+          </a>
+
+          <a href="./QRMaker" class="vvi-hub-card drawer-nav-link">
+            <span class="vvi-hub-icon"><i class="bi bi-qr-code-scan"></i></span>
+            <span class="vvi-hub-title" data-en="QR Maker" data-bn="QR মেকার">QR Maker</span>
+          </a>
+
+          <a href="./CVMaker/" class="vvi-hub-card">
+            <span class="vvi-hub-icon"><i class="bi bi-file-earmark-person"></i></span>
+            <span class="vvi-hub-title" data-en="CV Maker" data-bn="সিভি মেকার">CV Maker</span>
+          </a>
+
+          <a href="./InternetSpeed" class="vvi-hub-card drawer-nav-link">
+            <span class="vvi-hub-icon"><i class="bi bi-speedometer2"></i></span>
+            <span class="vvi-hub-title" data-en="Net Speed" data-bn="নেট স্পিড">Net Speed</span>
+          </a>
+
+          <a href="https://ahsanitltd.com/softwares/" class="vvi-hub-card open-software-popup">
+            <span class="vvi-hub-icon"><i class="bi bi-code-slash"></i></span>
+            <span class="vvi-hub-title" data-en="Softwares" data-bn="সফটওয়্যার">Softwares</span>
+          </a>
+        </div>
+
+        <div class="drawer-tablet-grid my-4" role="group" aria-label="Quick Services">
+          <a href="#student-zone" class="drawer-tablet-chip drawer-nav-link">
+            <i class="bi bi-backpack2-fill text-success"></i>
+            <span data-en="Student" data-bn="স্টুডেন্ট">Student</span>
+          </a>
+          <a href="#print-lamination" class="drawer-tablet-chip drawer-nav-link">
+            <i class="bi bi-printer-fill text-success"></i>
+            <span data-en="Print & Photo" data-bn="প্রিন্ট ও ছবি">Print &amp; Photo</span>
+          </a>
+          <a href="#lamination-zone" class="drawer-tablet-chip drawer-nav-link">
+            <i class="bi bi-shield-check text-success"></i>
+            <span data-en="Lamination" data-bn="ল্যামিনেশন">Lamination</span>
+          </a>
+          <a href="#online-services" class="drawer-tablet-chip drawer-nav-link">
+            <i class="bi bi-globe2 text-success"></i>
+            <span data-en="Online & Land" data-bn="অনলাইন ও জমি">Online &amp; Land</span>
+          </a>
+          <a href="#press-orders" class="drawer-tablet-chip drawer-nav-link">
+            <i class="bi bi-layers-fill text-success"></i>
+            <span data-en="Press & Bulk" data-bn="প্রেস ও বাল্ক">Press &amp; Bulk</span>
+          </a>
+          <a href="#stationery-products" class="drawer-tablet-chip drawer-nav-link">
+            <i class="bi bi-bag-check-fill text-success"></i>
+            <span data-en="Stationery" data-bn="স্টেশনারি">Stationery</span>
+          </a>
+          <a href="#photo-frames" class="drawer-tablet-chip drawer-nav-link">
+            <i class="bi bi-images text-success"></i>
+            <span data-en="Frames" data-bn="ফ্রেম">Frames</span>
+          </a>
+          <a href="#contact-qr" class="drawer-tablet-chip drawer-nav-link">
+            <i class="bi bi-qr-code-scan text-success"></i>
+            <span data-en="QR & Map" data-bn="QR ও ম্যাপ">QR &amp; Map</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="duo-wing-bottom">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div>
+            <div class="fw-bold small" data-en="Offline Catalog Ready (PWA)" data-bn="অফলাইনেও ক্যাটালগ সচল (PWA)">
+              Offline Ready</div>
+            <div class="text-muted" style="font-size: 0.8rem;" data-en="Nearby Home Delivery Available"
+              data-bn="আশেপাশে হোম ডেলিভারি সুবিধা">Nearby Home Delivery Available</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-glass btn-sm install-app-trigger" id="installPwaBtn"
+              style="display:none;">
+              <i class="bi bi-download me-1"></i> <span data-en="Install App" data-bn="অ্যাপ ইনস্টল">Install App</span>
+            </button>
+            <a href="tel:+8801948484161" class="btn btn-leaf btn-sm">
+              <i class="bi bi-telephone-fill me-1"></i> <span data-en="Call Shop" data-bn="কল করুন">Call Shop</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. HERO BANNER SLIDER (INCLUDING SOFTWARE COMING SOON)
+       ======================================================================== -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="hero-slider-frame" id="heroSlider">
+        <!-- Slide 0: Student Offer -->
+        <div class="hero-slide active" data-slide="0">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80&fm=webp"
+            alt="Student Offer & Print Care" class="hero-slide-img" width="1400" height="700" fetchpriority="high"
+            decoding="async" />
+          <div class="hero-slide-scrim"></div>
+          <div class="hero-glass-caption">
+            <span class="hero-pill-tag"><i class="bi bi-mortarboard-fill"></i> <span
+                data-en="Student Offer • Special Rates" data-bn="স্টুডেন্ট অফার • বিশেষ ছাড়">Student Offer • Special
+                Rates</span></span>
+            <h1 class="display-6 fw-bold mb-2" data-en="Student Offer — Print, Notes &amp; Exam Care"
+              data-bn="স্টুডেন্ট অফার — প্রিন্ট, নোট ও পরীক্ষার সুবিধা">Student Offer — Print, Notes &amp; Exam Care
+            </h1>
+            <p class="mb-4 text-white-50"
+              data-en="Budget A4, A5 &amp; Legal notes printing, toner-save handouts, and lamination for students in Nayabazar."
+              data-bn="নয়াবাজারে শিক্ষার্থীদের জন্য সাশ্রয়ী A4, A5 ও Legal নোট প্রিন্ট, হ্যান্ডআউট ও ল্যামিনেশন।">
+              Budget A4, A5 &amp; Legal notes printing, toner-save handouts, and lamination for students in Nayabazar.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#student-zone" class="btn btn-leaf" data-en="Claim Student Offer"
+                data-bn="স্টুডেন্ট অফার দেখুন">Claim
+                Student Offer</a>
+              <a href="#print-lamination" class="btn btn-glass" data-en="Print Rates" data-bn="প্রিন্ট রেট">Print
+                Rates</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 1: 3R, 5R & Photo Studio -->
+        <div class="hero-slide" data-slide="1">
+          <img
+            src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=80&fm=webp"
+            alt="3R, 5R and Photo Studio" class="hero-slide-img" width="1400" height="700" loading="lazy"
+            decoding="async" />
+          <div class="hero-slide-scrim"></div>
+          <div class="hero-glass-caption">
+            <span class="hero-pill-tag"><i class="bi bi-camera-fill"></i> <span data-en="Instant 3R, 5R &amp; A4 Sets"
+                data-bn="তাৎক্ষণিক 3R, 5R ও A4 সেট">Instant 3R, 5R &amp; A4 Sets</span></span>
+            <h2 class="display-6 fw-bold mb-2" data-en="3R, 5R, Passport &amp; Matte Prints"
+              data-bn="3R, 5R, পাসপোর্ট ও ম্যাট প্রিন্ট">3R, 5R, Passport &amp; Matte Prints</h2>
+            <p class="mb-4 text-white-50"
+              data-en="Crisp 3R &amp; 5R photo prints, 4 copies + soft copy at ৳40, 20-copy A4 sheets, and archival matte finish."
+              data-bn="ঝকঝকে 3R ও 5R ছবি প্রিন্ট, ৪ কপি + সফট কপি ৳৪০, A4 শিটে ২০ কপি এবং ম্যাট ফিনিশ।">
+              Crisp 3R &amp; 5R photo prints, 4 copies + soft copy at ৳40, 20-copy A4 sheets, and archival matte finish.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#print-lamination" class="btn btn-leaf" data-en="See 3R / 5R Rates"
+                data-bn="3R / 5R রেট দেখুন">See
+                3R / 5R Rates</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Photo Studio -->
+        <div class="hero-slide" data-slide="2">
+          <img
+            src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1400&q=80&fm=webp"
+            alt="Ahsan IT Photo Studio" class="hero-slide-img" width="1400" height="700" loading="lazy"
+            decoding="async" />
+          <div class="hero-slide-scrim"></div>
+          <div class="hero-glass-caption">
+            <span class="hero-pill-tag"><i class="bi bi-camera-reels-fill"></i> <span
+                data-en="Browser Layout &amp; Retouch" data-bn="ব্রাউজার লেআউট ও রিটাচ">Browser Layout &amp;
+                Retouch</span></span>
+            <h2 class="display-6 fw-bold mb-2" data-en="Ahsan IT Photo Studio" data-bn="আহসান আইটি ফটো স্টুডিও">Ahsan IT
+              Photo Studio</h2>
+            <p class="mb-4 text-white-50"
+              data-en="Custom A4 photo grids, cut-guide lines, background cleanup, straightening, and 300–600 DPI PDF export."
+              data-bn="কাস্টম A4 ফটো গ্রিড, কাট-গাইড, ব্যাকগ্রাউন্ড ক্লিনআপ, স্ট্রেইটেনিং ও 300–600 DPI PDF এক্সপোর্ট।">
+              Custom A4 photo grids, cut-guide lines, background cleanup, straightening, and 300–600 DPI PDF export.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="./Studio" class="btn btn-leaf" data-en="Open Studio" data-bn="স্টুডিও খুলুন">Open Studio</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: QR & CV Maker -->
+        <div class="hero-slide" data-slide="3">
+          <img
+            src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1400&q=80&fm=webp"
+            alt="QR & CV Maker" class="hero-slide-img" width="1400" height="700" loading="lazy" decoding="async" />
+          <div class="hero-slide-scrim"></div>
+          <div class="hero-glass-caption">
+            <span class="hero-pill-tag"><i class="bi bi-qr-code-scan"></i> <span data-en="Instant QR &amp; CV Builder"
+                data-bn="তাৎক্ষণিক QR ও CV বিল্ডার">Instant QR &amp; CV Builder</span></span>
+            <h2 class="display-6 fw-bold mb-2" data-en="QR &amp; CV Maker" data-bn="QR ও CV মেকার">QR &amp; CV Maker
+            </h2>
+            <p class="mb-4 text-white-50"
+              data-en="Generate shop/payment QR codes and print-ready CVs with clean formatting in minutes."
+              data-bn="কয়েক মিনিটেই শপ/পেমেন্ট QR কোড তৈরি এবং প্রিন্ট-রেডি CV ফরম্যাটিং।">
+              Generate shop/payment QR codes and print-ready CVs with clean formatting in minutes.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="./QRMaker" class="btn btn-leaf" data-en="Open QR Maker" data-bn="QR মেকার খুলুন">Open QR
+                Maker</a>
+              <a href="#online-services" class="btn btn-glass" data-en="Online Services"
+                data-bn="Online Services">Online Services</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Software Live -->
+        <div class="hero-slide" data-slide="4">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=80&fm=webp"
+            alt="Ahsan IT Software Live" class="hero-slide-img" width="1400" height="700" loading="lazy"
+            decoding="async" />
+          <div class="hero-slide-scrim"></div>
+          <div class="hero-glass-caption">
+            <span class="hero-pill-tag"><i class="bi bi-cpu-fill"></i> <span data-en="LIVE • SOFTWARE SUITE"
+                data-bn="লাইভ • সফটওয়্যার স্যুট">LIVE • SOFTWARE SUITE</span></span>
+            <h2 class="display-6 fw-bold mb-2" data-en="Software Live" data-bn="সফটওয়্যার লাইভ — বিলিং, ওয়েব ও টুলস">
+              Software Live</h2>
+            <p class="mb-4 text-white-50"
+              data-en="e-commerce , POS/billing workflows, API integrations, and browser utilities."
+              data-bn="লাইভ  ই-কমার্স ডেমো, POS/বিলিং ওয়ার্কফ্লো, API ইন্টিগ্রেশন ও ব্রাউজার টুলস।">
+              e-commerce , POS/billing workflows, API integrations, payment gateways and browser utilities.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="https://ahsanitltd.com/softwares/" target="_blank" rel="noopener" class="btn btn-leaf">
+                <i class="bi bi-box-arrow-up-right me-1"></i> <span data-en="Launch Software"
+                  data-bn="সফটওয়্যার দেখুন">Launch
+                  Software</span>
+              </a>
+              <a href="./InternetSpeed" class="btn btn-glass" data-en="Net Speed" data-bn="নেট স্পিড">Net Speed</a>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="slider-nav-arrow slider-prev" id="prevSlide" aria-label="Previous Slide"><i
+            class="bi bi-chevron-left"></i></button>
+        <button type="button" class="slider-nav-arrow slider-next" id="nextSlide" aria-label="Next Slide"><i
+            class="bi bi-chevron-right"></i></button>
+      </div>
+
+      <div class="glass-panel service-dock-bar" role="tablist" aria-label="Select Banner Slide">
+        <button type="button" class="dock-chip active" data-target-slide="0"><i class="bi bi-mortarboard-fill"></i>
+          <span data-en="Student Offer" data-bn="স্টুডেন্ট অফার">Student Offer</span></button>
+        <button type="button" class="dock-chip" data-target-slide="1"><i class="bi bi-camera-fill"></i> <span
+            data-en="3R, 5R Photos" data-bn="3R, 5R ছবি">3R, 5R Photos</span></button>
+        <button type="button" class="dock-chip" data-target-slide="2"><i class="bi bi-camera-reels-fill"></i> <span
+            data-en="Studio" data-bn="স্টুডিও">Studio</span></button>
+        <button type="button" class="dock-chip" data-target-slide="3"><i class="bi bi-qr-code-scan"></i> <span
+            data-en="QR &amp; CV Maker" data-bn="QR ও CV মেকার">QR &amp; CV Maker</span></button>
+        <button type="button" class="dock-chip" data-target-slide="4"><i class="bi bi-code-slash"></i> <span
+            data-en="Software (Live)" data-bn="সফটওয়্যার (লাইভ)">Software (Live)</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. SECTION A: STUDENT EXCLUSIVE ZONE (4 DEFAULT + SEE MORE/LESS)
+       ======================================================================== -->
+  <section id="student-zone" class="py-5 catalog-section" data-default-limit="4">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-pill-tag"><i class="bi bi-mortarboard-fill"></i> <span data-en="Valid Student ID Required"
+            data-bn="বৈধ স্টুডেন্ট আইডি কার্ড প্রযোজ্য">Valid Student ID Required</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Student" data-bn="স্টুডেন্ট">Student</span> <span class="leaf-text"
+            data-en="Exclusive Zone" data-bn="এক্সক্লুসিভ জোন">Exclusive Zone</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 680px;"
+          data-en="Color prints are 1-Side Only (no both-side so thin sheets never soak or bleed). Heavy 120 GSM assignment covers are recommended at ৳25–৳35."
+          data-bn="কালার প্রিন্ট শুধু 1-Side (2-Side নয়, যাতে পাতলা কাগজ ভিজে না যায়)। হেভি 120 GSM অ্যাসাইনমেন্ট কভারের প্রস্তাবিত রেট ৳২৫–৳৩৫।">
+          Color prints are 1-Side Only (no both-side so thin sheets never soak or bleed). Heavy 120 GSM assignment
+          covers are recommended at ৳25–৳35.
+        </p>
+      </div>
+
+      <div class="category-filter-bar" data-filter-group="studentGroup">
+        <button type="button" class="cat-filter-btn active" data-filter="all" data-en="All Student"
+          data-bn="সব স্টুডেন্ট">All</button>
+        <button type="button" class="cat-filter-btn" data-filter="stu-print" data-en="Print & Cover"
+          data-bn="প্রিন্ট ও কভার">Print &amp; Cover</button>
+        <button type="button" class="cat-filter-btn" data-filter="stu-photo" data-en="Photo & Docs"
+          data-bn="ছবি ও ডকুমেন্ট">Photo &amp; Docs</button>
+      </div>
+
+      <div class="row g-3 g-md-4 section-grid">
+        <!-- 1. Student B&W Copy / Print (Combined 1-Side / Both-Side in ONE Box) -->
+        <div class="col-md-6 catalog-item searchable-item" data-category="stu-print"
+          data-search="student bw copy print 1-side both-side 2tk 3tk 4tk">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-img-key="studentCopy" data-title-en="Student B&W Copy / Print (A4)"
+              data-title-bn="স্টুডেন্ট B&W কপি / প্রিন্ট (A4)" data-price-en="1-Side ৳2 | Both-Side ৳3–৳4"
+              data-price-bn="1-Side ৳২ | Both-Side ৳৩–৳৪">
+              <img data-webp="studentCopy" src="" alt="Student B&W Copy" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Student B&W Copy / Print (A4)"
+                data-bn="স্টুডেন্ট B&W কপি / প্রিন্ট (A4)">Student B&amp;W Copy / Print (A4)</h3>
+              <p class="catalog-desc" data-en="Lecture sheets, handouts & notes with student ID."
+                data-bn="স্টুডেন্ট আইডিতে লেকচার শিট, হ্যান্ডআউট ও নোট।">Lecture sheets, handouts &amp; notes with
+                student ID.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳2</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳3–৳4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Student Color Print (1-Side Only, No Both-Side) -->
+        <div class="col-md-6 catalog-item searchable-item" data-category="stu-print"
+          data-search="student color print 7tk 1-side only no both side">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-img-key="studentColor"
+              data-title-en="Student Color Print (A4, 1-Side Only)"
+              data-title-bn="স্টুডেন্ট কালার প্রিন্ট (A4, 1-Side Only)" data-price-en="৳7 / page (1-Side Only)"
+              data-price-bn="৳৭ / পাতা (1-Side Only)">
+              <img data-webp="studentColor" src="" alt="Student Color Print" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <span class="badge bg-warning-subtle text-warning-emphasis mb-1" data-en="1-Side Only • No Both-Side"
+                data-bn="শুধু 1-Side • Both-Side নয়">1-Side Only &bull; No Both-Side</span>
+              <h3 class="catalog-title" data-en="Student Color Print (A4)" data-bn="স্টুডেন্ট কালার প্রিন্ট (A4)">
+                Student Color Print (A4)</h3>
+              <p class="catalog-desc" data-en="No both-side printing so paper never soaks or bleeds."
+                data-bn="2-Side প্রিন্ট করা হয় না, কাগজ ভিজে যাওয়া এড়াতে।">No both-side printing so paper never soaks or
+                bleeds.</p>
+              <span class="price-pill-large">৳7 <small>/ page (1-Side)</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Assignment Paper Print (120 GSM Full Ink Matte) -->
+        <div class="col-md-6 catalog-item searchable-item" data-category="stu-print"
+          data-search="assignment cover 120gsm full ink matte 25tk 35tk">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-img-key="assignment120"
+              data-title-en="Assignment Cover / Full-Ink Matte (120 GSM, A4)"
+              data-title-bn="অ্যাসাইনমেন্ট কভার / ফুল-ইঙ্ক ম্যাট (120 GSM, A4)"
+              data-price-en="৳25 – ৳35 / page (1-Side)" data-price-bn="৳২৫ – ৳৩৫ / পাতা (1-Side)">
+              <img data-webp="assignment120" src="" alt="120 GSM Assignment Cover" width="160" height="160"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Assignment Cover Print (120 GSM)"
+                data-bn="অ্যাসাইনমেন্ট কভার প্রিন্ট (120 GSM)">Assignment Cover Print (120 GSM)</h3>
+              <p class="catalog-desc" data-en="Recommended ৳25–৳35 for heavy full-page ink coverage."
+                data-bn="পুরো পাতায় ভারী কালির জন্য প্রস্তাবিত ৳২৫–৳৩৫।">Recommended ৳25–৳35 for heavy full-page ink
+                coverage.</p>
+              <span class="price-pill-large">৳25–৳35 <small>/ A4 (1-Side)</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Student Photo Print (Glossy / Matte) -->
+        <div class="col-md-6 catalog-item searchable-item" data-category="stu-photo"
+          data-search="student photo glossy matte 4r 40tk 80tk">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-img-key="photo4Copy"
+              data-title-en="Student Photo (3R, 5R 4 pcs ৳40 | Matte A4 ৳150)"
+              data-title-bn="স্টুডেন্ট ছবি (3R, 5R 4 pcs ৳৪০ | Matte A4 ৳১৫০)"
+              data-price-en="3R, 5R ৳40 | Matte A4 ৳150" data-price-bn="3R, 5R ৳৪০ | Matte A4 ৳১৫০">
+              <img data-webp="photo4Copy" src="" alt="Student Glossy and Matte Photo" width="160" height="160"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Student Photo (Glossy / Matte)"
+                data-bn="স্টুডেন্ট ছবি (Glossy / Matte)">Student Photo (Glossy / Matte)</h3>
+              <p class="catalog-desc" data-en="3R, 5R 4 copies + soft copy (Glossy) or archival Matte sheet."
+                data-bn="3R, 5R 4 কপি + সফট কপি (Glossy) বা Matte শিট।">3R, 5R 4 copies + soft copy (Glossy) or archival
+                Matte
+                sheet.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">3R, 5R</span> ৳40</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Matte A4</span> ৳150</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden by default (revealed on See More) -->
+        <div class="col-md-6 catalog-item searchable-item extra-item-hidden" data-category="stu-photo"
+          data-search="admit card result download print 20tk 30tk">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-img-key="studentAdmit" data-title-en="Admit Card / Result Download & Print"
+              data-title-bn="Admit Card / Result Download & Print" data-price-en="Soft ৳20 | Print ৳30"
+              data-price-bn="Soft ৳২০ | Print ৳৩০">
+              <img data-webp="studentAdmit" src="" alt="Admit Card Download" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Admit / Result Download & Print"
+                data-bn="Admit / Result Download ও Print">Admit / Result Download &amp; Print</h3>
+              <p class="catalog-desc" data-en="Fast portal lookup with instant A4 printout."
+                data-bn="দ্রুত পোর্টাল চেক করে A4 প্রিন্ট কপি।">Fast portal lookup with instant A4 printout.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">Soft</span> ৳20</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Print</span> ৳30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 catalog-item searchable-item extra-item-hidden" data-category="stu-print"
+          data-search="thesis lab sheet bundle a4 5tk 7tk">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-img-key="bwPrint80" data-title-en="Thesis / Lab Sheet Pack (A4)"
+              data-title-bn="Thesis / Lab Sheet Pack (A4)" data-price-en="1-Side ৳5 | Both ৳7"
+              data-price-bn="1-Side ৳৫ | Both ৳৭">
+              <img data-webp="bwPrint80" src="" alt="Thesis Lab Sheet" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title" data-en="Thesis / Lab Sheet Pack (A4)" data-bn="Thesis / Lab Sheet Pack (A4)">
+                Thesis / Lab Sheet Pack (A4)</h3>
+              <p class="catalog-desc" data-en="Aligned diagrams & clean margins for lab reports."
+                data-bn="ল্যাব রিপোর্টের জন্য নিখুঁত মার্জিন ও প্রিন্ট।">Aligned diagrams &amp; clean margins for lab
+                reports.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳5</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="see-more-wrap">
+        <button type="button" class="see-more-btn" data-target-section="#student-zone" data-expanded="false">
+          <i class="bi bi-chevron-down"></i>
+          <span class="btn-label" data-en="See More Student Services" data-bn="আরও স্টুডেন্ট সেবা দেখুন">See More
+            Student Services</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. SECTION B: PRINTING & STUDIO PHOTO (1-SIDE/BOTH-SIDE IN ONE BOX)
+       ======================================================================== -->
+  <section id="print-lamination" class="py-5 catalog-section" data-default-limit="6">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-pill-tag"><i class="bi bi-printer-fill"></i> <span
+            data-en="Master Rate Card • A4, A5, Legal & 3R, 5R"
+            data-bn="মাস্টার রেট কার্ড • A4, A5, Legal ও 3R, 5R">Master Rate
+            Card &bull; A4, A5, Legal &amp; 3R, 5R</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Printing &" data-bn="প্রিন্টিং ও">Printing &amp;</span> <span
+            class="leaf-text" data-en="Studio Photo" data-bn="স্টুডিও ছবি">Studio Photo</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 680px;"
+          data-en="Every 1-Side and Both-Side rate stays inside one clear price box. Tap any sample thumbnail for full-resolution preview."
+          data-bn="প্রতিটি কার্ডে 1-Side ও Both-Side রেট এক বক্সেই রাখা হয়েছে। বড় করে দেখতে যেকোনো ছবিতে ক্লিক করুন।">
+          Every 1-Side and Both-Side rate stays inside one clear price box. Tap any sample thumbnail for full-resolution
+          preview.
+        </p>
+      </div>
+
+      <div class="category-filter-bar" data-filter-group="printGroup">
+        <button type="button" class="cat-filter-btn active" data-filter="all" data-en="All" data-bn="সব">All</button>
+        <button type="button" class="cat-filter-btn" data-filter="print-copy" data-en="Photocopy & Print"
+          data-bn="ফটোকপি ও প্রিন্ট">Photocopy &amp; Print</button>
+        <button type="button" class="cat-filter-btn" data-filter="studio-photo" data-en="3R, 5R & A4 Photos"
+          data-bn="3R, 5R ও A4 ছবি">3R, 5R &amp; A4 Photos</button>
+      </div>
+
+      <div class="row g-3 g-md-4 section-grid">
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="print-copy"
+          data-search="bw photocopy a4 3tk 5tk bulk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="bwCopy" data-title-en="B&W Photocopy (A4)"
+              data-title-bn="B&W Photocopy (A4)" data-price-en="1-Side ৳3 | Both ৳5"
+              data-price-bn="1-Side ৳৩ | Both ৳৫">
+              <img data-webp="bwCopy" src="" alt="B&W Photocopy A4" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">B&amp;W Photocopy (A4)</h3>
+              <p class="catalog-desc" data-en="Bulk 20+ pages: ৳2.50 / ৳4." data-bn="২০+ পাতা বাল্ক: ৳২.৫০ / ৳৪।">Bulk
+                20+ pages: ৳2.50 / ৳4.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳3</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="print-copy"
+          data-search="bw print a4 5tk 7tk 8tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="bwPrint" data-title-en="B&W Print (A4)"
+              data-title-bn="B&W Print (A4)" data-price-en="1-Side ৳5 | Both ৳7–৳8"
+              data-price-bn="1-Side ৳৫ | Both ৳৭–৳৮">
+              <img data-webp="bwPrint" src="" alt="B&W Print A4" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">B&amp;W Print (A4)</h3>
+              <p class="catalog-desc" data-en="Bulk 10+ pages: ৳3 / ৳5." data-bn="১০+ পাতা বাল্ক: ৳৩ / ৳৫।">Bulk 10+
+                pages: ৳3 / ৳5.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳5</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳7–৳8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="print-copy"
+          data-search="bw print a4 80gsm official 10tk 15tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="bwPrint80" data-title-en="B&W Print (A4 Official)"
+              data-title-bn="B&W Print (A4 Official)" data-price-en="1-Side ৳10 | Both ৳15"
+              data-price-bn="1-Side ৳১০ | Both ৳১৫">
+              <img data-webp="bwPrint80" src="" alt="Official A4 Print" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">B&amp;W Print (A4 Official)</h3>
+              <p class="catalog-desc" data-en="Heavy sheet for CVs & filings." data-bn="CV ও অফিস ফাইলের ভারী পাতা।">
+                Heavy sheet for CVs &amp; filings.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳10</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳15</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="print-copy"
+          data-search="legal copy print 5tk 8tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="legalBw" data-title-en="B&W Copy / Print (Legal)"
+              data-title-bn="B&W Copy / Print (Legal)" data-price-en="1-Side ৳5 | Both ৳8"
+              data-price-bn="1-Side ৳৫ | Both ৳৮">
+              <img data-webp="legalBw" src="" alt="Legal B&W Print" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">B&amp;W Copy / Print (Legal)</h3>
+              <p class="catalog-desc" data-en="Deeds, forms & court sheets." data-bn="দলিল, ফরম ও Legal শিট।">Deeds,
+                forms &amp; court sheets.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳5</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="print-copy"
+          data-search="color print a4 10tk 15tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="colorPrint" data-title-en="Color Print (A4 Regular)"
+              data-title-bn="Color Print (A4 Regular)" data-price-en="1-Side ৳10 | Both ৳15"
+              data-price-bn="1-Side ৳১০ | Both ৳১৫">
+              <img data-webp="colorPrint" src="" alt="A4 Color Print" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Color Print (A4 Regular)</h3>
+              <p class="catalog-desc" data-en="Charts, forms & color documents." data-bn="চার্ট, ফরম ও রঙিন ডকুমেন্ট।">
+                Charts, forms &amp; color documents.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳10</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳15</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="print-copy"
+          data-search="heavy full color print 15tk 25tk 35tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="colorHeavy" data-title-en="Color Print (A4 Heavy)"
+              data-title-bn="Color Print (A4 Heavy)" data-price-en="1-Side ৳15–25 | Both ৳25–35"
+              data-price-bn="1-Side ৳১৫–২৫ | Both ৳২৫–৩৫">
+              <img data-webp="colorHeavy" src="" alt="Heavy Color Print" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Color Print (A4 Heavy)</h3>
+              <p class="catalog-desc" data-en="Full-coverage artwork & posters." data-bn="ফুল-কভারেজ আর্ট ও পোস্টার।">
+                Full-coverage artwork &amp; posters.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳15–25</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳25–35</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden by default -->
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item extra-item-hidden" data-category="print-copy"
+          data-search="legal color print 15tk 20tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="legalColor" data-title-en="Color Print (Legal, 1-Side)"
+              data-title-bn="Color Print (Legal, 1-Side)" data-price-en="৳15–৳20" data-price-bn="৳১৫–৳২০">
+              <img data-webp="legalColor" src="" alt="Legal Color Print" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Color Print (Legal, 1-Side)</h3>
+              <p class="catalog-desc" data-en="Single-side legal color sheets." data-bn="এক পিঠ Legal কালার শিট।">
+                Single-side legal color sheets.</p>
+              <span class="price-pill-large">৳15–৳20</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item extra-item-hidden" data-category="studio-photo"
+          data-search="passport 4r 4 copies 40tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="photo4Copy"
+              data-title-en="Passport Photo (3R, 5R, 4 Copies + Soft)"
+              data-title-bn="Passport Photo (3R, 5R, 4 Copies + Soft)" data-price-en="৳40" data-price-bn="৳৪০">
+              <img data-webp="photo4Copy" src="" alt="Passport 4 copies" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Passport Photo (3R, 5R, 4 pcs)</h3>
+              <p class="catalog-desc" data-en="Includes digital soft copy." data-bn="সফট কপি সহ।">Includes digital soft
+                copy.</p>
+              <span class="price-pill-large">৳40</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item extra-item-hidden" data-category="studio-photo"
+          data-search="passport 20 copies a4 100tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="photoA4Sheet" data-title-en="Passport Photo (A4, 20 Copies)"
+              data-title-bn="Passport Photo (A4, 20 Copies)" data-price-en="৳100" data-price-bn="৳১০০">
+              <img data-webp="photoA4Sheet" src="" alt="Passport A4 20 copies" width="160" height="160"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Passport Photo (A4, 20 pcs)</h3>
+              <p class="catalog-desc" data-en="Full A4 value sheet." data-bn="ফুল A4 সাশ্রয়ী শিট।">Full A4 value sheet.
+              </p>
+              <span class="price-pill-large">৳100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item extra-item-hidden" data-category="studio-photo"
+          data-search="stamp photo 6 copies 30tk 40tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="photoStamp" data-title-en="Stamp Photo (6 Copies)"
+              data-title-bn="Stamp Photo (6 Copies)" data-price-en="৳30–৳40" data-price-bn="৳৩০–৳৪০">
+              <img data-webp="photoStamp" src="" alt="Stamp photo" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Stamp Photo (6 pcs)</h3>
+              <p class="catalog-desc" data-en="Forms & ID ready." data-bn="ফরম ও ID কার্ডের জন্য।">Forms &amp; ID ready.
+              </p>
+              <span class="price-pill-large">৳30–৳40</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item extra-item-hidden" data-category="studio-photo"
+          data-search="full a4 glossy matte photo 80tk 150tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="photoA4Glossy"
+              data-title-en="Full A4 Photo (Glossy ৳80–100 | Matte ৳150)"
+              data-title-bn="Full A4 Photo (Glossy ৳৮০–১০০ | Matte ৳১৫০)" data-price-en="৳80–100 | Matte ৳150"
+              data-price-bn="৳৮০–১০০ | Matte ৳১৫০">
+              <img data-webp="photoA4Glossy" src="" alt="A4 Glossy and Matte" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Full A4 Photo (Glossy/Matte)</h3>
+              <p class="catalog-desc" data-en="Portrait & framing sheets." data-bn="পোর্ট্রেট ও ফ্রেমিং শিট।">Portrait
+                &amp; framing sheets.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">Glossy</span> ৳80–100</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Matte</span> ৳150</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item extra-item-hidden" data-category="studio-photo"
+          data-search="scan a4 legal nid 10tk 15tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="docScan" data-title-en="Document Scan (A4 / Legal / NID)"
+              data-title-bn="Document Scan (A4 / Legal / NID)" data-price-en="৳10–৳15 / page"
+              data-price-bn="৳১০–৳১৫ / পাতা">
+              <img data-webp="docScan" src="" alt="Document Scan" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Document Scan (A4/Legal/NID)</h3>
+              <p class="catalog-desc" data-en="PDF/JPG export." data-bn="PDF/JPG ফাইল।">PDF/JPG export.</p>
+              <span class="price-pill-large">৳10–৳15</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add inside your Regular Price List / Printing & Lamination container (e.g., #print-lamination grid) -->
+        <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="print online">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-zoom-src="../images/face-verification-download.webp">
+              <img src="../images/face-verification-download.webp" alt="Account / Face Verification + Download"
+                loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <div class="catalog-info">
+              <div class="catalog-title" data-en="Account / Face Verification + Download"
+                data-bn="Account / Face Verification + Download">
+                Account / Face Verification + Download
+              </div>
+              <div class="catalog-desc" data-en="Live verification assistance & file download"
+                data-bn="লাইভ ভেরিফিকেশন সহায়তা ও ফাইল ডাউনলোড">
+                Live verification assistance &amp; file download
+              </div>
+              <div class="price-combo-box">
+                <span class="price-pill-large">৳৫০ <small>/ 50 BDT</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="print">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-zoom-src="../images/color-print-a4.webp">
+              <img src="../images/color-print-a4.webp" alt="Color Print A4" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <div class="catalog-info">
+              <div class="catalog-title" data-en="Color Print (A4)" data-bn="Color Print (A4)">
+                Color Print (A4)
+              </div>
+              <div class="catalog-desc" data-en="Standard regular color print" data-bn="রেগুলার কালার প্রিন্ট">
+                Standard regular color print
+              </div>
+              <div class="price-combo-box">
+                <span class="price-pill-large">৳১০ <small>/ 10 BDT</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="lamination">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-zoom-src="../images/lamination-nid.webp">
+              <img src="../images/lamination-nid.webp" alt="Lamination (NID / Card Size)" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <div class="catalog-info">
+              <div class="catalog-title" data-en="Lamination (NID / Card Size)" data-bn="Lamination (NID / Card Size)">
+                Lamination (NID / Card Size)
+              </div>
+              <div class="catalog-desc" data-en="Protective pouch seal for ID & cards"
+                data-bn="আইডি ও কার্ডের সুরক্ষা ল্যামিনেশন">
+                Protective pouch seal for ID &amp; cards
+              </div>
+              <div class="price-combo-box">
+                <span class="price-pill-large">৳২০ <small>/ 20 BDT</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="lamination">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-zoom-src="../images/lamination-a4.webp">
+              <img src="../images/lamination-a4.webp" alt="Lamination (A4 Size)" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <div class="catalog-info">
+              <div class="catalog-title" data-en="Lamination (A4 Size)" data-bn="Lamination (A4 Size)">
+                Lamination (A4 Size)
+              </div>
+              <div class="catalog-desc" data-en="Full A4 document lamination" data-bn="সম্পূর্ণ A4 ডকুমেন্ট ল্যামিনেশন">
+                Full A4 document lamination
+              </div>
+              <div class="price-combo-box">
+                <span class="price-pill-large">৳৫০ <small>/ 50 BDT</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="see-more-wrap">
+        <button type="button" class="see-more-btn" data-target-section="#print-lamination" data-expanded="false">
+          <i class="bi bi-chevron-down"></i>
+          <span class="btn-label" data-en="See More Print & Photo" data-bn="আরও প্রিন্ট ও ছবি দেখুন">See More Print
+            &amp; Photo</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. SECTION C: LAMINATION (UNIVERSAL FOR EVERYONE — STRICTLY 2 CARDS)
+       ======================================================================== -->
+  <section id="lamination-zone" class="py-5 catalog-section" data-default-limit="2">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-pill-tag"><i class="bi bi-shield-check"></i> <span data-en="Same Rate for Everyone"
+            data-bn="সবার জন্য একই রেট">Same Rate for Everyone</span></span>
+        <h2 class="fw-bold display-6"><span class="leaf-text" data-en="Lamination"
+            data-bn="ল্যামিনেশন">Lamination</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 580px;"
+          data-en="Two standard lamination sizes only: A4 documents and ID/NID cards."
+          data-bn="শুধুমাত্র ২টি স্ট্যান্ডার্ড সাইজ: A4 ডকুমেন্ট এবং ID/NID কার্ড।">Two standard lamination sizes only:
+          A4 documents and ID/NID cards.</p>
+      </div>
+
+      <div class="row g-3 g-md-4 section-grid">
+        <div class="col-md-6 catalog-item searchable-item" data-category="all" data-search="lamination a4 50tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="lamA4" data-title-en="A4 Lamination" data-title-bn="A4 Lamination"
+              data-price-en="৳50 / sheet" data-price-bn="৳৫০ / শিট">
+              <img data-webp="lamA4" src="" alt="A4 Lamination" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">A4 Lamination</h3>
+              <p class="catalog-desc" data-en="Certificates, sheets & printouts sealed for all customers."
+                data-bn="সার্টিফিকেট ও শিটের সুরক্ষায় A4 ল্যামিনেশন।">Certificates, sheets &amp; printouts sealed for
+                all customers.</p>
+              <span class="price-pill-large">৳50 <small>/ sheet</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 catalog-item searchable-item" data-category="all"
+          data-search="lamination id nid card 20tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="lamId" data-title-en="ID / NID Card Lamination"
+              data-title-bn="ID / NID Card Lamination" data-price-en="৳20 / card" data-price-bn="৳২০ / কার্ড">
+              <img data-webp="lamId" src="" alt="ID Card Lamination" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">ID / NID Card Lamination</h3>
+              <p class="catalog-desc" data-en="Waterproof pouch sealing for ID & smart cards."
+                data-bn="ID ও স্মার্ট কার্ডের ওয়াটারপ্রুফ সিলিং।">Waterproof pouch sealing for ID &amp; smart cards.</p>
+              <span class="price-pill-large">৳20 <small>/ card</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. SECTION D: ONLINE, LAND & TYPING SERVICES
+       ======================================================================== -->
+  <section id="online-services" class="py-5 catalog-section" data-default-limit="6">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-pill-tag"><i class="bi bi-globe2"></i> <span data-en="Service Charges Only"
+            data-bn="শুধুমাত্র সার্ভিস চার্জ">Service Charges Only</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Online," data-bn="অনলাইন,">Online,</span> <span class="leaf-text"
+            data-en="Land & Typing" data-bn="জমি ও টাইপিং">Land &amp; Typing</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 680px;"
+          data-en="Government fees, stamps, challans, and mobile banking charges are separate."
+          data-bn="সরকারি ফি, স্ট্যাম্প, চালান ও বিকাশ/নগদ চার্জ আলাদা।">Government fees, stamps, challans, and mobile
+          banking charges are separate.</p>
+      </div>
+
+      <div class="category-filter-bar" data-filter-group="onlineGroup">
+        <button type="button" class="cat-filter-btn active" data-filter="all" data-en="All" data-bn="সব">All</button>
+        <button type="button" class="cat-filter-btn" data-filter="nid-passport" data-en="Govt & Apply"
+          data-bn="সরকারি ও আবেদন">Govt &amp; Apply</button>
+        <button type="button" class="cat-filter-btn" data-filter="land-deed" data-en="Land & Deed"
+          data-bn="জমি ও দলিল">Land &amp; Deed</button>
+        <button type="button" class="cat-filter-btn" data-filter="cv-compose" data-en="CV & Typing"
+          data-bn="CV ও টাইপিং">CV &amp; Typing</button>
+      </div>
+
+      <div class="row g-3 g-md-4 section-grid">
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="nid-passport"
+          data-search="job application 100tk 120tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="jobApply" data-title-en="Job Application"
+              data-title-bn="Job Application" data-price-en="৳100–৳120" data-price-bn="৳১০০–৳১২০">
+              <img data-webp="jobApply" src="" alt="Job Application" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Job Application</h3>
+              <p class="catalog-desc" data-en="Online submission & copy." data-bn="আবেদন ও কপি।">Online submission &amp;
+                copy.</p>
+              <span class="price-pill-large">৳100–৳120</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="land-deed"
+          data-search="land tax khajna 150tk 250tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="landTax" data-title-en="Land Tax Registration & Payment"
+              data-title-bn="Land Tax Registration & Payment" data-price-en="৳150–৳250" data-price-bn="৳১৫০–৳২৫০">
+              <img data-webp="landTax" src="" alt="Land Tax" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Land Tax &amp; Dakhila</h3>
+              <p class="catalog-desc" data-en="Dakhila print ৳30–৳50." data-bn="দাখিলা প্রিন্ট ৳৩০–৳৫০।">Dakhila print
+                ৳30–৳50.</p>
+              <span class="price-pill-large">৳150–৳250</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="land-deed"
+          data-search="mutation namjari 300tk 500tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="mutation" data-title-en="e-Mutation Application"
+              data-title-bn="e-Mutation Application" data-price-en="৳300–৳500" data-price-bn="৳৩০০–৳৫০০">
+              <img data-webp="mutation" src="" alt="e-Mutation" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">e-Mutation Apply</h3>
+              <p class="catalog-desc" data-en="Online land mutation." data-bn="অনলাইন নামজারি।">Online land mutation.
+              </p>
+              <span class="price-pill-large">৳300–৳500</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="cv-compose"
+          data-search="cv standard modern 100tk 150tk 200tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="cvModern"
+              data-title-en="CV / Resume (Standard ৳100 | Modern ৳150–৳200)"
+              data-title-bn="CV / Resume (Standard ৳১০০ | Modern ৳১৫০–৳২০০)" data-price-en="৳100 | Modern ৳150–200"
+              data-price-bn="৳১০০ | Modern ৳১৫০–২০০">
+              <img data-webp="cvModern" src="" alt="CV Design" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">CV / Resume Design</h3>
+              <p class="catalog-desc" data-en="Old CV edit + print: ৳50." data-bn="পুরনো CV এডিট + প্রিন্ট: ৳৫০।">Old CV
+                edit + print: ৳50.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">Std</span> ৳100</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Mod</span> ৳150–200</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="cv-compose"
+          data-search="english bangla typing 30tk 40tk 50tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="typingDesk"
+              data-title-en="Typing (English ৳30/page | Bangla ৳40–৳50/page)"
+              data-title-bn="Typing (English ৳৩০/page | Bangla ৳৪০–৳৫০/page)" data-price-en="EN ৳30 | BN ৳40–50"
+              data-price-bn="EN ৳৩০ | BN ৳৪০–৫০">
+              <img data-webp="typingDesk" src="" alt="Typing Desk" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">English &amp; Bangla Typing</h3>
+              <p class="catalog-desc" data-en="Per A4 formatted page." data-bn="প্রতি A4 পাতা।">Per A4 formatted page.
+              </p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">EN</span> ৳30</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">BN</span> ৳40–50</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item" data-category="nid-passport"
+          data-search="nid passport etin 100tk 300tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="passportApply" data-title-en="NID / e-TIN / e-Passport Services"
+              data-title-bn="NID / e-TIN / e-Passport Services" data-price-en="৳100–৳300" data-price-bn="৳১০০–৳৩০০">
+              <img data-webp="passportApply" src="" alt="NID and Passport" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">NID / e-TIN / e-Passport</h3>
+              <p class="catalog-desc" data-en="NID combo pack: ৳50." data-bn="NID কম্বো প্যাক: ৳৫০।">NID combo pack:
+                ৳50.</p>
+              <span class="price-pill-large">৳100–৳300</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden by default -->
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item extra-item-hidden" data-category="nid-passport"
+          data-search="admission apply 100tk 150tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="admissionApply" data-title-en="Admission Application"
+              data-title-bn="Admission Application" data-price-en="৳100–৳150" data-price-bn="৳১০০–৳১৫০">
+              <img data-webp="admissionApply" src="" alt="Admission" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Admission Application</h3>
+              <p class="catalog-desc" data-en="School, college & university." data-bn="স্কুল, কলেজ ও ভার্সিটি।">School,
+                college &amp; university.</p>
+              <span class="price-pill-large">৳100–৳150</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 catalog-item searchable-item extra-item-hidden" data-category="land-deed"
+          data-search="khatian mouza map deed typing 100tk 150tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="deedTyping" data-title-en="Khatian / Mouza Map / Deed Typing"
+              data-title-bn="Khatian / Mouza Map / Deed Typing" data-price-en="৳100–৳150" data-price-bn="৳১০০–৳১৫০">
+              <img data-webp="deedTyping" src="" alt="Deed Typing" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Khatian / Deed Typing</h3>
+              <p class="catalog-desc" data-en="Draft typing (stamp separate)." data-bn="খসড়া টাইপ (স্ট্যাম্প আলাদা)।">
+                Draft typing (stamp separate).</p>
+              <span class="price-pill-large">৳100–৳150</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Put inside #online-services grid as a highlighted combo card -->
+        <div class="col-12 col-lg-6 catalog-item" data-category="online nid print lamination">
+          <div class="catalog-card student-highlight-card">
+            <div class="webp-thumb-box" data-zoom-src="../images/nid-combo-package.webp">
+              <img src="../images/nid-combo-package.webp" alt="NID Package" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <div class="catalog-info">
+              <div class="catalog-title" data-en="NID Verification &amp; Print Combo"
+                data-bn="NID ভেরিফিকেশন ও প্রিন্ট কম্বো">
+                NID Verification &amp; Print Combo
+              </div>
+              <div class="catalog-desc"
+                data-en="Full Package: Account/Face Verify + Download + Color Print + NID Lamination. Standard ৳80; extra ৳20 for retries, delays, or edits. Existing file: Print + Lamination."
+                data-bn="Full Package: Account/Face Verify + Download + Color Print + NID Lamination। সাধারণ ৳৮০; সার্ভার/OTP জটিলতা বা এডিট লাগলে অতিরিক্ত ৳২০। ফাইল থাকলে: Print + Lamination।">
+                Full Package: Account/Face Verify + Download + Color Print + NID Lamination. Standard ৳80; extra ৳20 for
+                retries, delays, or edits. Existing file: Print +
+                Lamination.
+              </div>
+              <div class="price-combo-box d-flex flex-wrap gap-2">
+                <span class="price-pill-large">Full: ৳৮০ <small>/ 80 BDT</small></span>
+                <span class="price-pill-large">Print+Lam: ৳৩০ <small>/ 30 BDT</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="see-more-wrap">
+        <button type="button" class="see-more-btn" data-target-section="#online-services" data-expanded="false">
+          <i class="bi bi-chevron-down"></i>
+          <span class="btn-label" data-en="See More Online Services" data-bn="আরও অনলাইন সেবা দেখুন">See More Online
+            Services</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     PHOTO FOR FRAMES PRICING SECTION (Add right after #print-lamination or #lamination-zone)
+     ========================================================================== -->
+  <section id="photo-frames" class="py-4 reveal-up">
+    <div class="container">
+      <div class="glass-panel p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+          <div>
+            <span class="section-pill-tag">
+              <i class="bi bi-images"></i>
+              <span data-en="PHOTO FOR FRAMES" data-bn="ফ্রেমের জন্য ছবি">PHOTO FOR FRAMES</span>
+            </span>
+            <h2 class="fw-bold mb-1" style="color: var(--leaf-primary);">
+              <span data-en="Photo Sizes &amp; Frame Print Rates" data-bn="ফ্রেমের ছবির সাইজ ও রেট">Photo Sizes &amp;
+                Frame Print Rates</span>
+            </h2>
+            <p class="text-muted mb-0" style="font-size: 0.92rem;"
+              data-en="Glossy &amp; Matte prints sized for standard picture frames. Clear pricing with zero hidden charges."
+              data-bn="স্ট্যান্ডার্ড ফ্রেমের জন্য Glossy ও Matte প্রিন্ট রেট। একদম পরিষ্কার ও স্বচ্ছ হিসাব।">
+              Glossy &amp; Matte prints sized for standard picture frames. Clear pricing with zero hidden charges.
+            </p>
+          </div>
+        </div>
+
+        <!-- Note Banner (4R Rule) -->
+        <div class="alert border-0 rounded-4 py-2 px-3 mb-4 d-flex align-items-center gap-2"
+          style="background: rgba(255, 243, 205, 0.85); color: #664d03; font-size: 0.9rem; font-weight: 600;">
+          <i class="bi bi-info-circle-fill flex-shrink-0"></i>
+          <span data-en="Note — 4R: Single 4R print is billed at full A4 sheet rate (Glossy ৳100, Matte ৳150)."
+            data-bn="Note — 4R: Single 4R নিলে পুরো A4 পেপারের দামই দিতে হবে (Glossy ৳১০০, Matte ৳১৫০)।">
+            Note — 4R: Single 4R print is billed at full A4 sheet rate (Glossy ৳100, Matte ৳150).
+          </span>
+        </div>
+
+        <div class="row g-3">
+          <!-- Glossy 3R -->
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="photo frame glossy">
+            <div class="catalog-card">
+              <div class="webp-thumb-box" data-zoom-src="../images/frame-glossy-3r.webp">
+                <img src="../images/frame-glossy-3r.webp" alt="Glossy Photo 3R" loading="lazy" />
+                <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+              </div>
+              <div class="catalog-info">
+                <div class="catalog-title" data-en="Glossy Photo — 3R (3.5×5&quot;)"
+                  data-bn="Glossy Photo — 3R (3.5×5&quot;)">
+                  Glossy Photo — 3R (3.5×5")
+                </div>
+                <div class="catalog-desc" data-en="Small frame glossy finish" data-bn="ছোট ফ্রেমের জন্য Glossy প্রিন্ট">
+                  Small frame glossy finish
+                </div>
+                <div class="price-combo-box">
+                  <span class="price-pill-large">৳২৫ <small>/ 25 BDT</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glossy 5R -->
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="photo frame glossy">
+            <div class="catalog-card">
+              <div class="webp-thumb-box" data-zoom-src="../images/frame-glossy-5r.webp">
+                <img src="../images/frame-glossy-5r.webp" alt="Glossy Photo 5R" loading="lazy" />
+                <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+              </div>
+              <div class="catalog-info">
+                <div class="catalog-title" data-en="Glossy Photo — 5R (5×7&quot;)"
+                  data-bn="Glossy Photo — 5R (5×7&quot;)">
+                  Glossy Photo — 5R (5×7")
+                </div>
+                <div class="catalog-desc" data-en="Medium frame glossy finish"
+                  data-bn="মিডিয়াম ফ্রেমের জন্য Glossy প্রিন্ট">
+                  Medium frame glossy finish
+                </div>
+                <div class="price-combo-box">
+                  <span class="price-pill-large">৳৫০ <small>/ 50 BDT</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glossy A4 -->
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="photo frame glossy">
+            <div class="catalog-card">
+              <div class="webp-thumb-box" data-zoom-src="../images/frame-glossy-a4.webp">
+                <img src="../images/frame-glossy-a4.webp" alt="Glossy Photo A4" loading="lazy" />
+                <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+              </div>
+              <div class="catalog-info">
+                <div class="catalog-title" data-en="Glossy Photo — A4 (8.3×11.7&quot;)"
+                  data-bn="Glossy Photo — A4 (8.3×11.7&quot;)">
+                  Glossy Photo — A4 (8.3×11.7")
+                </div>
+                <div class="catalog-desc" data-en="Large frame glossy finish" data-bn="বড় ফ্রেমের জন্য Glossy প্রিন্ট">
+                  Large frame glossy finish
+                </div>
+                <div class="price-combo-box">
+                  <span class="price-pill-large">৳১০০ <small>/ 100 BDT</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Matte 3R -->
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="photo frame matte">
+            <div class="catalog-card">
+              <div class="webp-thumb-box" data-zoom-src="../images/frame-matte-3r.webp">
+                <img src="../images/frame-matte-3r.webp" alt="Matte Photo 3R" loading="lazy" />
+                <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+              </div>
+              <div class="catalog-info">
+                <div class="catalog-title" data-en="Matte Photo — 3R (3.5×5&quot;)"
+                  data-bn="Matte Photo — 3R (3.5×5&quot;)">
+                  Matte Photo — 3R (3.5×5")
+                </div>
+                <div class="catalog-desc" data-en="Glare-free small frame finish"
+                  data-bn="গ্লেয়ার-মুক্ত ছোট ফ্রেম Matte প্রিন্ট">
+                  Glare-free small frame finish
+                </div>
+                <div class="price-combo-box">
+                  <span class="price-pill-large">৳৪০ <small>/ 40 BDT</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Matte 5R -->
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="photo frame matte">
+            <div class="catalog-card">
+              <div class="webp-thumb-box" data-zoom-src="../images/frame-matte-5r.webp">
+                <img src="../images/frame-matte-5r.webp" alt="Matte Photo 5R" loading="lazy" />
+                <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+              </div>
+              <div class="catalog-info">
+                <div class="catalog-title" data-en="Matte Photo — 5R (5×7&quot;)"
+                  data-bn="Matte Photo — 5R (5×7&quot;)">
+                  Matte Photo — 5R (5×7")
+                </div>
+                <div class="catalog-desc" data-en="Glare-free medium frame finish"
+                  data-bn="গ্লেয়ার-মুক্ত মিডিয়াম ফ্রেম Matte প্রিন্ট">
+                  Glare-free medium frame finish
+                </div>
+                <div class="price-combo-box">
+                  <span class="price-pill-large">৳৭৫ <small>/ 75 BDT</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Matte A4 -->
+          <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="photo frame matte">
+            <div class="catalog-card">
+              <div class="webp-thumb-box" data-zoom-src="../images/frame-matte-a4.webp">
+                <img src="../images/frame-matte-a4.webp" alt="Matte Photo A4" loading="lazy" />
+                <span class="zoom-hint-badge"><i class="bi bi-zoom-in"></i></span>
+              </div>
+              <div class="catalog-info">
+                <div class="catalog-title" data-en="Matte Photo — A4 (8.3×11.7&quot;)"
+                  data-bn="Matte Photo — A4 (8.3×11.7&quot;)">
+                  Matte Photo — A4 (8.3×11.7")
+                </div>
+                <div class="catalog-desc" data-en="Glare-free large frame finish"
+                  data-bn="গ্লেয়ার-মুক্ত বড় ফ্রেম Matte প্রিন্ট">
+                  Glare-free large frame finish
+                </div>
+                <div class="price-combo-box">
+                  <span class="price-pill-large">৳১৫০ <small>/ 150 BDT</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. SECTION F: STATIONERY & OFFICE PRODUCTS
+       ======================================================================== -->
+  <section id="stationery-products" class="py-5 catalog-section" data-default-limit="6">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-pill-tag"><i class="bi bi-bag-check-fill"></i> <span data-en="Retail Counter Stock"
+            data-bn="কাউন্টার স্টক">Retail Counter Stock</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Stationery &" data-bn="স্টেশনারি ও">Stationery &amp;</span> <span
+            class="leaf-text" data-en="Products" data-bn="পণ্যসমূহ">Products</span></h2>
+      </div>
+
+      <div class="category-filter-bar" data-filter-group="productGroup">
+        <button type="button" class="cat-filter-btn active" data-filter="all" data-en="All" data-bn="সব">All</button>
+        <button type="button" class="cat-filter-btn" data-filter="files" data-en="Files" data-bn="ফাইল">Files</button>
+        <button type="button" class="cat-filter-btn" data-filter="envelopes" data-en="Envelopes"
+          data-bn="খাম">Envelopes</button>
+        <button type="button" class="cat-filter-btn" data-filter="pens-pencils" data-en="Pens & Pencils"
+          data-bn="কলম ও পেন্সিল">Pens &amp; Pencils</button>
+      </div>
+
+      <div class="row g-3 g-md-4 section-grid">
+        <div class="col-sm-6 col-lg-4 catalog-item searchable-item" data-category="files"
+          data-search="clear l file 15tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="clearLFile" data-title-en="Clear L-File"
+              data-title-bn="Clear L-File" data-price-en="৳15 / pc" data-price-bn="৳১৫ / পিস">
+              <img data-webp="clearLFile" src="" alt="Clear L-File" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Clear L-File</h3>
+              <p class="catalog-desc" data-en="CV & certificate sleeve." data-bn="CV ও সার্টিফিকেট ফাইল।">CV &amp;
+                certificate sleeve.</p>
+              <span class="price-pill-large">৳15</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 catalog-item searchable-item" data-category="files"
+          data-search="button file 25tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="buttonFile" data-title-en="Button Folder"
+              data-title-bn="Button Folder" data-price-en="৳25 / pc" data-price-bn="৳২৫ / পিস">
+              <img data-webp="buttonFile" src="" alt="Button Folder" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Button Folder</h3>
+              <p class="catalog-desc" data-en="Snap-lock pouch." data-bn="বাটন লক পাউচ।">Snap-lock pouch.</p>
+              <span class="price-pill-large">৳25</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 catalog-item searchable-item" data-category="envelopes"
+          data-search="white envelope 5tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="whiteEnv" data-title-en="White Envelope"
+              data-title-bn="White Envelope" data-price-en="৳5 / pc" data-price-bn="৳৫ / পিস">
+              <img data-webp="whiteEnv" src="" alt="White Envelope" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">White Envelope</h3>
+              <p class="catalog-desc" data-en="Mail & letter size." data-bn="চিঠি ও মেইল সাইজ।">Mail &amp; letter size.
+              </p>
+              <span class="price-pill-large">৳5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 catalog-item searchable-item" data-category="envelopes"
+          data-search="brown envelope 3tk 8tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="brownEnv" data-title-en="Brown Envelope (Small ৳3 | A4 ৳8)"
+              data-title-bn="Brown Envelope (Small ৳৩ | A4 ৳৮)" data-price-en="৳3 | A4 ৳8" data-price-bn="৳৩ | A4 ৳৮">
+              <img data-webp="brownEnv" src="" alt="Brown Envelope" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Brown Envelope</h3>
+              <p class="catalog-desc" data-en="Standard & A4 kraft." data-bn="সাধারণ ও A4 সাইজ।">Standard &amp; A4
+                kraft.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">Small</span> ৳3</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">A4</span> ৳8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 catalog-item searchable-item" data-category="pens-pencils"
+          data-search="ballpen gel pen 10tk 15tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="ballPen" data-title-en="Ballpen (৳10) & Gel Pen (৳15)"
+              data-title-bn="Ballpen (৳১০) & Gel Pen (৳১৫)" data-price-en="৳10 | Gel ৳15" data-price-bn="৳১০ | Gel ৳১৫">
+              <img data-webp="ballPen" src="" alt="Pens" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Ballpen &amp; Gel Pen</h3>
+              <p class="catalog-desc" data-en="Blue & black ink." data-bn="নীল ও কালো কালি।">Blue &amp; black ink.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">Ball</span> ৳10</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Gel</span> ৳15</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 catalog-item searchable-item" data-category="pens-pencils"
+          data-search="pencil eraser sharpener 5tk 10tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="pencilSet" data-title-en="Pencil, Eraser & Sharpener"
+              data-title-bn="Pencil, Eraser & Sharpener" data-price-en="৳5–৳10" data-price-bn="৳৫–৳১০">
+              <img data-webp="pencilSet" src="" alt="Pencil Set" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Pencil, Eraser &amp; Sharpener</h3>
+              <p class="catalog-desc" data-en="Eraser ৳5 | Pencil/Sharpener ৳10."
+                data-bn="Eraser ৳৫ | Pencil/Sharpener ৳১০।">Eraser ৳5 | Pencil/Sharpener ৳10.</p>
+              <span class="price-pill-large">৳5–৳10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden by default -->
+        <div class="col-sm-6 col-lg-4 catalog-item searchable-item extra-item-hidden" data-category="files"
+          data-search="notebook khata 20tk 30tk 50tk">
+          <div class="catalog-card">
+            <div class="webp-thumb-box" data-img-key="noteBook" data-title-en="Notebooks / Khata"
+              data-title-bn="Notebooks / Khata" data-price-en="৳20 / ৳30 / ৳50" data-price-bn="৳২০ / ৳৩০ / ৳৫০">
+              <img data-webp="noteBook" src="" alt="Notebooks" width="160" height="160" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Notebooks / Khata</h3>
+              <p class="catalog-desc" data-en="Ruled & plain A5/A4." data-bn="রুল ও সাদা খাতা।">Ruled &amp; plain A5/A4.
+              </p>
+              <span class="price-pill-large">৳20 / ৳30 / ৳50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="see-more-wrap">
+        <button type="button" class="see-more-btn" data-target-section="#stationery-products" data-expanded="false">
+          <i class="bi bi-chevron-down"></i>
+          <span class="btn-label" data-en="See More Products" data-bn="আরও পণ্য দেখুন">See More Products</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION E: PRESS & BULK ORDERS
+       ======================================================================== -->
+  <section id="press-orders" class="py-5 catalog-section" data-default-limit="4">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-pill-tag"><i class="bi bi-layers-fill"></i> <span data-en="50% Advance Required"
+            data-bn="৫০% অগ্রিম প্রযোজ্য">50% Advance Required</span></span>
+        <h2 class="fw-bold display-6"><span data-en="Press &" data-bn="প্রেস ও">Press &amp;</span> <span
+            class="leaf-text" data-en="Bulk Orders (coming Soon)" data-bn="বাল্ক অর্ডার (শীঘ্রই আসছে)">Bulk
+            Orders</span></h2>
+        <p class="text-muted mx-auto" style="max-width: 680px;"
+          data-en="Combined 1-Side & Both-Side card boxes, raised touch finishes, cash memos, and banners."
+          data-bn="এক বক্সে 1-Side ও Both-Side কার্ড রেট, উঁচু টেক্সচার, ক্যাশ মেমো ও ব্যানার।">Combined 1-Side &amp;
+          Both-Side card boxes, raised touch finishes, cash memos, and banners.</p>
+      </div>
+
+      <div class="category-filter-bar" data-filter-group="pressGroup">
+        <button type="button" class="cat-filter-btn active" data-filter="all" data-en="All" data-bn="সব">All</button>
+        <button type="button" class="cat-filter-btn" data-filter="business-cards" data-en="Business Cards"
+          data-bn="ভিজিটিং কার্ড">Business Cards</button>
+        <button type="button" class="cat-filter-btn" data-filter="memo-pad" data-en="Memo & Pad"
+          data-bn="মেমো ও প্যাড">Memo &amp; Pad</button>
+      </div>
+
+      <div class="row g-4 section-grid">
+        <div class="col-lg-6 catalog-item searchable-item" data-category="business-cards"
+          data-search="business card 500tk 700tk">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cardSimple1" data-title-en="Standard Business Card (1000 pcs)"
+              data-title-bn="Standard Business Card (1000 pcs)" data-price-en="1-Side ৳500 | Both ৳700"
+              data-price-bn="1-Side ৳৫০০ | Both ৳৭০০">
+              <img data-webp="cardSimple1" src="" alt="Standard Card" width="200" height="200" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Standard Card (1000 pcs)</h3>
+              <p class="catalog-desc" data-en="Clean full-color card stock." data-bn="মসৃণ ফুল-কালার কার্ড।">Clean
+                full-color card stock.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳500</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳700</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 catalog-item searchable-item" data-category="business-cards"
+          data-search="heavy thick card 800tk 1000tk">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cardThick" data-title-en="Heavy Thick Card (1000 pcs)"
+              data-title-bn="Heavy Thick Card (1000 pcs)" data-price-en="1-Side ৳800 | Both ৳1,000"
+              data-price-bn="1-Side ৳৮০০ | Both ৳১,০০০">
+              <img data-webp="cardThick" src="" alt="Heavy Card" width="200" height="200" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Heavy Thick Card (1000 pcs)</h3>
+              <p class="catalog-desc" data-en="Extra-rigid board finish." data-bn="মোটা ও শক্ত বোর্ড।">Extra-rigid board
+                finish.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳800</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳1,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 catalog-item searchable-item" data-category="business-cards"
+          data-search="raised touch text card 1200tk 1500tk">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cardSpot" data-title-en="Raised Touch Text Card (1000 pcs)"
+              data-title-bn="Raised Touch Text Card (1000 pcs)" data-price-en="1-Side ৳1,200 | Both ৳1,500"
+              data-price-bn="1-Side ৳১,২০০ | Both ৳১,৫০০">
+              <img data-webp="cardSpot" src="" alt="Raised Card" width="200" height="200" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Raised Touch Card (1000 pcs)</h3>
+              <p class="catalog-desc" data-en="Tactile raised lettering on touch." data-bn="স্পর্শে উঁচু লেখা।">Tactile
+                raised lettering on touch.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">1-Side</span> ৳1,200</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Both</span> ৳1,500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 catalog-item searchable-item" data-category="business-cards"
+          data-search="full embossed texture 1800tk">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cardEmbossed" data-title-en="Full-Card Raised Texture (1000 pcs)"
+              data-title-bn="Full-Card Raised Texture (1000 pcs)" data-price-en="৳1,800 / 1000 pcs"
+              data-price-bn="৳১,৮০০ / ১০০০ পিস">
+              <img data-webp="cardEmbossed" src="" alt="Full Embossed Card" width="200" height="200" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Full-Card Texture (1000 pcs)</h3>
+              <p class="catalog-desc" data-en="All-over luxury embossed grain."
+                data-bn="সম্পূর্ণ কার্ডে উঁচু টেক্সচার।">All-over luxury embossed grain.</p>
+              <span class="price-pill-large">৳1,800 <small>/ 1000</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden by default -->
+        <div class="col-lg-6 catalog-item searchable-item extra-item-hidden" data-category="memo-pad"
+          data-search="cash memo pad 500tk 650tk">
+          <div class="catalog-card press-card">
+            <div class="webp-thumb-box" data-img-key="cashMemo"
+              data-title-en="Cash Memo (৳650/10 books) & Pad (৳500/10 pads)"
+              data-title-bn="Cash Memo (৳৬৫০/১০ বই) & Pad (৳৫০০/১০ প্যাড)" data-price-en="Memo ৳650 | Pad ৳500"
+              data-price-bn="Memo ৳৬৫০ | Pad ৳৫০০">
+              <img data-webp="cashMemo" src="" alt="Cash Memo and Pad" width="200" height="200" loading="lazy" />
+              <span class="zoom-hint-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+            </div>
+            <div class="catalog-info">
+              <h3 class="catalog-title">Cash Memo &amp; Official Pad</h3>
+              <p class="catalog-desc" data-en="Numbered invoice books & pads."
+                data-bn="সিরিয়াল নম্বরসহ বিল বই ও প্যাড।">Numbered invoice books &amp; pads.</p>
+              <div class="price-combo-box">
+                <span><span class="combo-tag">Memo</span> ৳650</span>
+                <span class="combo-sep">|</span>
+                <span><span class="combo-tag">Pad</span> ৳500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="see-more-wrap">
+        <button type="button" class="see-more-btn" data-target-section="#press-orders" data-expanded="false">
+          <i class="bi bi-chevron-down"></i>
+          <span class="btn-label" data-en="See More Press Items" data-bn="আরও প্রেস আইটেম দেখুন">See More Press
+            Items</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. QR HUB & LIVE MAP
+       ======================================================================== -->
+  <section id="contact-qr" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-pill-tag"><i class="bi bi-qr-code-scan"></i> <span data-en="Counter Scan & Map"
+            data-bn="কাউন্টার স্ক্যান ও ম্যাপ">Counter Scan &amp; Map</span></span>
+        <h2 class="fw-bold display-6">
+          <span class="leaf-text" data-en="QR Hub & Live Map" data-bn="QR হাব ও লাইভ ম্যাপ">QR Hub &amp; Live Map</span>
+        </h2>
+      </div>
+
+      <div class="row g-3 g-md-4 mb-5" id="qrGalleryRow">
+        <div class="col-6 col-lg-3">
+          <div class="qr-card searchable-item" data-qr-src="images/qr-whatsapp.webp?v=5" data-search="whatsapp qr"
+            data-title-en="WhatsApp File Send QR" data-title-bn="WhatsApp File Send QR" data-price-en="01948484161"
+            data-price-bn="০১৯৪৮৪৮৪১৬১">
+            <div class="qr-img-frame">
+              <img src="images/qr-whatsapp.webp?v=5" alt="WhatsApp QR" width="150" height="150" loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="qr-fallback" style="display:none;">QR not added yet</div>
+            </div>
+            <h3 class="h6 fw-bold mb-1">
+              <a href="https://wa.me/message/PUD3Z3UETFYLD1?src=qr"> WhatsApp </a>
+              File Send
+            </h3>
+            <p class="text-muted small mb-0" data-en="Send PDF &amp; photos" data-bn="PDF ও ছবি পাঠান">Send PDF &amp;
+              photos</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="qr-card searchable-item" data-qr-src="images/qr-location.webp?v=5" data-search="location qr"
+            data-title-en="Shop Wi-Fi QR" data-title-bn="Shop Wi-Fi QR" data-price-en="AhsanIT_Guest"
+            data-price-bn="AhsanIT_Guest">
+            <div class="qr-img-frame">
+              <img src="images/qr-location.webp?v=5" alt="Wi-Fi QR" width="150" height="150" loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="qr-fallback" style="display:none;">QR not added yet</div>
+            </div>
+            <h3 class="h6 fw-bold mb-1">Shop Guest Wi-Fi</h3>
+            <p class="text-muted small mb-0" data-en="Free customer Wi-Fi" data-bn="ফ্রি কাস্টমার Wi-Fi">Free customer
+              Wi-Fi</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="qr-card searchable-item" data-qr-src="images/qr-bkash.webp?v=5" data-search="bkash payment qr"
+            data-title-en="bKash QR" data-title-bn="bKash QR" data-price-en="Digital Pay" data-price-bn="Digital Pay">
+            <div class="qr-img-frame">
+              <img src="images/qr-bkash.webp?v=5" alt="Payment QR" width="150" height="150" loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="qr-fallback" style="display:none;">QR not added yet</div>
+            </div>
+            <h3 class="h6 fw-bold mb-1">bKash Pay</h3>
+            <p class="text-muted small mb-0" data-en="Quick counter pay" data-bn="দ্রুত পেমেন্ট">Quick counter pay</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="qr-card searchable-item" data-qr-src="images/qr-location.webp?v=5"
+            data-search="google maps location qr nayabazar" data-title-en="Google Maps QR"
+            data-title-bn="Google Maps QR" data-price-en="Bagdasa Lane" data-price-bn="বাগডাসা লেন">
+            <div class="qr-img-frame">
+              <img src="images/qr-location.webp?v=5" alt="Maps QR" width="150" height="150" loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="qr-fallback" style="display:none;">QR not added yet</div>
+            </div>
+            <h3 class="h6 fw-bold mb-1">Shop Map &amp; Share</h3>
+            <p class="text-muted small mb-0">Nayabazar, Dhaka-1100</p>
+          </div>
+        </div>
+      </div>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+          <div class="shop-focus-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+              <h3 class="fw-bold h4 mb-0">
+                Ahsan IT — <span class="leaf-text">Nayabazar</span>
+              </h3>
+              <span class="shop-open-badge">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span data-en="Dhaka-1100" data-bn="ঢাকা-১১০০">Dhaka-1100</span>
+              </span>
+            </div>
+
+            <p class="shop-address-line mb-3" data-en="Bagdasa Lane, Nayabazar, Dhaka-1100"
+              data-bn="বাগডাসা লেন, নয়াবাজার, ঢাকা-১১০০">
+              <i class="bi bi-pin-map me-1"></i>
+              Bagdasa Lane, Nayabazar, Dhaka-1100
+            </p>
+
+            <div class="shop-hours-box mb-3">
+              <div class="shop-hour-row">
+                <span class="hour-day" data-en="Sat – Thu" data-bn="শনি – বৃহঃ">Sat – Thu</span>
+                <span class="hour-time" data-en="9:00 AM – 9:00 PM" data-bn="সকাল ৯:০০ – রাত ৯:০০">9:00 AM – 9:00
+                  PM</span>
+              </div>
+              <div class="shop-hour-row">
+                <span class="hour-day" data-en="Friday" data-bn="শুক্রবার">Friday</span>
+                <span class="hour-time" data-en="3:00 PM – 9:00 PM" data-bn="বিকাল ৩:০০ – রাত ৯:০০">3:00 PM – 9:00
+                  PM</span>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="tel:+8801948484161" class="btn btn-leaf flex-grow-1 text-center">
+                <i class="bi bi-telephone-fill me-1"></i>+8801948484161
+              </a>
+              <a href="tel:01580314701" class="btn btn-leaf flex-grow-1 text-center">
+                <i class="bi bi-telephone-fill me-1"></i>+015-8031-4701
+              </a>
+              <a href="https://maps.app.goo.gl/ijUZBYbaQxpvT5YX9" rel="noopener noreferrer"
+                class="btn btn-glass flex-grow-1 text-center">
+                <i class="bi bi-compass me-1"></i>Directions
+              </a>
+            </div>
+          </div>
+
+        </div>
+        <div class="col-lg-7">
+          <div class="map-frame-wrapper">
+            <iframe title="Ahsan IT Live Map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3652.912128333555!2d90.4049335!3d23.7148318!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b9cb6f724129%3A0xaf3b59429f6cebb4!2sAhsan%20IT!5e0!3m2!1sen!2sbd!4v1798227800906!5m2!1sen!2sbd"
+              loading="lazy" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. HIGH-UTILITY BUSINESS FOOTER
+       ======================================================================== -->
+  <footer class="pro-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-success-subtle">
+        <!-- Col 1: Brand & Offline PWA Status -->
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="h5 fw-bold text-white mb-0">
+              <img src="images/favicon.webp?v=4" alt="Ahsan IT" width="100"
+                style="background-color: #ffffff; border-radius: 10px; padding: 4px 8px;" />
+            </span>
+          </div>
+          <p class="small text-white-50 mb-3"
+            data-en="Ahsan IT — Color print, NID & online services, press orders, stationery, and software solutions in Nayabazar, Dhaka."
+            data-bn="আহসান আইটি ও আহসান আইটি লিমিটেড — নয়াবাজার, ঢাকায় ডিজিটাল প্রিন্ট, NID ও অনলাইন সেবা, প্রেস অর্ডার, স্টেশনারি ও সফটওয়্যার সলিউশন।">
+            Ahsan IT — Color print, NID &amp; online services, press orders, stationery, and
+            software solutions in Nayabazar, Dhaka.
+          </p>
+
+          <button type="button"
+            class="btn btn-leaf btn-sm py-1 px-3 d-inline-flex align-items-center gap-2 install-app-trigger footer-install-btn"
+            id="footerInstallPwaBtn" aria-label="Install App">
+            <img src="images/app.png?v=5" alt="Install Ahsan IT App" width="22" height="22" loading="lazy"
+              decoding="async" onerror="this.style.display='none';" />
+            <span class="small fw-semibold" data-en="Install App" data-bn="অ্যাপ ইনস্টল">Install App</span>
+          </button>
+
+          <div class="pwa-status-pill mb-3" id="pwaStatusIndicator">
+            <i class="bi bi-wifi-off"></i>
+            <span data-en="Offline Catalog Ready (PWA)" data-bn="অফলাইনেও ক্যাটালগ সচল (PWA)">Offline Catalog Ready
+              (PWA)</span>
+          </div>
+
+          <div class="small text-white-50">
+            <span class="badge bg-success bg-opacity-25 text-light border border-success-subtle me-1"
+              data-en="Software Solutions" data-bn="সফটওয়্যার সলিউশন">Software Solutions</span>
+            <span data-en="Coming Soon" data-bn="শীঘ্রই আসছে">Coming Soon</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Section Jump Links -->
+        <div class="col-6 col-lg-2">
+          <h4 class="h6 fw-bold text-white mb-3" data-en="Rate Cards" data-bn="মূল্যতালিকা">Rate Cards</h4>
+          <ul class="list-unstyled mb-0">
+            <li><a href="#student-zone" class="footer-link" data-en="Student Offers" data-bn="স্টুডেন্ট অফার">Student
+                Offers</a></li>
+            <li><a href="#print-lamination" class="footer-link" data-en="Print & Photo" data-bn="প্রিন্ট ও ছবি">Print
+                &amp; Photo</a></li>
+            <li><a href="#photo-frames" class="footer-link" data-en="Photo Frames" data-bn="ফ্রেমের ছবি">Photo
+                Frames</a></li>
+            <li><a href="#online-services" class="footer-link" data-en="Online & NID" data-bn="অনলাইন ও NID">Online
+                &amp; NID</a></li>
+            <li><a href="#press-orders" class="footer-link" data-en="Press Orders" data-bn="প্রেস অর্ডার">Press
+                Orders</a></li>
+            <li><a href="#stationery-products" class="footer-link" data-en="Stationery"
+                data-bn="স্টেশনারি">Stationery</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Delivery & Order Policy -->
+        <div class="col-6 col-lg-3">
+          <h4 class="h6 fw-bold text-white mb-3" data-en="Customer Guidelines" data-bn="গ্রাহক নির্দেশিকা">Customer
+            Guidelines</h4>
+          <ul class="list-unstyled small text-white-50 mb-0">
+            <li class="mb-2">
+              <i class="bi bi-check2-circle text-success me-1"></i>
+              <span data-en="Student ID for ৳2 copy; Color print 1-side only"
+                data-bn="৳২ কপিতে স্টুডেন্ট আইডি; কালার প্রিন্ট ১-সাইড">Student ID for ৳2 copy; Color print 1-side
+                only</span>
+            </li>
+            <li class="mb-2">
+              <i class="bi bi-check2-circle text-success me-1"></i>
+              <span data-en="50% advance for press orders; same-day nearby delivery"
+                data-bn="প্রেস অর্ডারে ৫০% অগ্রিম; একই দিনে কাছাকাছি ডেলিভারি">50% advance for press orders; same-day
+                nearby delivery</span>
+            </li>
+            <li>
+              <i class="bi bi-check2-circle text-success me-1"></i>
+              <span data-en="Cash & bKash accepted (charges separate)"
+                data-bn="নগদ ও বিকাশ গ্রহণযোগ্য (চার্জ আলাদা)">Cash &amp; bKash accepted (charges separate)</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Direct Hotline & Location -->
+        <div class="col-lg-3">
+          <div class="footer-contact-card">
+            <a href="tel:+8801948484161" class="footer-contact-row">
+              <span class="contact-icon-badge"><i class="bi bi-telephone-fill"></i></span>
+              <span class="contact-meta">
+                <small class="contact-label" data-en="Hotline" data-bn="হটলাইন">Hotline</small>
+                <strong class="contact-value">019-4848-4161</strong>
+              </span>
+              <i class="bi bi-arrow-up-right contact-arrow"></i>
+            </a>
+
+            <a href="tel:+8801580314701" class="footer-contact-row">
+              <span class="contact-icon-badge"><i class="bi bi-telephone-fill"></i></span>
+              <span class="contact-meta">
+                <small class="contact-label" data-en="Support" data-bn="সাপোর্ট">Support</small>
+                <strong class="contact-value">015-8031-4701</strong>
+              </span>
+              <i class="bi bi-arrow-up-right contact-arrow"></i>
+            </a>
+
+            <a href="mailto:ahanitltd@gmail.com" class="footer-contact-row">
+              <span class="contact-icon-badge"><i class="bi bi-envelope-fill"></i></span>
+              <span class="contact-meta">
+                <small class="contact-label" data-en="Email" data-bn="ইমেইল">Email</small>
+                <strong class="contact-value text-break">ahanitltd@gmail.com</strong>
+              </span>
+              <i class="bi bi-arrow-up-right contact-arrow"></i>
+            </a>
+
+            <a href="https://ahsanit.net" rel="noopener noreferrer" class="footer-contact-row">
+              <span class="contact-icon-badge"><i class="bi bi-globe2"></i></span>
+              <span class="contact-meta">
+                <small class="contact-label" data-en="Website" data-bn="ওয়েবসাইট">Website</small>
+                <strong class="contact-value">ahsanit.net</strong>
+              </span>
+              <i class="bi bi-arrow-up-right contact-arrow"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+      <div
+        class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 small text-white-50 gap-2">
+        <div>
+          &copy; 2026 <strong class="text-white">Ahsan IT</strong>. All Rights Reserved.
+        </div>
+        <div data-en="Transparent Pricing • Software Solutions & Offline Access"
+          data-bn="স্বচ্ছ মূল্যতালিকা • সফটওয়্যার সলিউশন ও অফলাইন সুবিধা">
+          Transparent Pricing &bull; Software Solutions &amp; Offline Access
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       10. FULL-RESOLUTION IMAGE & QR LIGHTBOX MODAL
+       ======================================================================== -->
+  <div class="modal fade lightbox-modal" id="imageLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-2 d-flex align-items-start justify-content-between">
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="lightboxTitle">
+              Sample Preview
+            </h5>
+            <span class="badge rounded-pill mt-1" style="background: var(--leaf-primary); font-size: 0.9rem"
+              id="lightboxPrice">৳0</span>
+          </div>
+          <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="lightbox-img-container">
+          <img id="lightboxImg" src="" alt="High Resolution Sample Preview" />
+        </div>
+
+        <div class="modal-footer border-0 pt-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <a href="https://wa.me/message/PUD3Z3UETFYLD1?src=qr" rel="noopener noreferrer" class="wa-lightbox-btn"
+            id="lightboxWhatsAppLink">
+            <i class="bi bi-whatsapp"></i>
+            <span data-en="Contact on WhatsApp" data-bn="হোয়াটসঅ্যাপে যোগাযোগ করুন">Contact on WhatsApp</span>
+          </a>
+          <button type="button" class="btn btn-leaf btn-sm ms-auto" data-bs-dismiss="modal" data-en="Close Preview"
+            data-bn="বন্ধ করুন">
+            Close Preview
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

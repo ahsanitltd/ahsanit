@@ -1,0 +1,46 @@
+{
+    "name": "Ahsan IT — Digital Print & Online Studio",
+    "short_name": "Ahsan IT",
+    "id": "./",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#f3f7f4",
+    "theme_color": "#1b4332",
+    "icons": [
+        {
+            "src": "./images/app-192.webp?v=11",
+            "sizes": "192x192",
+            "type": "image/webp",
+            "purpose": "any"
+        },
+        {
+            "src": "./images/app-512.webp?v=11",
+            "sizes": "512x512",
+            "type": "image/webp",
+            "purpose": "any"
+        },
+        {
+            "src": "./images/app-maskable-512.webp?v=11",
+            "sizes": "512x512",
+            "type": "image/webp",
+            "purpose": "maskable"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "./images/app.png?v=11",
+            "sizes": "1536x1024",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Ahsan IT Desktop Studio & Print Hub"
+        },
+        {
+            "src": "./images/screenshot-mobile.webp?v=11",
+            "sizes": "540x960",
+            "type": "image/webp",
+            "label": "Ahsan IT Mobile Catalog & QR"
+        }
+    ]
+}

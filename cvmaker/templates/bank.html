@@ -1,0 +1,239 @@
+<style>
+    .bank-cv {
+        --cv-primary: var(--leaf-primary, #1b4332);
+        --cv-accent: var(--leaf-mid, #2d6a4f);
+        --cv-tint: var(--leaf-mint, #edf6ef);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #111827;
+        padding: 11mm 13mm;
+        font-size: 9.4pt;
+        line-height: 1.4;
+    }
+
+    .bank-top {
+        display: flex;
+        gap: 13px;
+        border-bottom: 2px solid var(--cv-primary);
+        padding-bottom: 9px;
+        margin-bottom: 10px;
+    }
+
+    .bank-photo {
+        width: 84px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        flex-shrink: 0;
+    }
+
+    .bank-name {
+        font-size: 16pt;
+        font-weight: 800;
+        color: var(--cv-primary);
+        margin: 0 0 3px;
+    }
+
+    .bank-meta {
+        font-size: 8.6pt;
+        color: #374151;
+    }
+
+    .bank-sec {
+        margin-top: 9px;
+    }
+
+    .bank-sec-title {
+        font-size: 9.2pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--cv-primary);
+        background: var(--cv-tint);
+        border-left: 3px solid var(--cv-accent);
+        padding: 2px 7px;
+        margin-bottom: 5px;
+    }
+
+    .cv-exp-item {
+        margin-bottom: 6px;
+    }
+
+    .cv-exp-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 9pt;
+    }
+
+    .cv-exp-org {
+        font-size: 8.5pt;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .cv-exp-meta,
+    .cv-exp-duties,
+    .cv-line {
+        font-size: 8.4pt;
+        color: #374151;
+        margin-bottom: 2px;
+    }
+
+    .bank-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.2pt;
+    }
+
+    .bank-table th,
+    .bank-table td {
+        border: 1px solid #cbd5e1;
+        padding: 3px 5px;
+        text-align: left;
+    }
+
+    .bank-table th {
+        background: var(--cv-tint);
+        color: var(--cv-primary);
+    }
+
+    .bank-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 14px;
+        font-size: 8.6pt;
+    }
+
+    .bank-sign {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 22px;
+        font-size: 8.8pt;
+    }
+</style>
+
+<div class="bank-cv">
+    <div class="bank-top">
+        <img class="bank-photo" src="{{photo_src}}" alt="Applicant Photo" />
+        <div>
+            <h1 class="bank-name">{{full_name}}</h1>
+            <div class="bank-meta">
+                <div><strong>Address:</strong> {{address}}</div>
+                <div><strong>Mobile:</strong> {{mobile}} | <strong>Email:</strong> {{email}}</div>
+                {{#if linkedin}}<div><strong>LinkedIn:</strong> {{linkedin}}</div>{{/if}}
+                {{#if github}}<div><strong>GitHub:</strong> {{github}}</div>{{/if}}
+            </div>
+        </div>
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Career Objective</div>
+        <p class="mb-0">{{objective}}</p>
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Career Summary</div>
+        <p class="mb-0">{{summary}}</p>
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Employment History (Total: {{total_exp}})</div>
+        {{experience_rows}}
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Academic Qualification</div>
+        <table class="bank-table">
+            <thead>
+                <tr>
+                    <th>Exam</th>
+                    <th>Major</th>
+                    <th>Institute</th>
+                    <th>Result</th>
+                    <th>Year</th>
+                    <th>Duration</th>
+                    <th>Achievement</th>
+                </tr>
+            </thead>
+            <tbody>{{education_rows}}</tbody>
+        </table>
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Training Summary</div>
+        <table class="bank-table">
+            <thead>
+                <tr>
+                    <th>Course Title</th>
+                    <th>Topic</th>
+                    <th>Institute</th>
+                    <th>Location</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>{{training_rows}}</tbody>
+        </table>
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Career & Application Information</div>
+        <div class="bank-grid-2">
+            <div><strong>Looking For:</strong> {{looking_for}}</div>
+            <div><strong>Available For:</strong> {{job_type}}</div>
+            <div><strong>Preferred Category:</strong> {{preferred_category}}</div>
+            <div><strong>Preferred District:</strong> {{preferred_district}}</div>
+            <div style="grid-column: 1 / -1;"><strong>Preferred Organizations:</strong> {{preferred_orgs}}</div>
+        </div>
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Skills & Core Competencies</div>
+        <div class="bank-grid-2 mb-1">
+            <div><strong>Languages/Frameworks:</strong> {{skills_lang}}</div>
+            <div><strong>Database/Caching:</strong> {{skills_db}}</div>
+        </div>
+        {{competencies_rows}}
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Extra-Curricular Activities</div>
+        {{extracurricular_rows}}
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Language Proficiency</div>
+        <table class="bank-table">
+            <thead>
+                <tr>
+                    <th>Language</th>
+                    <th>Reading</th>
+                    <th>Writing</th>
+                    <th>Speaking</th>
+                </tr>
+            </thead>
+            <tbody>{{language_rows}}</tbody>
+        </table>
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Personal Details</div>
+        <div class="bank-grid-2">
+            <div><strong>Father's Name:</strong> {{father_name}}</div>
+            <div><strong>Mother's Name:</strong> {{mother_name}}</div>
+            <div><strong>Date of Birth:</strong> {{dob}}</div>
+            <div><strong>Gender:</strong> {{gender}}</div>
+            <div><strong>Marital Status:</strong> {{marital_status}}</div>
+            <div><strong>Nationality:</strong> {{nationality}}</div>
+            <div><strong>Religion:</strong> {{religion}}</div>
+            <div><strong>Permanent Location:</strong> {{permanent_addr}}</div>
+        </div>
+    </div>
+
+    <div class="bank-sec">
+        <div class="bank-sec-title">Declaration & Signature</div>
+        <p class="mb-0">{{declaration}}</p>
+        <div class="bank-sign">
+            <span><strong>Date:</strong> {{cv_date}}</span>
+            <span><strong>{{signature_label}}</strong></span>
+        </div>
+    </div>
+</div>

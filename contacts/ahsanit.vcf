@@ -1,0 +1,17 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Ahmed;Ahsan;;Eng.;
+FN:Ahsan Ahmed — Ahsan IT
+NICKNAME:Ahsan IT
+ORG:Ahsan IT
+TITLE:Founder & Chief Software Engineer
+TEL;TYPE=WORK,VOICE:+8801580314701
+TEL;TYPE=CELL,VOICE,MSG:+8801948484161
+EMAIL;TYPE=PREF,INTERNET:ahsanitltd@gmail.com
+URL;TYPE=WORK:https://www.ahsanit.net
+URL;TYPE=HOME:https://ahsanitltd.com
+ADR;TYPE=WORK;CHARSET=UTF-8:;;Bagdasa Lane, Nayabazar;Dhaka;Dhaka Division;1100;Bangladesh
+LABEL;TYPE=WORK;CHARSET=UTF-8:Ahsan IT\nBagdasa Lane, Nayabazar, Dhaka-1100, Bangladesh
+NOTE;CHARSET=UTF-8:Hours: Daily 9:00 AM - 9:00 PM. Services: Print, Photo & Lamination, NID/Online Desk, Web & Laravel Development (API, bKash/Nagad/SSLCommerz). WhatsApp: https://wa.me/8801948484161 | Software: https://www.ahsanit.net/software
+REV:20261230T000000Z
+END:VCARD

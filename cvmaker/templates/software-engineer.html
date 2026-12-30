@@ -1,0 +1,205 @@
+<style>
+    .eng-cv {
+        --cv-primary: var(--leaf-primary, #1b4332);
+        --cv-accent: var(--leaf-mid, #2d6a4f);
+        --cv-tint: var(--leaf-mint, #edf6ef);
+        font-family: 'Segoe UI', Inter, Arial, sans-serif;
+        color: #0f172a;
+        padding: 11mm 13mm;
+        font-size: 9.2pt;
+        line-height: 1.42;
+    }
+
+    .eng-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+        border-bottom: 2.5px solid var(--cv-primary);
+        padding-bottom: 9px;
+        margin-bottom: 10px;
+    }
+
+    .eng-name {
+        font-size: 18pt;
+        font-weight: 800;
+        color: var(--cv-primary);
+        margin: 0;
+        letter-spacing: 0.4px;
+    }
+
+    .eng-role {
+        font-size: 10pt;
+        font-weight: 700;
+        color: var(--cv-accent);
+        text-transform: uppercase;
+        margin-top: 2px;
+    }
+
+    .eng-focus {
+        font-size: 8.3pt;
+        color: #475569;
+        margin-top: 3px;
+    }
+
+    .eng-contact {
+        font-size: 8.3pt;
+        color: #334155;
+        margin-top: 5px;
+    }
+
+    .eng-photo {
+        width: 78px;
+        height: 92px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1.5px solid #cbd5e1;
+        flex-shrink: 0;
+    }
+
+    .eng-sec {
+        margin-top: 10px;
+    }
+
+    .eng-sec-title {
+        font-size: 9.2pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--cv-primary);
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 2px;
+        margin-bottom: 6px;
+    }
+
+    .eng-matrix {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 12px;
+        font-size: 8.4pt;
+    }
+
+    .eng-box {
+        background: var(--cv-tint);
+        border-left: 3px solid var(--cv-accent);
+        padding: 5px 8px;
+        border-radius: 4px;
+    }
+
+    .eng-box strong {
+        color: var(--cv-primary);
+        display: block;
+        margin-bottom: 1px;
+    }
+
+    .cv-exp-item {
+        margin-bottom: 7px;
+    }
+
+    .cv-exp-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 9pt;
+    }
+
+    .cv-exp-org {
+        font-size: 8.5pt;
+        font-weight: 700;
+        color: var(--cv-accent);
+    }
+
+    .cv-exp-meta,
+    .cv-exp-duties,
+    .cv-line {
+        font-size: 8.3pt;
+        color: #334155;
+    }
+
+    .eng-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.2pt;
+    }
+
+    .eng-table th,
+    .eng-table td {
+        border: 1px solid #cbd5e1;
+        padding: 3px 6px;
+        text-align: left;
+    }
+
+    .eng-table th {
+        background: var(--cv-tint);
+        color: var(--cv-primary);
+    }
+</style>
+
+<div class="eng-cv">
+    <div class="eng-top">
+        <div>
+            <h1 class="eng-name">{{full_name}}</h1>
+            <div class="eng-role">{{looking_for}} — {{preferred_category}}</div>
+            <div class="eng-focus">{{preferred_orgs}}</div>
+            <div class="eng-contact">
+                <strong>{{address}}</strong> | {{email}} | {{mobile}}
+                {{#if linkedin}} | {{linkedin}}{{/if}}
+                {{#if github}} | {{github}}{{/if}}
+            </div>
+        </div>
+        <img class="eng-photo" src="{{photo_src}}" alt="Engineer Photo" />
+    </div>
+
+    <div class="eng-sec">
+        <div class="eng-sec-title">Career Summary</div>
+        <p class="mb-0">{{summary}}</p>
+    </div>
+
+    <div class="eng-sec">
+        <div class="eng-sec-title">Technical Mastery & Core Domains</div>
+        <div class="eng-matrix">
+            <div class="eng-box"><strong>Languages & Frameworks</strong>{{skills_lang}}</div>
+            <div class="eng-box"><strong>Databases & Caching</strong>{{skills_db}}</div>
+            <div class="eng-box" style="grid-column: 1 / -1;"><strong>Architecture &
+                    Engineering</strong>{{competencies_rows}}</div>
+        </div>
+    </div>
+
+    <div class="eng-sec">
+        <div class="eng-sec-title">Professional Experience ({{total_exp}})</div>
+        {{experience_rows}}
+    </div>
+
+    <div class="eng-sec">
+        <div class="eng-sec-title">Education</div>
+        <table class="eng-table">
+            <thead>
+                <tr>
+                    <th>Degree</th>
+                    <th>Major</th>
+                    <th>Institute</th>
+                    <th>Result</th>
+                    <th>Year</th>
+                    <th>Duration</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>{{education_rows}}</tbody>
+        </table>
+    </div>
+
+    <div class="eng-sec">
+        <div class="eng-sec-title">Certifications & Training</div>
+        <table class="eng-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Topic</th>
+                    <th>Institute</th>
+                    <th>Location</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>{{training_rows}}</tbody>
+        </table>
+    </div>
+</div>

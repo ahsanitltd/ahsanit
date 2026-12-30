@@ -1,0 +1,253 @@
+<style>
+    .tch-cv {
+        --cv-primary: var(--leaf-primary, #1b4332);
+        --cv-accent: var(--leaf-mid, #2d6a4f);
+        --cv-tint: var(--leaf-mint, #edf6ef);
+        font-family: 'Noto Sans Bengali', 'Segoe UI', Arial, sans-serif;
+        color: #0f172a;
+        padding: 11mm 13mm;
+        font-size: 9.2pt;
+        line-height: 1.48;
+    }
+
+    .tch-letter-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+        border-bottom: 2px solid var(--cv-primary);
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+    }
+
+    .tch-to {
+        font-size: 9pt;
+        line-height: 1.45;
+    }
+
+    .tch-to strong {
+        color: var(--cv-primary);
+    }
+
+    .tch-photo {
+        width: 78px;
+        height: 94px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        flex-shrink: 0;
+    }
+
+    .tch-subject {
+        background: var(--cv-tint);
+        border-left: 3.5px solid var(--cv-accent);
+        padding: 5px 9px;
+        font-weight: 700;
+        color: var(--cv-primary);
+        margin: 8px 0;
+        font-size: 9.4pt;
+    }
+
+    .tch-sec {
+        margin-top: 10px;
+    }
+
+    .tch-sec-title {
+        font-size: 9.2pt;
+        font-weight: 800;
+        color: var(--cv-primary);
+        background: var(--cv-tint);
+        border-left: 3px solid var(--cv-accent);
+        padding: 2px 8px;
+        margin-bottom: 6px;
+    }
+
+    .tch-info-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.8pt;
+    }
+
+    .tch-info-table td {
+        padding: 3px 6px;
+        border-bottom: 1px dashed #cbd5e1;
+        vertical-align: top;
+    }
+
+    .tch-info-table td:first-child {
+        width: 34%;
+        font-weight: 700;
+        color: var(--cv-primary);
+    }
+
+    .tch-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.2pt;
+    }
+
+    .tch-table th,
+    .tch-table td {
+        border: 1px solid #cbd5e1;
+        padding: 3.5px 6px;
+        text-align: left;
+    }
+
+    .tch-table th {
+        background: var(--cv-tint);
+        color: var(--cv-primary);
+    }
+
+    .tch-cv .cv-exp-item {
+        margin-bottom: 6px;
+    }
+
+    .tch-cv .cv-exp-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 8.9pt;
+    }
+
+    .tch-cv .cv-exp-org {
+        font-size: 8.4pt;
+        font-weight: 700;
+        color: var(--cv-accent);
+    }
+
+    .tch-cv .cv-exp-meta,
+    .tch-cv .cv-exp-duties,
+    .tch-cv .cv-line {
+        font-size: 8.3pt;
+        color: #334155;
+    }
+
+    .tch-sign-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 22px;
+        font-size: 8.9pt;
+    }
+</style>
+
+<div class="tch-cv">
+    <div class="tch-letter-top">
+        <div class="tch-to">
+            <div><strong>তারিখ:</strong> {{cv_date}}</div>
+            <div class="mt-1">
+                <strong>বরাবর,</strong><br />
+                অধ্যক্ষ / কর্তৃপক্ষ<br />
+                {{preferred_orgs}}<br />
+                {{preferred_district}}
+            </div>
+        </div>
+        <img class="tch-photo" src="{{photo_src}}" alt="Applicant Photo" />
+    </div>
+
+    <div class="tch-subject">
+        বিষয়: "{{looking_for}} — {{preferred_category}}" পদে নিয়োগের জন্য আবেদন ও জীবনবৃত্তান্ত।
+    </div>
+
+    <p class="mb-2">{{objective}}</p>
+
+    <div class="tch-sec">
+        <div class="tch-sec-title">০১। প্রার্থী পরিচিতি ও ব্যক্তিগত তথ্য</div>
+        <table class="tch-info-table">
+            <tr>
+                <td>নাম (Full Name)</td>
+                <td>{{full_name}}</td>
+            </tr>
+            <tr>
+                <td>পিতার নাম</td>
+                <td>{{father_name}}</td>
+            </tr>
+            <tr>
+                <td>মাতার নাম</td>
+                <td>{{mother_name}}</td>
+            </tr>
+            <tr>
+                <td>বর্তমান ঠিকানা</td>
+                <td>{{address}}</td>
+            </tr>
+            <tr>
+                <td>স্থায়ী ঠিকানা</td>
+                <td>{{permanent_addr}}</td>
+            </tr>
+            <tr>
+                <td>জন্ম তারিখ</td>
+                <td>{{dob}}</td>
+            </tr>
+            <tr>
+                <td>বৈবাহিক অবস্থা</td>
+                <td>{{marital_status}}</td>
+            </tr>
+            <tr>
+                <td>জাতীয়তা ও ধর্ম/লিঙ্গ</td>
+                <td>{{nationality}} | {{religion}} | {{gender}}</td>
+            </tr>
+            <tr>
+                <td>মোবাইল ও ই-মেইল</td>
+                <td>{{mobile}} | {{email}}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="tch-sec">
+        <div class="tch-sec-title">০২। শিক্ষাগত যোগ্যতা (Academic Qualifications)</div>
+        <table class="tch-table">
+            <thead>
+                <tr>
+                    <th>Exam</th>
+                    <th>Major</th>
+                    <th>Institute</th>
+                    <th>Result</th>
+                    <th>Year</th>
+                    <th>Duration</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>{{education_rows}}</tbody>
+        </table>
+    </div>
+
+    <div class="tch-sec">
+        <div class="tch-sec-title">০৩। বাস্তব কর্মঅভিজ্ঞতা (Total: {{total_exp}})</div>
+        {{experience_rows}}
+    </div>
+
+    <div class="tch-sec">
+        <div class="tch-sec-title">০৪। কারিগরি দক্ষতা ও ICT কম্পিটেন্সি</div>
+        <div class="mb-1"><strong>Languages/Frameworks:</strong> {{skills_lang}}</div>
+        <div class="mb-1"><strong>Database/Tools:</strong> {{skills_db}}</div>
+        {{competencies_rows}}
+    </div>
+
+    <div class="tch-sec">
+        <div class="tch-sec-title">০৫। প্রশিক্ষণ ও সনদপত্র (Training Summary)</div>
+        <table class="tch-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Topic</th>
+                    <th>Institute</th>
+                    <th>Location</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>{{training_rows}}</tbody>
+        </table>
+    </div>
+
+    <div class="tch-sec">
+        <div class="tch-sec-title">০৬। অঙ্গীকারনামা</div>
+        <p class="mb-0">{{declaration}}</p>
+        <div class="tch-sign-row">
+            <div>
+                <strong>বিনীত নিবেদক,</strong><br />
+                {{full_name}}<br />
+                মোবাইল: {{mobile}}
+            </div>
+            <div><strong>{{signature_label}}</strong></div>
+        </div>
+    </div>
+</div>

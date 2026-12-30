@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahsan IT - Photo Studio Pro (Complete Offline)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <style id="dynamicPageStyle">
+    @page {
+      size: 210mm 297mm;
+      margin: 0;
+    }
+  </style>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background: #eef2f6;
+    }
+
+    .print-canvas {
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+      position: relative;
+      box-sizing: border-box;
+      overflow: hidden;
+      display: block;
+    }
+
+    .photo-item {
+      box-sizing: border-box;
+      background: #fff;
+      overflow: hidden;
+      position: absolute;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .photo-item:active {
+      cursor: grabbing;
+    }
+
+    .photo-item.empty-slot {
+      border: 0.35mm dashed #cbd5e1 !important;
+      background: #f8fafc !important;
+    }
+
+    .photo-item.skipped {
+      background: #f1f5f9 !important;
+      border: 0.35mm dashed #94a3b8 !important;
+    }
+
+    .photo-item.selected {
+      outline: 2.5px solid #4f46e5;
+      outline-offset: -2.5px;
+      z-index: 5;
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: center center;
+      pointer-events: none;
+    }
+
+    .slot-badge {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
+      font-size: 8px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #floatingAdjustPanel {
+      position: fixed;
+      top: 75px;
+      right: 18px;
+      width: 345px;
+      z-index: 1050;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.25);
+      display: none;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    #floatingHeader {
+      cursor: move;
+    }
+
+    #printStage {
+      display: none;
+    }
+
+    @media print {
+
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: hidden !important;
+      }
+
+      #appShell,
+      #floatingAdjustPanel,
+      #sizeInfoBox,
+      .slot-badge {
+        display: none !important;
+      }
+
+      .photo-item.selected {
+        outline: none !important;
+      }
+
+      .photo-item[data-empty="1"],
+      .photo-item.skipped {
+        border: none !important;
+        border-color: transparent !important;
+        background: #ffffff !important;
+        outline: none !important;
+        box-shadow: none !important;
+      }
+
+      #printStage {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #printCanvasClone {
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="p-3 md:p-4">
+  <div id="appShell" class="max-w-7xl mx-auto">
+    <header
+      class="studio-top-header mb-4 mac-navbar p-3.5 rounded-2xl shadow-md mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-white text-indigo-900 p-2 rounded-xl">
+          <img src="../images/favicon.webp?v=7" alt="Ahsan IT"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('d-none');"
+            class="studio-logo-img">
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold leading-tight">Photo Studio Pro</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs bg-white/15 px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 bg-emerald-400 rounded-full"></span>
+        <!-- Always-visible non-printing Size Info Box (mm, inch, ft) -->
+        <div id="sizeInfoBox" class="mt-0 px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+          <div><span class="font-bold">Image Size:</span> <span id="imageSizeReadout">-</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left Controls -->
+      <div class="lg:col-span-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col gap-3 h-fit">
+        <div>
+          <input type="file" id="imageInput" accept="image/*" multiple class="hidden">
+          <label for="imageInput"
+            class="w-full border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-indigo-50/40 rounded-xl p-2.5 text-center cursor-pointer block">
+            <i class="fa-solid fa-cloud-arrow-up text-lg text-indigo-500"></i>
+            <p class="text-xs font-semibold text-slate-700">ছবি আপলোড (Selected Target-এ বসবে)</p>
+            <p class="text-[10px] text-slate-400" id="poolCount">0 images loaded</p>
+          </label>
+          <div class="flex gap-1.5 mt-2">
+            <button type="button" id="btnOpenAdjust"
+              class="btn btn-primary bg-indigo-600 btn-sm flex-1 rounded-xl font-semibold" disabled>
+              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Retouch
+            </button>
+            <button type="button" id="btnUndoAll" class="btn btn-outline-secondary btn-sm rounded-xl"
+              title="Restore Original">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+            <button type="button" id="btnClearSheet" class="btn btn-outline-danger btn-sm rounded-xl"
+              title="Clear All Slots">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Target Selection -->
+        <div class="bg-slate-50 p-3 rounded-xl border space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Row / Col / Multi-Select</span>
+            <span class="text-[11px] font-bold text-indigo-600" id="targetBadge">All</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] font-semibold text-slate-600">Row</label>
+              <select id="selRow" class="form-select form-select-sm rounded-lg"></select>
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-slate-600">Column</label>
+              <select id="selCol" class="form-select form-select-sm rounded-lg"></select>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" id="btnApplyImgTarget"
+              class="btn btn-sm btn-outline-primary flex-1 text-[11px] rounded-lg">Fill Target</button>
+            <button type="button" id="btnClearSelect" class="btn btn-sm btn-outline-dark text-[11px] rounded-lg">Clear
+              Sel</button>
+            <button type="button" id="btnSkipTarget"
+              class="btn btn-sm btn-outline-secondary text-[11px] rounded-lg">Blank</button>
+          </div>
+          <label class="flex items-center gap-1.5 text-[10px] text-slate-600 cursor-pointer pt-0.5">
+            <input type="checkbox" id="lockTargetOnUpload" class="form-check-input m-0" checked>
+            <span>Upload করলেও Target/Row/Col লক থাকবে (All Sheet ওভাররাইট হবে না)</span>
+          </label>
+        </div>
+
+        <!-- Layout Mode -->
+        <div class="bg-indigo-50/50 p-3 rounded-xl border border-indigo-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-800">Layout Mode</label>
+            <select id="layoutMode" class="form-select form-select-sm w-36 rounded-lg text-xs">
+              <option value="grid" selected>Single Size Grid</option>
+              <option value="combo">Mixed Size Combo</option>
+            </select>
+          </div>
+
+          <div id="gridControls" class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="orientation" class="form-select form-select-sm rounded-lg">
+                <option value="portrait" selected>A4 Portrait</option>
+                <option value="landscape">A4 Landscape</option>
+              </select>
+              <select id="photoType" class="form-select form-select-sm rounded-lg">
+                <option value="bd_passport" selected>BD Passport (45×55mm)</option>
+                <option value="passport">Passport (40×50mm)</option>
+                <option value="stamp">Stamp (20×25mm)</option>
+                <option value="3r">3R (89×127mm)</option>
+                <option value="4r">4R (102×152mm)</option>
+                <option value="5r">5R (127×178mm)</option>
+                <option value="size64">64×64mm</option>
+                <option value="a4full">Full A4 (1 Photo)</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div id="customSizeBox" class="hidden grid-cols-2 gap-2">
+              <input type="number" id="customW" value="25.4" step="0.1" min="10" class="form-control form-control-sm"
+                placeholder="W (mm)">
+              <input type="number" id="customH" value="38.1" step="0.1" min="10" class="form-control form-control-sm"
+                placeholder="H (mm)">
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="text-[10px]">Qty</label>
+                <input type="number" id="photoQty" value="16" min="1"
+                  class="form-control form-control-sm text-center font-bold">
+              </div>
+              <div>
+                <label class="text-[10px]">Swap W×H</label>
+                <div class="pt-1"><input type="checkbox" id="swapPhotoBox" class="form-check-input"></div>
+              </div>
+              <div>
+                <label class="text-[10px]">Border</label>
+                <select id="photoBorder" class="form-select form-select-sm">
+                  <option value="black" selected>Black</option>
+                  <option value="gray">Gray</option>
+                  <option value="none">None</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="comboControls" class="hidden space-y-2">
+            <div id="comboRows" class="space-y-1.5"></div>
+            <div class="flex gap-1.5">
+              <button type="button" id="btnAddCombo"
+                class="btn btn-sm btn-outline-primary flex-1 text-[11px] rounded-lg">+ Add Row</button>
+              <button type="button" id="btnPresetCombo"
+                class="btn btn-sm btn-outline-dark text-[11px] rounded-lg">3P+4S</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spacing & Export Options -->
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="text-[10px] font-semibold">Margin (mm)</label>
+            <input type="number" id="pageMargin" value="3" min="0" max="25"
+              class="form-control form-control-sm text-center">
+          </div>
+          <div>
+            <label class="text-[10px] font-semibold">Gap (mm)</label>
+            <input type="number" id="photoGap" value="5" min="0" max="15"
+              class="form-control form-control-sm text-center">
+          </div>
+          <div>
+            <label class="text-[10px] font-semibold">DPI</label>
+            <select id="exportDpi" class="form-select form-select-sm">
+              <option value="300" selected>300 DPI</option>
+              <option value="600">600 DPI (Max)</option>
+            </select>
+          </div>
+        </div>
+
+        <label
+          class="flex items-center gap-2 text-xs text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded-lg border cursor-pointer">
+          <input type="checkbox" id="enableCutLines" class="form-check-input m-0" checked>
+          <span><strong>Cut Guides</strong> (ছবির মাঝে ও Row-এর নিচে সোজা দাগ)</span>
+        </label>
+
+        <label
+          class="flex items-center gap-2 text-xs text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded-lg border cursor-pointer">
+          <input type="checkbox" id="enableOuterButting" class="form-check-input m-0">
+          <span><strong>Outer Butting Guide</strong> (0.6mm dashed frame around photo)</span>
+        </label>
+
+        <div class="grid grid-cols-2 gap-2 pt-1 border-t">
+          <button type="button" id="btnPrint" class="btn btn-dark py-2 rounded-xl text-sm font-bold"><i
+              class="fa-solid fa-print mr-1"></i> Print</button>
+          <button type="button" id="btnDownloadPDF" class="btn btn-success py-2 rounded-xl text-sm font-bold"><i
+              class="fa-solid fa-file-pdf mr-1"></i> PDF</button>
+        </div>
+      </div>
+
+      <!-- Right Preview -->
+      <div class="lg:col-span-8 flex flex-col">
+        <div
+          class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800" id="previewTitle">A4 Preview (Narrow Margin)</h3>
+            <p class="text-[11px] text-slate-500" id="gridMeta">Click = single • Ctrl/Cmd+Click = multi-select • Drag
+              inside frame = pan</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button type="button" id="btnClearSkips" class="btn btn-sm btn-outline-secondary rounded-lg">Unblank
+              All</button>
+            <select id="previewScale" class="form-select form-select-sm w-20 rounded-lg">
+              <option value="0.5">50%</option>
+              <option value="0.65" selected>65%</option>
+              <option value="0.75">75%</option>
+              <option value="1">100%</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="greyPreviewBox"
+          class="bg-slate-200/80 border border-slate-300 rounded-2xl p-4 overflow-auto flex flex-col justify-between shadow-inner"
+          style="min-height: 620px;">
+          <div class="flex justify-start">
+            <div id="scaleWrapper"
+              style="transform: scale(0.65); transform-origin: top left; transition: transform 0.15s;">
+              <div id="printCanvas" class="print-canvas"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fresh DOM Stage for Clean Print -->
+  <div id="printStage"></div>
+
+  <!-- Floating Retouch Panel -->
+  <div id="floatingAdjustPanel">
+    <div id="floatingHeader"
+      class="bg-indigo-900 text-white px-4 py-2.5 rounded-t-2xl flex items-center justify-between">
+      <span class="text-xs font-bold"><i class="fa-solid fa-sliders mr-1"></i> Retouch (<span
+          id="modalTarget">All</span>)</span>
+      <button type="button" id="btnCloseAdjust" class="text-white/80 hover:text-white"><i
+          class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="p-3 space-y-2.5 text-xs">
+      <div class="bg-slate-50 p-2.5 rounded-xl border space-y-2">
+        <div class="flex items-center justify-between font-bold text-slate-700">
+          <span>Subject-Safe BG Matte</span>
+          <button type="button" id="btnApplyBgErase" class="btn btn-sm btn-dark py-0.5 px-2 text-[11px]">Apply</button>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 items-center">
+          <div><label class="text-[10px]">Tol: <span id="valTol">20</span></label><input type="range" id="rngTol"
+              min="4" max="55" value="20" class="w-full accent-indigo-600"></div>
+          <div><label class="text-[10px]">Feather: <span id="valFeather">2</span></label><input type="range"
+              id="rngFeather" min="0" max="8" value="2" class="w-full accent-indigo-600"></div>
+          <div><label class="text-[10px]">BG</label><input type="color" id="bgColorPick" value="#ffffff"
+              class="form-control form-control-color form-control-sm w-full p-0.5"></div>
+        </div>
+        <label class="flex items-center gap-1.5 text-[10px] text-slate-600">
+          <input type="checkbox" id="bgTransparent" class="form-check-input m-0"> Transparent cutout
+        </label>
+      </div>
+
+      <div class="bg-indigo-50/60 p-2.5 rounded-xl border border-indigo-100 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-700">Straighten: <span id="valStraight">0°</span></span>
+          <button type="button" id="btnAutoStraighten"
+            class="btn btn-sm btn-outline-primary py-0 px-2 text-[10px]">Auto</button>
+        </div>
+        <input type="range" id="rngStraight" min="-15" max="15" step="0.5" value="0" class="w-full accent-indigo-600">
+        <div class="flex gap-1">
+          <button type="button" id="btnRotL" class="btn btn-sm btn-outline-secondary flex-1">-90°</button>
+          <button type="button" id="btnRotR" class="btn btn-sm btn-outline-secondary flex-1">+90°</button>
+          <button type="button" id="btnFlipH" class="btn btn-sm btn-outline-secondary flex-1">Flip H</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div><label>Zoom: <span id="valZoom">100%</span></label><input type="range" id="rngZoom" min="70" max="260"
+            value="100" class="w-full accent-indigo-600"></div>
+        <div><label>Exposure: <span id="valExp">100%</span></label><input type="range" id="rngExp" min="60" max="150"
+            value="100" class="w-full accent-indigo-600"></div>
+        <div><label>Pan X: <span id="valX">0</span></label><input type="range" id="rngX" min="-50" max="50" value="0"
+            class="w-full accent-indigo-600"></div>
+        <div><label>Pan Y: <span id="valY">0</span></label><input type="range" id="rngY" min="-50" max="50" value="0"
+            class="w-full accent-indigo-600"></div>
+        <div><label>Bright: <span id="valBright">100%</span></label><input type="range" id="rngBright" min="50"
+            max="160" value="100" class="w-full accent-indigo-600"></div>
+        <div><label>Contrast: <span id="valContrast">100%</span></label><input type="range" id="rngContrast" min="50"
+            max="160" value="100" class="w-full accent-indigo-600"></div>
+        <div><label>Saturate: <span id="valSat">100%</span></label><input type="range" id="rngSat" min="0" max="200"
+            value="100" class="w-full accent-indigo-600"></div>
+        <div><label>Warmth: <span id="valWarm">0°</span></label><input type="range" id="rngWarm" min="-35" max="35"
+            value="0" class="w-full accent-indigo-600"></div>
+      </div>
+
+      <div class="flex gap-2 pt-2 border-t">
+        <button type="button" id="btnResetTarget" class="btn btn-sm btn-outline-danger flex-1">Reset</button>
+        <button type="button" id="btnDoneAdjust" class="btn btn-sm btn-primary bg-indigo-600 flex-1">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      // Block mousewheel scroll and accidental ArrowUp/ArrowDown on number inputs
+      $(document).on('keydown', 'input[type="number"]', function (e) {
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
+      });
+      document.addEventListener('wheel', function (e) {
+        const el = e.target;
+        if (el && el.matches && el.matches('input[type="number"]')) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, { passive: false, capture: true });
+      $(document).on('mouseenter mouseover', 'input[type="number"]', function (e) {
+        e.stopPropagation();
+      });
+
+      $(document).on('input change', 'input[type="number"]', function () {
+        const minAttr = $(this).attr('min');
+        const maxAttr = $(this).attr('max');
+        let val = parseFloat($(this).val());
+        if (isNaN(val)) return;
+        if (minAttr !== undefined && val < parseFloat(minAttr)) $(this).val(minAttr);
+        if (maxAttr !== undefined && val > parseFloat(maxAttr)) $(this).val(maxAttr);
+      });
+
+      const defAdj = () => ({ zoom: 100, exp: 100, x: 0, y: 0, rotate: 0, straighten: 0, flipH: 1, bright: 100, contrast: 100, sat: 100, warm: 0 });
+      let pool = [], originalPool = [];
+      let slotImages = {};
+      let slotAdj = {};
+      let globalAdj = defAdj();
+      let skippedSlots = new Set();
+      let selectedSlots = new Set();
+      let layoutSlots = [];
+      let comboList = [{ type: 'passport', qty: 3, poolIdx: 0 }, { type: 'stamp', qty: 4, poolIdx: 0 }];
+
+      const sizes = {
+        bd_passport: { w: 45, h: 55 },
+        passport: { w: 40, h: 50 },
+        stamp: { w: 20, h: 25 },
+        '3r': { w: 89, h: 127 },
+        '4r': { w: 102, h: 152 },
+        '5r': { w: 127, h: 178 },
+        size64: { w: 64, h: 64 },
+        '1x15in': { w: 25.4, h: 38.1 }
+      };
+
+      function getA4() {
+        const o = $('#orientation').val();
+        return o === 'landscape' ? { w: 297, h: 210, orient: 'landscape' } : { w: 210, h: 297, orient: 'portrait' };
+      }
+
+      function setPageCss(p) {
+        $('#dynamicPageStyle').text(`@page { size: ${p.w}mm ${p.h}mm; margin: 0; }`);
+      }
+
+      function isExplicitTargetMode() {
+        return selectedSlots.size > 0 || $('#selRow').val() !== 'all' || $('#selCol').val() !== 'all';
+      }
+
+      function getTargetSlots() {
+        if (selectedSlots.size > 0) {
+          return layoutSlots.filter(s => selectedSlots.has(s.idx));
+        }
+        const rVal = $('#selRow').val(), cVal = $('#selCol').val();
+        return layoutSlots.filter(s =>
+          (rVal === 'all' || String(s.r) === rVal) &&
+          (cVal === 'all' || String(s.c) === cVal)
+        );
+      }
+
+      function getTargetIndices() {
+        return getTargetSlots().map(s => s.idx);
+      }
+
+      function updateTargetBadge() {
+        const rVal = $('#selRow').val(), cVal = $('#selCol').val();
+        let label = 'All';
+        if (selectedSlots.size > 0) label = `${selectedSlots.size} Sel`;
+        else if (rVal !== 'all' && cVal !== 'all') label = `R${+rVal + 1}×C${+cVal + 1}`;
+        else if (rVal !== 'all') label = `Row ${+rVal + 1}`;
+        else if (cVal !== 'all') label = `Col ${+cVal + 1}`;
+        $('#targetBadge, #modalTarget').text(label);
+      }
+
+      function eraseBgSubjectSafe(dataUrl, tol = 20, feather = 2, transparent = false, hex = '#ffffff') {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+            const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+            const id = ctx.getImageData(0, 0, c.width, c.height);
+            const d = id.data, w = c.width, h = c.height;
+
+            const samples = [0, (w - 1) * 4, (h - 1) * w * 4, (h * w - 1) * 4];
+            const bgR = samples.reduce((a, p) => a + d[p], 0) / 4;
+            const bgG = samples.reduce((a, p) => a + d[p + 1], 0) / 4;
+            const bgB = samples.reduce((a, p) => a + d[p + 2], 0) / 4;
+            const rgb = (hex || '#ffffff').match(/\w\w/g).map(x => parseInt(x, 16));
+
+            const visited = new Uint8Array(w * h), mask = new Uint8Array(w * h), q = [];
+            for (let x = 0; x < w; x++) q.push(x, (h - 1) * w + x);
+            for (let y = 0; y < h; y++) q.push(y * w, y * w + w - 1);
+
+            let head = 0;
+            while (head < q.length) {
+              const idx = q[head++];
+              if (visited[idx]) continue;
+              visited[idx] = 1;
+              const x = idx % w, y = (idx - x) / w;
+              const nx = (x - w * 0.5) / (w * 0.28), ny = (y - h * 0.55) / (h * 0.36);
+              if (nx * nx + ny * ny < 0.72) continue;
+
+              const p = idx * 4;
+              if (Math.hypot(d[p] - bgR, d[p + 1] - bgG, d[p + 2] - bgB) > tol) continue;
+              mask[idx] = 1;
+              if (x > 0 && !visited[idx - 1]) q.push(idx - 1);
+              if (x < w - 1 && !visited[idx + 1]) q.push(idx + 1);
+              if (y > 0 && !visited[idx - w]) q.push(idx - w);
+              if (y < h - 1 && !visited[idx + w]) q.push(idx + w);
+            }
+
+            for (let i = 0; i < w * h; i++) {
+              if (!mask[i]) continue;
+              const p = i * 4;
+              if (transparent) d[p + 3] = 0;
+              else { d[p] = rgb[0]; d[p + 1] = rgb[1]; d[p + 2] = rgb[2]; d[p + 3] = 255; }
+            }
+            ctx.putImageData(id, 0, 0);
+            if (feather > 0 && transparent) {
+              const c2 = document.createElement('canvas'); c2.width = w; c2.height = h;
+              const ctx2 = c2.getContext('2d'); ctx2.filter = `blur(${feather * 0.4}px)`; ctx2.drawImage(c, 0, 0);
+              resolve(c2.toDataURL('image/png'));
+            } else resolve(c.toDataURL('image/png'));
+          };
+          img.src = dataUrl;
+        });
+      }
+
+      function autoTilt(dataUrl) {
+        return new Promise((res) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas'); c.width = 100; c.height = 100;
+            const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 100, 100);
+            const d = ctx.getImageData(0, 0, 100, 100).data;
+            let l = 0, r = 0;
+            for (let y = 0; y < 100; y++) {
+              l += (d[y * 400] + d[y * 400 + 1] + d[y * 400 + 2]) / 3;
+              r += (d[y * 400 + 396] + d[y * 400 + 397] + d[y * 400 + 398]) / 3;
+            }
+            res(Math.max(-4, Math.min(4, Number(((r - l) * 0.03).toFixed(1)))));
+          };
+          img.src = dataUrl;
+        });
+      }
+
+      $('#imageInput').on('change', async function (e) {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const loaded = await Promise.all(files.map(f => new Promise(res => {
+          const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f);
+        })));
+        pool = loaded; originalPool = [...loaded];
+        $('#poolCount').text(`${pool.length} image(s) loaded`);
+        $('#btnOpenAdjust').prop('disabled', false);
+
+        const lockTarget = $('#lockTargetOnUpload').is(':checked');
+        if (lockTarget && isExplicitTargetMode()) {
+          const targets = getTargetIndices();
+          targets.forEach((idx, i) => {
+            skippedSlots.delete(idx);
+            slotImages[idx] = pool[i % pool.length];
+          });
+        } else {
+          slotImages = {};
+          layoutSlots.forEach((s, i) => {
+            skippedSlots.delete(s.idx);
+            slotImages[s.idx] = pool[i % pool.length];
+          });
+        }
+        renderSheet(false);
+        this.value = '';
+      });
+
+      $('#btnApplyImgTarget').on('click', function () {
+        if (!pool.length) return alert('আগে ছবি আপলোড করুন!');
+        const targets = getTargetIndices();
+        if (!targets.length) return alert('কোনো target slot পাওয়া যায়নি!');
+        targets.forEach((idx, i) => {
+          skippedSlots.delete(idx);
+          slotImages[idx] = pool[i % pool.length];
+        });
+        renderSheet(false);
+      });
+
+      $('#btnClearSelect').on('click', () => { selectedSlots.clear(); renderSheet(false); });
+      $('#btnSkipTarget').on('click', () => {
+        getTargetIndices().forEach(idx => skippedSlots.has(idx) ? skippedSlots.delete(idx) : skippedSlots.add(idx));
+        renderSheet(false);
+      });
+      $('#btnClearSkips').on('click', () => { skippedSlots.clear(); renderSheet(false); });
+      $('#btnClearSheet').on('click', () => { slotImages = {}; slotAdj = {}; skippedSlots.clear(); selectedSlots.clear(); renderSheet(false); });
+      $('#btnUndoAll').on('click', () => {
+        if (!originalPool.length) return;
+        pool = [...originalPool]; slotImages = {}; slotAdj = {}; globalAdj = defAdj();
+        layoutSlots.forEach((s, i) => { slotImages[s.idx] = pool[i % pool.length]; });
+        renderSheet(false);
+      });
+
+      function getPhotoDim(type, paper, margin) {
+        if (type === 'a4full') {
+          return { w: Math.max(10, paper.w - margin * 2), h: Math.max(10, paper.h - margin * 2) };
+        }
+        let w = 45, h = 55;
+        if (type === 'custom') { w = Math.max(10, +$('#customW').val() || 25.4); h = Math.max(10, +$('#customH').val() || 38.1); }
+        else if (sizes[type]) { w = sizes[type].w; h = sizes[type].h; }
+        return $('#swapPhotoBox').is(':checked') ? { w: h, h: w } : { w, h };
+      }
+
+      function renderComboRows() {
+        const $box = $('#comboRows').empty();
+        const poolOpts = pool.length
+          ? pool.map((_, pIdx) => `<option value="${pIdx}">Img #${pIdx + 1}</option>`).join('')
+          : `<option value="0">Img #1</option>`;
+        comboList.forEach((item, i) => {
+          const pIdx = Math.max(0, Math.min(item.poolIdx || 0, Math.max(0, pool.length - 1)));
+          $box.append(`
+            <div class="flex gap-1 items-center bg-white p-1.5 rounded-lg border text-[11px]">
+              <select class="form-select form-select-sm combo-type" data-i="${i}">
+                <option value="bd_passport" ${item.type === 'bd_passport' ? 'selected' : ''}>BD Pass</option>
+                <option value="passport" ${item.type === 'passport' ? 'selected' : ''}>Passport</option>
+                <option value="stamp" ${item.type === 'stamp' ? 'selected' : ''}>Stamp</option>
+                <option value="1x15in" ${item.type === '1x15in' ? 'selected' : ''}>1×1.5 in</option>
+                <option value="3r" ${item.type === '3r' ? 'selected' : ''}>3R</option>
+                <option value="4r" ${item.type === '4r' ? 'selected' : ''}>4R</option>
+              </select>
+              <select class="form-select form-select-sm w-20 combo-pool" data-i="${i}">${poolOpts}</select>
+              <input type="number" min="1" max="80" value="${item.qty}" class="form-control form-control-sm w-16 text-center combo-qty" data-i="${i}">
+              <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1.5 combo-del" data-i="${i}">×</button>
+            </div>
+          `);
+          $box.find(`.combo-pool[data-i="${i}"]`).val(String(pIdx));
+        });
+      }
+
+      function renderSheet(forceMax = false) {
+        const paper = getA4(); setPageCss(paper);
+        const margin = Math.max(0, +$('#pageMargin').val() || 0);
+        const gap = Math.max(0, +$('#photoGap').val() || 0);
+        const mode = $('#layoutMode').val();
+        const bType = $('#photoBorder').val();
+        const borderCss = bType === 'black' ? 'border:0.35mm solid #000;' : bType === 'gray' ? 'border:0.35mm solid #64748b;' : 'border:none;';
+
+        const $canvas = $('#printCanvas').empty().css({
+          width: paper.w + 'mm',
+          height: paper.h + 'mm',
+          padding: '0',
+          display: 'block'
+        });
+
+        layoutSlots = [];
+
+        if (mode === 'grid') {
+          const type = $('#photoType').val();
+          const sideMargin = Math.min(margin, 3);
+          const usableW = Math.max(20, paper.w - sideMargin * 2);
+          const usableH = Math.max(20, paper.h - margin * 2);
+
+          let dim = getPhotoDim(type, paper, margin);
+          let cols = 1, rows = 1, maxQty = 1;
+
+          const swapped = $('#swapPhotoBox').is(':checked');
+          if (type === 'a4full') {
+            dim = swapped ? { w: usableH, h: usableW } : { w: usableW, h: usableH };
+            cols = 1; rows = 1; maxQty = 1;
+          } else {
+            cols = Math.max(1, Math.floor((usableW + gap) / (dim.w + gap)));
+            rows = Math.max(1, Math.floor((usableH + gap) / (dim.h + gap)));
+            maxQty = cols * rows;
+          }
+
+          let qty = parseInt($('#photoQty').val(), 10);
+          if (isNaN(qty)) qty = maxQty;
+          if (forceMax || qty > maxQty) qty = maxQty;
+          if (qty < 1) qty = 1;
+          $('#photoQty').val(qty).attr('min', 1).attr('max', maxQty);
+
+          const prevR = $('#selRow').val() || 'all', prevC = $('#selCol').val() || 'all';
+          $('#selRow').html('<option value="all">All Rows</option>');
+          for (let r = 0; r < rows; r++) $('#selRow').append(`<option value="${r}">Row ${r + 1}</option>`);
+          $('#selCol').html('<option value="all">All Cols</option>');
+          for (let c = 0; c < cols; c++) $('#selCol').append(`<option value="${c}">Col ${c + 1}</option>`);
+          if (prevR !== 'all' && +prevR >= rows) $('#selRow').val('all'); else $('#selRow').val(prevR);
+          if (prevC !== 'all' && +prevC >= cols) $('#selCol').val('all'); else $('#selCol').val(prevC);
+
+          if (type === '4r' && qty === 3) {
+            const rDim = getPhotoDim('4r', paper, margin);
+            if (paper.orient === 'portrait') {
+              const w2 = (usableW - gap) / 2;
+              const h2 = Math.min(rDim.h, (usableH - gap) / 2);
+              layoutSlots.push({ idx: 0, r: 0, c: 0, x: sideMargin, y: margin, w: w2, h: h2 });
+              layoutSlots.push({ idx: 1, r: 0, c: 1, x: sideMargin + w2 + gap, y: margin, w: w2, h: h2 });
+              const remH = Math.max(25, usableH - h2 - gap);
+              layoutSlots.push({ idx: 2, r: 1, c: 0, x: sideMargin, y: margin + h2 + gap, w: usableW, h: Math.min(rDim.h, remH) });
+            } else {
+              const slotW = (usableW - gap * 2) / 3;
+              const slotH = Math.min(rDim.h, usableH);
+              for (let i = 0; i < 3; i++) {
+                layoutSlots.push({ idx: i, r: 0, c: i, x: sideMargin + i * (slotW + gap), y: margin, w: slotW, h: slotH });
+              }
+            }
+          } else if (type === 'a4full') {
+            const activeCols = Math.min(cols, qty);
+            const slotW = activeCols > 1 ? (usableW - gap * (activeCols - 1)) / activeCols : usableW;
+            const slotH = usableH;
+            const totalW = activeCols * slotW + Math.max(0, activeCols - 1) * gap;
+            const startX = sideMargin + Math.max(0, (usableW - totalW) / 2);
+            for (let i = 0; i < qty; i++) {
+              layoutSlots.push({ idx: i, r: 0, c: i % activeCols, x: startX + (i % activeCols) * (slotW + gap), y: margin, w: slotW, h: slotH });
+            }
+          } else {
+            const activeRows = Math.min(rows, Math.ceil(qty / cols));
+            const extraW = Math.max(0, usableW - cols * dim.w);
+            const gapX = cols > 1 ? Math.max(gap, extraW / (cols - 1)) : 0;
+            const extraH = Math.max(0, usableH - activeRows * dim.h);
+            const gapY = activeRows > 1 ? Math.min(gap * 2.5, Math.max(gap, extraH / (activeRows - 1))) : 0;
+            const totalGridH = activeRows * dim.h + Math.max(0, activeRows - 1) * gapY;
+            const startY = margin + Math.max(0, (usableH - totalGridH) / 2);
+
+            for (let i = 0; i < qty; i++) {
+              const r = Math.floor(i / cols);
+              const c = i % cols;
+              const itemsInRow = (r === activeRows - 1) ? (qty - r * cols) : cols;
+              const rowGapX = itemsInRow > 1 ? Math.min(gapX, Math.max(gap, (usableW - itemsInRow * dim.w) / (itemsInRow - 1))) : 0;
+              const rowW = itemsInRow * dim.w + Math.max(0, itemsInRow - 1) * rowGapX;
+              const startX = sideMargin + Math.max(0, (usableW - rowW) / 2);
+              layoutSlots.push({ idx: i, r, c, x: startX + c * (dim.w + rowGapX), y: startY + r * (dim.h + gapY), w: dim.w, h: dim.h });
+            }
+          }
+
+          $('#gridMeta').text(`A4 ${paper.orient}: ${cols}×${rows} (Max ${maxQty}) • Narrow L/R ${sideMargin}mm • Click/Ctrl+Click`);
+        } else {
+          // Balanced Full-Width A4 Combo (4P/row or 3P + 2×2 Stamp block)
+          const narrowSide = Math.min(margin, 3);
+          const usableW = paper.w - narrowSide * 2;
+          const usableH = paper.h - margin * 2;
+          const pDim = sizes.passport;
+          const sDim = sizes.stamp;
+          const effGap = Math.max(gap, 4);
+
+          const pQueue = [], sQueue = [];
+          const comboSwap = $('#swapPhotoBox').is(':checked');
+          comboList.filter(i => i.type === 'passport' || i.type === 'bd_passport').forEach(i => { for (let q = 0; q < i.qty; q++) pQueue.push(i.poolIdx || 0); });
+          comboList.filter(i => i.type === 'stamp').forEach(i => { for (let q = 0; q < i.qty; q++) sQueue.push(i.poolIdx || 0); });
+          const otherItems = comboList.filter(i => i.type !== 'passport' && i.type !== 'bd_passport' && i.type !== 'stamp');
+
+          let idx = 0, curY = 0, rowIdx = 0;
+          function addSlot(x, y, w, h, r, c) {
+            layoutSlots.push({ idx: idx++, r, c, x: narrowSide + x, y: margin + y, w, h });
+          }
+
+          while ((pQueue.length > 0 || sQueue.length > 0) && curY + pDim.h <= usableH + 0.05) {
+            const rowSlots = [];
+            let usedW = 0;
+
+            if (pQueue.length >= 3 && sQueue.length >= 4 && (4 * pDim.w + 3 * effGap <= usableW + 0.5)) {
+              for (let k = 0; k < 3; k++) { pQueue.shift(); rowSlots.push({ kind: 'p', w: pDim.w, h: pDim.h }); }
+              rowSlots.push({ kind: 'sBlock', w: pDim.w, h: pDim.h, count: sQueue.splice(0, 4).length });
+            } else {
+              while (rowSlots.length < 4 && pQueue.length > 0) {
+                const nextW = (rowSlots.length === 0 ? 0 : effGap) + pDim.w;
+                if (usedW + nextW <= usableW + 0.5) { pQueue.shift(); rowSlots.push({ kind: 'p', w: pDim.w, h: pDim.h }); usedW += nextW; }
+                else break;
+              }
+              while (sQueue.length > 0) {
+                const nextW = (rowSlots.length === 0 ? 0 : effGap) + pDim.w;
+                if (usedW + nextW <= usableW + 0.5) { rowSlots.push({ kind: 'sBlock', w: pDim.w, h: pDim.h, count: sQueue.splice(0, 4).length }); usedW += nextW; }
+                else break;
+              }
+            }
+            if (!rowSlots.length) break;
+
+            const totalItemW = rowSlots.reduce((acc, it) => acc + it.w, 0);
+            const count = rowSlots.length;
+            const dynamicGap = count > 1 ? Math.max(effGap, (usableW - totalItemW) / (count - 1)) : 0;
+            const actualGap = Math.min(dynamicGap, effGap * 2.2);
+            const rowSpanW = totalItemW + actualGap * Math.max(0, count - 1);
+            let cursorX = Math.max(0, (usableW - rowSpanW) / 2);
+
+            rowSlots.forEach((it, cIdx) => {
+              if (it.kind === 'p') {
+                addSlot(cursorX, curY, pDim.w, pDim.h, rowIdx, cIdx);
+              } else {
+                const subGap = Math.max(1.5, Math.min(effGap, (pDim.w - sDim.w * 2)));
+                const sw = (pDim.w - subGap) / 2;
+                const sh = (pDim.h - subGap) / 2;
+                const offsets = [[0, 0], [sw + subGap, 0], [0, sh + subGap], [sw + subGap, sh + subGap]];
+                for (let k = 0; k < it.count; k++) {
+                  addSlot(cursorX + offsets[k][0], curY + offsets[k][1], sw, sh, rowIdx, cIdx * 2 + (k % 2));
+                }
+              }
+              cursorX += it.w + actualGap;
+            });
+            curY += pDim.h + effGap;
+            rowIdx++;
+          }
+
+          let ox = 0, oRowH = 0;
+          otherItems.forEach(item => {
+            const dim = sizes[item.type] || sizes.passport;
+            for (let q = 0; q < item.qty; q++) {
+              if (ox + dim.w > usableW + 0.05) { curY += oRowH + effGap; ox = 0; oRowH = 0; rowIdx++; }
+              if (curY + dim.h > usableH + 0.05) break;
+              addSlot(ox, curY, dim.w, dim.h, rowIdx, 0);
+              ox += dim.w + effGap;
+              oRowH = Math.max(oRowH, dim.h);
+            }
+          });
+
+          $('#selRow').html('<option value="all">All Rows</option>');
+          $('#selCol').html('<option value="all">All Cols</option>');
+          $('#gridMeta').text(`Balanced A4 Combo: ${layoutSlots.length} boxes (4P/row or 3P+4S, gap ${effGap}mm)`);
+        }
+
+        const rSel = $('#selRow').val(), cSel = $('#selCol').val();
+
+        layoutSlots.forEach(s => {
+          const skipped = skippedSlots.has(s.idx);
+          const sel = selectedSlots.has(s.idx) ||
+            (selectedSlots.size === 0 && (
+              (rSel !== 'all' && cSel !== 'all' && String(s.r) === rSel && String(s.c) === cSel) ||
+              (rSel !== 'all' && cSel === 'all' && String(s.r) === rSel) ||
+              (rSel === 'all' && cSel !== 'all' && String(s.c) === cSel)
+            ));
+          const src = slotImages[s.idx] || '';
+          const isEmpty = skipped || !src;
+          const a = slotAdj[s.idx] || globalAdj;
+          const comp = 1 + Math.sin(Math.abs(a.straighten) * Math.PI / 180) * 0.35;
+          const transform = `translate(${a.x}%, ${a.y}%) rotate(${a.rotate + a.straighten}deg) scaleX(${a.flipH * (a.zoom / 100) * comp}) scaleY(${(a.zoom / 100) * comp})`;
+          const filter = `brightness(${a.bright}%) contrast(${a.contrast}%) saturate(${a.sat}%) hue-rotate(${a.warm}deg)`;
+          const inner = (!isEmpty) ? `<div class="photo-inner"><img src="${src}" style="transform:${transform};filter:${filter};background:#fff;"></div>` : '';
+
+          $canvas.append(`
+            <div class="photo-item ${isEmpty ? 'empty-slot' : ''} ${skipped ? 'skipped' : ''} ${sel ? 'selected' : ''}"
+                 data-idx="${s.idx}"
+                 data-empty="${isEmpty ? '1' : '0'}"
+                 style="left:${s.x}mm;top:${s.y}mm;width:${s.w}mm;height:${s.h}mm;${isEmpty ? '' : borderCss}">
+              <span class="slot-badge">#${s.idx + 1}</span>${inner}
+            </div>
+          `);
+        });
+
+        updateTargetBadge();
+
+        // Live preview Cut Guides & Outer Butting Guide
+        const filledPreviewBoxes = layoutSlots
+          .filter(s => !skippedSlots.has(s.idx) && slotImages[s.idx])
+          .map(s => ({ left: s.x, top: s.y, right: s.x + s.w, bottom: s.y + s.h }));
+
+        if ($('#enableOuterButting').is(':checked')) {
+          layoutSlots.forEach(s => {
+            if (skippedSlots.has(s.idx) || !slotImages[s.idx]) return;
+            $canvas.append($('<div>').css({
+              position: 'absolute',
+              left: (s.x - 0.6) + 'mm',
+              top: (s.y - 0.6) + 'mm',
+              width: (s.w + 1.2) + 'mm',
+              height: (s.h + 1.2) + 'mm',
+              border: '0.6mm dashed #334155',
+              pointerEvents: 'none',
+              boxSizing: 'border-box',
+              zIndex: 1
+            }));
+          });
+        }
+
+        if ($('#enableCutLines').is(':checked') && filledPreviewBoxes.length > 0) {
+          const { vLines, hLines } = getCutLines(filledPreviewBoxes, paper, margin, gap);
+          vLines.forEach(l => {
+            $canvas.append($('<div>').css({
+              position: 'absolute',
+              left: l.x + 'mm',
+              top: l.y1 + 'mm',
+              width: '0.25mm',
+              height: (l.y2 - l.y1) + 'mm',
+              borderLeft: '0.25mm dashed #475569',
+              pointerEvents: 'none',
+              zIndex: 3
+            }));
+          });
+          hLines.forEach(l => {
+            $canvas.append($('<div>').css({
+              position: 'absolute',
+              left: l.x1 + 'mm',
+              top: l.y + 'mm',
+              width: (l.x2 - l.x1) + 'mm',
+              height: '0.25mm',
+              borderTop: '0.25mm dashed #475569',
+              pointerEvents: 'none',
+              zIndex: 3
+            }));
+          });
+        }
+
+        // Always-visible non-printing Page & Image Size Readout (mm, inch, ft)
+        const mmToIn = (mm) => (mm / 25.4);
+        const mmToFt = (mm) => (mm / 304.8);
+        const fmtDim = (w, h) => `${w.toFixed(1)}×${h.toFixed(1)} mm • ${mmToIn(w).toFixed(2)}×${mmToIn(h).toFixed(2)} in • ${mmToFt(w).toFixed(3)}×${mmToFt(h).toFixed(3)} ft`;
+        $('#pageSizeReadout').text(`${paper.orient.toUpperCase()} — ${fmtDim(paper.w, paper.h)}`);
+        if (layoutSlots.length > 0) {
+          const s0 = layoutSlots[0];
+          const label = mode === 'combo' ? 'Combo Slot #1' : ($('#photoType option:selected').text() || 'Grid');
+          $('#imageSizeReadout').text(`${label}: ${fmtDim(s0.w, s0.h)}`);
+        } else {
+          $('#imageSizeReadout').text('-');
+        }
+      }
+
+      // Click / Multi-select / Drag-to-pan
+      let panState = null;
+      $(document).on('mousedown', '.photo-item', function (e) {
+        const idx = +$(this).data('idx');
+        if (skippedSlots.has(idx)) return;
+        if (e.ctrlKey || e.metaKey) {
+          if (selectedSlots.has(idx)) selectedSlots.delete(idx);
+          else selectedSlots.add(idx);
+        } else {
+          selectedSlots = new Set([idx]);
+        }
+        $('#selRow, #selCol').val('all');
+        const base = slotAdj[idx] ? { ...slotAdj[idx] } : { ...globalAdj };
+        panState = { idx, startX: e.clientX, startY: e.clientY, base };
+        syncAdjustPanel();
+        renderSheet(false);
+      });
+      $(document).on('mousemove', function (e) {
+        if (!panState) return;
+        const dx = (e.clientX - panState.startX) * 0.25, dy = (e.clientY - panState.startY) * 0.25;
+        slotAdj[panState.idx] = { ...panState.base, x: Math.max(-50, Math.min(50, panState.base.x + dx)), y: Math.max(-50, Math.min(50, panState.base.y + dy)) };
+        renderSheet(false);
+      });
+      $(document).on('mouseup', () => { panState = null; });
+
+      // Combo controls
+      $('#layoutMode').on('change', function () {
+        const isCombo = $(this).val() === 'combo';
+        $('#gridControls').toggleClass('hidden', isCombo);
+        $('#comboControls').toggleClass('hidden', !isCombo);
+        if (isCombo) renderComboRows();
+        renderSheet(true);
+      });
+      $('#btnAddCombo').on('click', () => { comboList.push({ type: 'stamp', qty: 4, poolIdx: 0 }); renderComboRows(); renderSheet(false); });
+      $('#btnPresetCombo').on('click', () => { comboList = [{ type: 'passport', qty: 3, poolIdx: 0 }, { type: 'stamp', qty: 4, poolIdx: 0 }]; renderComboRows(); renderSheet(false); });
+      $(document).on('change', '.combo-type', function () { comboList[$(this).data('i')].type = $(this).val(); renderSheet(false); });
+      $(document).on('change', '.combo-pool', function () {
+        const i = +$(this).data('i');
+        const pIdx = +$(this).val() || 0;
+        comboList[i].poolIdx = pIdx;
+        if (pool[pIdx]) {
+          const targets = getTargetIndices();
+          targets.forEach(idx => { slotImages[idx] = pool[pIdx]; });
+        }
+        renderSheet(false);
+      });
+      $('#enableCutLines, #enableOuterButting').on('change', () => renderSheet(false));
+      $(document).on('change', '.combo-qty', function () { comboList[$(this).data('i')].qty = Math.max(1, Math.min(80, +$(this).val() || 1)); renderSheet(false); });
+      $(document).on('click', '.combo-del', function () { comboList.splice($(this).data('i'), 1); renderComboRows(); renderSheet(false); });
+
+      // Floating Retouch Panel
+      function syncAdjustPanel() {
+        const idx = getTargetIndices()[0];
+        const a = (idx !== undefined && slotAdj[idx]) ? slotAdj[idx] : globalAdj;
+        $('#rngStraight').val(a.straighten); $('#valStraight').text(a.straighten + '°');
+        $('#rngZoom').val(a.zoom); $('#valZoom').text(a.zoom + '%');
+        $('#rngExp').val(a.exp); $('#valExp').text(a.exp + '%');
+        $('#rngX').val(a.x); $('#valX').text(a.x);
+        $('#rngY').val(a.y); $('#valY').text(a.y);
+        $('#rngBright').val(a.bright); $('#valBright').text(a.bright + '%');
+        $('#rngContrast').val(a.contrast); $('#valContrast').text(a.contrast + '%');
+        $('#rngSat').val(a.sat); $('#valSat').text(a.sat + '%');
+        $('#rngWarm').val(a.warm); $('#valWarm').text(a.warm + '°');
+      }
+      $('#btnOpenAdjust').on('click', () => { syncAdjustPanel(); $('#floatingAdjustPanel').fadeIn(140); });
+      $('#btnCloseAdjust, #btnDoneAdjust').on('click', () => $('#floatingAdjustPanel').fadeOut(140));
+      let mDrag = false, mdx = 0, mdy = 0;
+      $('#floatingHeader').on('mousedown', e => { mDrag = true; const p = $('#floatingAdjustPanel').offset(); mdx = e.clientX - p.left; mdy = e.clientY - p.top; });
+      $(document).on('mousemove', e => { if (mDrag) $('#floatingAdjustPanel').css({ left: e.clientX - mdx + 'px', top: e.clientY - mdy + 'px', right: 'auto' }); }).on('mouseup', () => mDrag = false);
+
+      function mutateTargets(fn) {
+        const targets = getTargetIndices();
+        if (!isExplicitTargetMode()) fn(globalAdj);
+        targets.forEach(idx => {
+          slotAdj[idx] = slotAdj[idx] ? { ...slotAdj[idx] } : { ...globalAdj };
+          fn(slotAdj[idx]);
+        });
+        renderSheet(false);
+      }
+
+      $('#rngTol').on('input', function () { $('#valTol').text($(this).val()); });
+      $('#rngFeather').on('input', function () { $('#valFeather').text($(this).val()); });
+      let preEraseBackup = {};
+      $('#btnApplyBgErase').on('click', async function () {
+        const tol = +$('#rngTol').val(), feather = +$('#rngFeather').val(), tr = $('#bgTransparent').is(':checked'), hex = $('#bgColorPick').val();
+        for (const idx of getTargetIndices()) {
+          const src = slotImages[idx];
+          if (src) {
+            if (!preEraseBackup[idx]) preEraseBackup[idx] = src;
+            slotImages[idx] = await eraseBgSubjectSafe(src, tol, feather, tr, hex);
+          }
+        }
+        renderSheet(false);
+      });
+
+      $('#btnAutoStraighten').on('click', async function () {
+        const src = slotImages[getTargetIndices()[0]] || pool[0];
+        if (!src) return;
+        const tilt = await autoTilt(src);
+        $('#rngStraight').val(tilt); $('#valStraight').text(tilt + '°');
+        mutateTargets(a => { a.straighten = tilt; });
+      });
+
+      $('#rngStraight').on('input', function () { const v = +$(this).val(); $('#valStraight').text(v + '°'); mutateTargets(a => { a.straighten = v; }); });
+      $('#rngZoom').on('input', function () { const v = +$(this).val(); $('#valZoom').text(v + '%'); mutateTargets(a => { a.zoom = v; }); });
+      $('#rngExp').on('input', function () { const v = +$(this).val(); $('#valExp').text(v + '%'); mutateTargets(a => { a.exp = v; a.bright = v; }); });
+      $('#rngX').on('input', function () { const v = +$(this).val(); $('#valX').text(v); mutateTargets(a => { a.x = v; }); });
+      $('#rngY').on('input', function () { const v = +$(this).val(); $('#valY').text(v); mutateTargets(a => { a.y = v; }); });
+      $('#rngBright').on('input', function () { const v = +$(this).val(); $('#valBright').text(v + '%'); mutateTargets(a => { a.bright = v; }); });
+      $('#rngContrast').on('input', function () { const v = +$(this).val(); $('#valContrast').text(v + '%'); mutateTargets(a => { a.contrast = v; }); });
+      $('#rngSat').on('input', function () { const v = +$(this).val(); $('#valSat').text(v + '%'); mutateTargets(a => { a.sat = v; }); });
+      $('#rngWarm').on('input', function () { const v = +$(this).val(); $('#valWarm').text(v + '°'); mutateTargets(a => { a.warm = v; }); });
+      $('#btnRotL').on('click', () => mutateTargets(a => { a.rotate = (a.rotate - 90) % 360; }));
+      $('#btnRotR').on('click', () => mutateTargets(a => { a.rotate = (a.rotate + 90) % 360; }));
+      $('#btnFlipH').on('click', () => mutateTargets(a => { a.flipH *= -1; }));
+      $('#btnResetTarget').on('click', () => mutateTargets(a => Object.assign(a, defAdj())));
+
+      $('#orientation, #photoType, #swapPhotoBox').on('change', function () {
+        $('#customSizeBox').toggleClass('hidden', $('#photoType').val() !== 'custom');
+        renderSheet(true);
+      });
+      $('#photoBorder, #pageMargin, #photoGap, #photoQty, #customW, #customH').on('change', () => renderSheet(false));
+      $('#selRow, #selCol').on('change', () => { selectedSlots.clear(); renderSheet(false); });
+      $('#previewScale').on('change', function () { $('#scaleWrapper').css('transform', `scale(${$(this).val()})`); });
+
+      // Strict gap-only Row + Column + Outer Cutout lines (never crosses inside any photo box)
+      function clipSegmentAgainstBoxes(x1, y1, x2, y2, boxes, pad = 0.35) {
+        let segs = [{ x1, y1, x2, y2 }];
+        const isVert = Math.abs(x2 - x1) < 0.01;
+
+        boxes.forEach((b) => {
+          const left = b.left - pad;
+          const right = b.right + pad;
+          const top = b.top - pad;
+          const bottom = b.bottom + pad;
+          const nextSegs = [];
+
+          segs.forEach((s) => {
+            if (isVert) {
+              const x = s.x1;
+              if (x <= left || x >= right) { nextSegs.push(s); return; }
+              const ov1 = Math.max(s.y1, top);
+              const ov2 = Math.min(s.y2, bottom);
+              if (ov2 <= ov1) { nextSegs.push(s); return; }
+              if (ov1 > s.y1 + 0.4) nextSegs.push({ x1: x, y1: s.y1, x2: x, y2: ov1 });
+              if (ov2 < s.y2 - 0.4) nextSegs.push({ x1: x, y1: ov2, x2: x, y2: s.y2 });
+            } else {
+              const y = s.y1;
+              if (y <= top || y >= bottom) { nextSegs.push(s); return; }
+              const ov1 = Math.max(s.x1, left);
+              const ov2 = Math.min(s.x2, right);
+              if (ov2 <= ov1) { nextSegs.push(s); return; }
+              if (ov1 > s.x1 + 0.4) nextSegs.push({ x1: s.x1, y1: y, x2: ov1, y2: y });
+              if (ov2 < s.x2 - 0.4) nextSegs.push({ x1: ov2, y1: y, x2: s.x2, y2: y });
+            }
+          });
+          segs = nextSegs;
+        });
+
+        return segs;
+      }
+
+      function getCutLines(filledBoxes, paper, marginMm, gapMm) {
+        const rawV = [], rawH = [];
+        const eps = 0.6;
+
+        for (let i = 0; i < filledBoxes.length; i++) {
+          for (let j = i + 1; j < filledBoxes.length; j++) {
+            const a = filledBoxes[i], b = filledBoxes[j];
+
+            const yOverlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+            if (yOverlap > 1) {
+              const gapLeft = Math.max(a.right, b.right);
+              const gapRight = Math.min(a.left, b.left);
+              if (a.right <= b.left + eps && b.left - a.right >= 0.4) {
+                rawV.push({ x: (a.right + b.left) / 2, y1: Math.min(a.top, b.top), y2: Math.max(a.bottom, b.bottom) });
+              } else if (b.right <= a.left + eps && a.left - b.right >= 0.4) {
+                rawV.push({ x: (b.right + a.left) / 2, y1: Math.min(a.top, b.top), y2: Math.max(a.bottom, b.bottom) });
+              }
+            }
+
+            const xOverlap = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+            if (xOverlap > 1) {
+              if (a.bottom <= b.top + eps && b.top - a.bottom >= 0.4) {
+                rawH.push({ y: (a.bottom + b.top) / 2, x1: Math.min(a.left, b.left), x2: Math.max(a.right, b.right) });
+              } else if (b.bottom <= a.top + eps && a.top - b.bottom >= 0.4) {
+                rawH.push({ y: (b.bottom + a.top) / 2, x1: Math.min(a.left, b.left), x2: Math.max(a.right, b.right) });
+              }
+            }
+          }
+        }
+
+        const minX = Math.max(0, Math.min(...filledBoxes.map(b => b.left)) - 0.8);
+        const maxX = Math.min(paper.w, Math.max(...filledBoxes.map(b => b.right)) + 0.8);
+        const minY = Math.max(0, Math.min(...filledBoxes.map(b => b.top)) - 0.8);
+        const maxY = Math.min(paper.h, Math.max(...filledBoxes.map(b => b.bottom)) + 0.8);
+
+        rawV.push({ x: minX, y1: minY, y2: maxY }, { x: maxX, y1: minY, y2: maxY });
+        rawH.push({ y: minY, x1: minX, x2: maxX }, { y: maxY, x1: minX, x2: maxX });
+
+        const vLines = [], hLines = [];
+        rawV.forEach((l) => {
+          clipSegmentAgainstBoxes(l.x, l.y1, l.x, l.y2, filledBoxes).forEach((seg) => {
+            vLines.push({ x: seg.x1, y1: seg.y1, y2: seg.y2 });
+          });
+        });
+        rawH.forEach((l) => {
+          clipSegmentAgainstBoxes(l.x1, l.y, l.x2, l.y, filledBoxes).forEach((seg) => {
+            hLines.push({ y: seg.y1, x1: seg.x1, x2: seg.x2 });
+          });
+        });
+
+        return { vLines, hLines };
+      }
+
+      // Clean Print DOM
+      function buildPrintClone() {
+        const paper = getA4();
+        setPageCss(paper);
+        const marginMm = Math.max(0, +$('#pageMargin').val() || 0);
+        const gapMm = Math.max(0, +$('#photoGap').val() || 0);
+        const bType = $('#photoBorder').val();
+        const showCuts = $('#enableCutLines').is(':checked');
+        const showOuterButting = $('#enableOuterButting').is(':checked');
+
+        const $canvas = $('<div>', { id: 'printCanvasClone', class: 'print-canvas' }).css({
+          width: paper.w + 'mm',
+          height: (paper.h - 0.5) + 'mm',
+          padding: '0',
+          transform: 'none',
+          margin: 0,
+          boxShadow: 'none',
+          position: 'relative',
+          display: 'block'
+        });
+
+        const filledBoxes = [];
+
+        layoutSlots.forEach((s) => {
+          if (skippedSlots.has(s.idx)) return;
+          const src = slotImages[s.idx];
+          if (!src) return;
+
+          filledBoxes.push({ left: s.x, top: s.y, right: s.x + s.w, bottom: s.y + s.h });
+
+          const a = slotAdj[s.idx] || globalAdj;
+          const comp = 1 + Math.sin(Math.abs(a.straighten) * Math.PI / 180) * 0.35;
+          const transform = `translate(${a.x}%, ${a.y}%) rotate(${a.rotate + a.straighten}deg) scaleX(${a.flipH * (a.zoom / 100) * comp}) scaleY(${(a.zoom / 100) * comp})`;
+          const filter = `brightness(${a.bright}%) contrast(${a.contrast}%) saturate(${a.sat}%) hue-rotate(${a.warm}deg)`;
+          const borderVal = bType === 'black' ? '0.35mm solid #000' : bType === 'gray' ? '0.35mm solid #64748b' : 'none';
+
+          const $box = $('<div>').css({
+            position: 'absolute',
+            left: s.x + 'mm',
+            top: s.y + 'mm',
+            width: s.w + 'mm',
+            height: s.h + 'mm',
+            border: borderVal,
+            outline: showOuterButting ? '0.6mm dashed #334155' : 'none',
+            outlineOffset: showOuterButting ? '0.6mm' : '0',
+            overflow: 'hidden',
+            background: '#fff',
+            boxSizing: 'border-box'
+          });
+          $box.append(`<img src="${src}" style="width:100%;height:100%;object-fit:cover;display:block;transform:${transform};filter:${filter};image-rendering:high-quality;">`);
+          $canvas.append($box);
+        });
+
+        if (showCuts && filledBoxes.length > 0) {
+          const { vLines, hLines } = getCutLines(filledBoxes, paper, marginMm, gapMm);
+          vLines.forEach(l => {
+            $canvas.append($('<div>').css({
+              position: 'absolute',
+              left: l.x + 'mm',
+              top: l.y1 + 'mm',
+              width: '0.25mm',
+              height: Math.max(0, l.y2 - l.y1) + 'mm',
+              borderLeft: '0.25mm dashed #475569',
+              pointerEvents: 'none',
+              zIndex: 0
+            }));
+          });
+          hLines.forEach(l => {
+            $canvas.append($('<div>').css({
+              position: 'absolute',
+              left: l.x1 + 'mm',
+              top: l.y + 'mm',
+              width: Math.max(0, l.x2 - l.x1) + 'mm',
+              height: '0.25mm',
+              borderTop: '0.25mm dashed #475569',
+              pointerEvents: 'none',
+              zIndex: 0
+            }));
+          });
+        }
+
+        $('#printStage').empty().append($canvas);
+      }
+
+      $('#btnPrint').on('click', function () {
+        if (!Object.keys(slotImages).length) return alert('আগে ছবি আপলোড করুন!');
+        buildPrintClone();
+        setTimeout(() => { window.print(); setTimeout(() => $('#printStage').empty(), 400); }, 120);
+      });
+
+      // Lossless PNG High-Res PDF Export (300/600 DPI)
+      $('#btnDownloadPDF').on('click', async function () {
+        if (!Object.keys(slotImages).length) return alert('আগে ছবি আপলোড করুন!');
+        const $btn = $(this).prop('disabled', true);
+        const dpi = +$('#exportDpi').val() || 300;
+        const paper = getA4();
+        const marginMm = Math.max(0, +$('#pageMargin').val() || 0);
+        const gapMm = Math.max(0, +$('#photoGap').val() || 0);
+        const bType = $('#photoBorder').val();
+        const showCuts = $('#enableCutLines').is(':checked');
+        const showOuterButting = $('#enableOuterButting').is(':checked');
+        const mmToPx = (mm) => Math.round((mm / 25.4) * dpi);
+
+        try {
+          const c = document.createElement('canvas');
+          c.width = mmToPx(paper.w);
+          c.height = mmToPx(paper.h);
+          const ctx = c.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+
+          const loadImg = (src) => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = src; });
+          const filledBoxes = [];
+
+          for (const s of layoutSlots) {
+            if (skippedSlots.has(s.idx)) continue;
+            const src = slotImages[s.idx];
+            if (!src) continue;
+
+            filledBoxes.push({ left: s.x, top: s.y, right: s.x + s.w, bottom: s.y + s.h });
+            const x = mmToPx(s.x), y = mmToPx(s.y), w = mmToPx(s.w), h = mmToPx(s.h);
+            const im = await loadImg(src);
+            const a = slotAdj[s.idx] || globalAdj;
+
+            ctx.save();
+            ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, h);
+            ctx.filter = `brightness(${a.bright}%) contrast(${a.contrast}%) saturate(${a.sat}%) hue-rotate(${a.warm}deg)`;
+
+            const comp = 1 + Math.sin(Math.abs(a.straighten) * Math.PI / 180) * 0.35;
+            ctx.translate(x + w / 2 + (a.x / 100) * w, y + h / 2 + (a.y / 100) * h);
+            ctx.rotate(((a.rotate + a.straighten) * Math.PI) / 180);
+            ctx.scale(a.flipH, 1);
+
+            const imgRatio = im.width / im.height, boxRatio = w / h;
+            let dw = w * (a.zoom / 100) * comp, dh = h * (a.zoom / 100) * comp;
+            if (imgRatio > boxRatio) dw = dh * imgRatio; else dh = dw / imgRatio;
+            ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+            ctx.restore();
+
+            if (bType !== 'none') {
+              ctx.strokeStyle = bType === 'black' ? '#000' : '#64748b';
+              ctx.lineWidth = Math.max(1, mmToPx(0.35));
+              ctx.strokeRect(x, y, w, h);
+            }
+
+            if (showOuterButting) {
+              ctx.save();
+              ctx.setLineDash([mmToPx(1.5), mmToPx(1.2)]);
+              ctx.strokeStyle = '#334155';
+              ctx.lineWidth = Math.max(1, mmToPx(0.6));
+              const pad = mmToPx(0.6);
+              ctx.strokeRect(x - pad, y - pad, w + pad * 2, h + pad * 2);
+              ctx.restore();
+            }
+          }
+
+          if (showCuts && filledBoxes.length > 0) {
+            const { vLines, hLines } = getCutLines(filledBoxes, paper, marginMm, gapMm);
+            ctx.save();
+            ctx.setLineDash([mmToPx(2), mmToPx(1.5)]);
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = Math.max(1, mmToPx(0.25));
+
+            vLines.forEach(l => {
+              ctx.beginPath();
+              ctx.moveTo(mmToPx(l.x), mmToPx(l.y1));
+              ctx.lineTo(mmToPx(l.x), mmToPx(l.y2));
+              ctx.stroke();
+            });
+            hLines.forEach(l => {
+              ctx.beginPath();
+              ctx.moveTo(mmToPx(l.x1), mmToPx(l.y));
+              ctx.lineTo(mmToPx(l.x2), mmToPx(l.y));
+              ctx.stroke();
+            });
+            ctx.restore();
+          }
+
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: paper.orient, unit: 'mm', format: [paper.w, paper.h], compress: true });
+          pdf.addImage(c.toDataURL('image/png'), 'PNG', 0, 0, paper.w, paper.h, undefined, 'SLOW');
+          pdf.save(`AhsanIT_${paper.orient}_${dpi}dpi_${Date.now()}.pdf`);
+        } catch (err) {
+          console.error(err);
+          buildPrintClone(); window.print();
+        } finally {
+          $('#printStage').empty(); $btn.prop('disabled', false);
+        }
+      });
+
+      renderSheet(true);
+    });
+  </script>
+</body>
+
+</html>

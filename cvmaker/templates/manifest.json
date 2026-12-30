@@ -1,0 +1,29 @@
+{
+    "templates": [
+        {
+            "id": "bank",
+            "label": "Bank CV (bank.html)",
+            "file": "./templates/bank.html"
+        },
+        {
+            "id": "software-engineer",
+            "label": "Software Engineer CV (software-engineer.html)",
+            "file": "./templates/software-engineer.html"
+        },
+        {
+            "id": "software-engineer-resume",
+            "label": "Engineering Resume (software-engineer-resume.html)",
+            "file": "./templates/software-engineer-resume.html"
+        },
+        {
+            "id": "teacher",
+            "label": "Teacher / ICT Application CV (teacher.html)",
+            "file": "./templates/teacher.html"
+        },
+        {
+            "id": "modern-ats",
+            "label": "Modern ATS / Executive CV (modern-ats.html)",
+            "file": "./templates/modern-ats.html"
+        }
+    ]
+}
